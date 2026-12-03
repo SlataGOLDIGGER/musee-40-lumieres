@@ -18,7 +18,11 @@ function rendre(c, page) {
   c.header('Vary', 'User-Agent, Accept');
   c.header('Cache-Control', 'public, max-age=60');
   const statut = page.statut ?? 200;
-  if (isTerminal(c)) return c.text(renderText(page, new URL(c.req.url).origin), statut);
+  if (isTerminal(c)) {
+    const u = new URL(c.req.url);
+    const proto = c.req.header('x-forwarded-proto') ?? u.protocol.replace(':', ''); // derrière Caddy
+    return c.text(renderText(page, `${proto}://${u.host}`), statut);
+  }
   return c.html(renderHtml(page), statut);
 }
 const ou404 = (c, page) => rendre(c, page ?? pages.pageIntrouvable(c.req.path));
