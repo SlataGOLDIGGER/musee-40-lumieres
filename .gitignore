@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.log
+Nouveau Document texte*.txt
+*.pdf
+wakanda
+wakanda.pub
+*.pem
+id_*
+JOURNAL-NDLI.md

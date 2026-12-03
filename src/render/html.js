@@ -1,0 +1,89 @@
+// Rendu HTML d'un objet page (SLATA). Aucune logique métier ici : seulement de la mise en forme.
+import { NOM_MUSEE } from '../pages.js';
+
+export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const lien = (l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`;
+
+const carteOeuvre = (o) => `
+  <li class="carte ${o.epoque}">
+    <a href="/oeuvres/${esc(o.id)}"><span class="annee">${o.annee}</span> ${esc(o.titre)}</a>
+    <p>${esc(o.resume)}</p>
+  </li>`;
+
+const blocs = {
+  texte: (b) => `<section class="texte">${b.titre ? `<h2>${b.href ? lien({ href: b.href, label: b.titre }) : esc(b.titre)}</h2>` : ''}<p>${esc(b.contenu)}</p></section>`,
+  'liste-oeuvres': (b) => b.oeuvres.length ? `<ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul>` : '<p class="vide">Cette salle attend encore ses œuvres.</p>',
+  oeuvre: ({ oeuvre: o, flou }) => `
+    <article class="oeuvre ${o.epoque}"${flou ? ` style="--flou:${flou}px" data-souvenir` : ''}>
+      ${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.alt)}" loading="lazy" width="640" height="400">` : ''}
+      <p class="meta">${o.annee} · ${esc(o.type)}${o.epoque === 'futur' ? ' · souvenir du futur' : ''}</p>
+      <div class="recit">${esc(o.recit).split('\n').map((p) => `<p>${p}</p>`).join('')}</div>
+      ${o.auteurs.length ? `<p><strong>Par :</strong> ${esc(o.auteurs.join(', '))}</p>` : ''}
+      ${o.sources.length ? `<h2>Sources</h2><ul>${o.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(s)}</a></li>`).join('')}</ul>` : ''}
+      ${flou ? '<button type="button" class="restaurer">Restaurer ce souvenir</button>' : ''}
+    </article>`,
+  frise: (b) => `<ol class="frise">${b.annees.map((g) => `
+    <li${g.flou ? ` style="--flou:${g.flou}px" data-souvenir` : ''}><span class="annee">${g.annee}</span>
+      <ul>${g.oeuvres.map((o) => `<li><a href="/oeuvres/${esc(o.id)}">${esc(o.titre)}</a></li>`).join('')}</ul></li>`).join('')}</ol>`,
+  parcours: (b) => `<ol class="parcours">${b.parcours.oeuvres.map((o, i) => `<li><span class="etape">Étape ${i + 1}</span> ${carteOeuvre(o).replace(/<\/?li[^>]*>/g, '')}</li>`).join('')}</ol>`,
+  plan: (b) => `
+    <div class="plan" id="plan" role="group" tabindex="0" aria-label="Plan du musée. Flèches pour marcher, Entrée pour entrer dans une salle. Chaque salle est aussi un lien." aria-describedby="plan-aide">
+      ${b.salles.map((s) => s.plan ? `<a class="piece" href="/salles/${esc(s.id)}" data-id="${esc(s.id)}"
+          style="grid-column:${s.plan.x + 1}/span ${s.plan.l};grid-row:${s.plan.y + 1}/span ${s.plan.h}">
+          <strong>${esc(s.nom)}</strong><small>${s.nbOeuvres} œuvre${s.nbOeuvres > 1 ? 's' : ''}</small></a>` : '').join('')}
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+    </div>
+    <p class="aide" id="plan-aide" aria-live="polite"></p>
+    <script src="/plan.js" defer></script>`,
+  'liste-souvenirs': (b) => b.souvenirs.length ? `<ul class="souvenirs">${b.souvenirs.map((s) => `
+    <li><strong>${s.annee} · ${esc(s.titre)}</strong><p>${esc(s.texte)}</p>${s.pseudo ? `<small>Vu par ${esc(s.pseudo)}</small>` : ''}</li>`).join('')}</ul>` : '',
+  'formulaire-souvenir': ({ erreurs, envoye, valeurs: v }) => `
+    ${envoye ? `<p class="ok" role="status">Merci ! Votre souvenir « ${esc(envoye.titre)} » sera exposé après relecture.</p>` : ''}
+    ${erreurs ? `<div class="erreurs" role="alert"><p>Le souvenir n'a pas pu être enregistré :</p><ul>${erreurs.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+    <form method="post" action="/expo" class="souvenir">
+      <h2>Proposer un souvenir de 2046</h2>
+      <label>Titre (80 caractères max.) <input name="titre" required maxlength="80" value="${esc(v.titre)}"></label>
+      <label>Année (2027 à 2046) <input name="annee" type="number" min="2027" max="2046" required value="${esc(v.annee)}"></label>
+      <label>Ce que vous avez vu (500 caractères max.) <textarea name="texte" required maxlength="500" rows="4">${esc(v.texte)}</textarea></label>
+      <label>Pseudo (facultatif) <input name="pseudo" maxlength="40" value="${esc(v.pseudo)}"></label>
+      <button>Confier ce souvenir au musée</button>
+    </form>`
+};
+
+export function renderHtml(page) {
+  const corps = page.blocs.map((b) => (blocs[b.type] ?? (() => `<!-- bloc ${esc(b.type)} non rendu -->`))(b)).join('\n');
+  return `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
+<meta name="description" content="${esc(page.intro)}">
+<link rel="stylesheet" href="/style.css">
+<script src="/a11y.js" defer></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="logo" href="/">${NOM_MUSEE}</a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="/visite">Visite en liste</a></li><li><a href="/frise">Frise</a></li>
+    <li><a href="/parcours">Visites guidées</a></li><li><a href="/expo">Expo éphémère</a></li><li><a href="/gardien">Le Gardien</a></li>
+  </ul></nav>
+  <div class="reglages" aria-label="Réglages d'accessibilité">
+    <button type="button" data-a11y="texte">A+ Texte</button>
+    <button type="button" data-a11y="contraste">Contraste</button>
+    <button type="button" data-a11y="mouvement">Sans flou</button>
+  </div>
+</header>
+${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.fil.map((l, i) => `<li>${i === page.fil.length - 1 ? `<span aria-current="page">${esc(l.label)}</span>` : lien(l)}</li>`).join('')}</ol></nav>` : ''}
+<main id="contenu" tabindex="-1">
+  <h1>${esc(page.titre)}</h1>
+  ${page.intro ? `<p class="intro">${esc(page.intro)}</p>` : ''}
+  ${corps}
+  ${page.liens.length ? `<nav class="suite" aria-label="Pour continuer"><ul>${page.liens.map((l) => `<li>${lien(l)}</li>`).join('')}</ul></nav>` : ''}
+</main>
+<footer><p>${NOM_MUSEE} · Nuit de l'Info 2026 · équipe WAKANDA ONE NIGHT · <a href="/coulisses">Coulisses</a> · Aussi en texte : <code>curl -sL cette-adresse</code></p></footer>
+</body>
+</html>`;
+}

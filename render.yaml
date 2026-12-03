@@ -1,0 +1,14 @@
+# Blueprint Render : Dashboard > New > Blueprint > choisir ce dépôt.
+services:
+  - type: web
+    name: musee-40-lumieres
+    runtime: node
+    plan: free          # passer en "starter" pour éviter la mise en veille (curl --max-time 10)
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /sante
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false     # à saisir dans le tableau de bord, jamais dans le dépôt

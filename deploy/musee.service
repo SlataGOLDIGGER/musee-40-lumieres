@@ -1,0 +1,21 @@
+# /etc/systemd/system/musee.service
+[Unit]
+Description=Le Musée des 40 Lumières
+After=network.target
+
+[Service]
+User=musee
+WorkingDirectory=/opt/musee
+EnvironmentFile=/etc/musee.env
+ExecStart=/usr/bin/node --max-old-space-size=128 src/server.js
+Restart=always
+RestartSec=2
+# Prends tes ailes ! : le système coupe au-delà de 300 Mo.
+MemoryMax=300M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/musee/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

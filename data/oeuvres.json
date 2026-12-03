@@ -1,0 +1,56 @@
+[
+  {
+    "id": "crispr-2012", "titre": "CRISPR-Cas9, les ciseaux génétiques", "annee": 2012, "epoque": "reel", "salle": "sante", "type": "decouverte", "tags": ["collectif"],
+    "resume": "Deux chercheuses montrent qu'on peut couper l'ADN à un endroit précis : la génétique change d'échelle.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. En 2012, Emmanuelle Charpentier et Jennifer Doudna publient une méthode pour programmer une enzyme bactérienne afin de couper l'ADN là où on le souhaite. Prix Nobel de chimie 2020.",
+    "auteurs": ["Emmanuelle Charpentier", "Jennifer Doudna"], "motsCles": ["génétique", "ADN", "Nobel"],
+    "sources": ["https://www.nobelprize.org/prizes/chemistry/2020/summary/"]
+  },
+  {
+    "id": "vaccins-arnm-2020", "titre": "Les vaccins à ARN messager", "annee": 2020, "epoque": "reel", "salle": "sante", "type": "invention", "tags": ["collectif"],
+    "resume": "Des décennies de recherche obstinée permettent de produire un vaccin en moins d'un an.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Les travaux de Katalin Karikó et Drew Weissman sur l'ARN modifié rendent possibles les vaccins contre la Covid-19. Prix Nobel de médecine 2023.",
+    "auteurs": ["Katalin Karikó", "Drew Weissman"], "motsCles": ["vaccin", "ARN", "pandémie", "Nobel"],
+    "sources": ["https://www.nobelprize.org/prizes/medicine/2023/summary/"]
+  },
+  {
+    "id": "boson-higgs-2012", "titre": "Le boson de Higgs", "annee": 2012, "epoque": "reel", "salle": "espace", "type": "decouverte", "tags": ["collectif"],
+    "resume": "Des milliers de physiciens du CERN observent la particule qui explique la masse des autres.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Le 4 juillet 2012, les expériences ATLAS et CMS du LHC annoncent l'observation d'une particule compatible avec le boson de Higgs, prédit en 1964.",
+    "auteurs": ["Collaborations ATLAS et CMS"], "motsCles": ["physique", "CERN", "LHC"],
+    "sources": ["https://home.cern/science/physics/higgs-boson"]
+  },
+  {
+    "id": "ondes-gravitationnelles-2015", "titre": "On entend l'Univers : les ondes gravitationnelles", "annee": 2015, "epoque": "reel", "salle": "espace", "type": "decouverte", "tags": [],
+    "resume": "LIGO capte le frisson de l'espace-temps causé par deux trous noirs qui fusionnent.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Le 14 septembre 2015, les détecteurs LIGO enregistrent pour la première fois des ondes gravitationnelles, prédites par Einstein un siècle plus tôt.",
+    "auteurs": ["Collaborations LIGO et Virgo"], "motsCles": ["Einstein", "trous noirs", "LIGO"],
+    "sources": ["https://www.ligo.caltech.edu/page/press-release-gw150914"]
+  },
+  {
+    "id": "enzyme-plastique-2018", "titre": "L'enzyme qui mange le plastique, améliorée par erreur", "annee": 2018, "epoque": "reel", "salle": "hasards", "type": "hasard", "tags": ["insolite"],
+    "resume": "En étudiant une enzyme qui dégrade le PET, des chercheurs la rendent par accident plus efficace.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. En 2018, une équipe des universités de Portsmouth et du NREL modifie la PETase pour comprendre son fonctionnement et obtient par hasard une version plus performante.",
+    "auteurs": ["John McGeehan", "Gregg Beckham"], "motsCles": ["recyclage", "PET", "enzyme"],
+    "sources": ["https://www.pnas.org/doi/10.1073/pnas.1718804115"]
+  },
+  {
+    "id": "fusion-ignition-2022", "titre": "Plus d'énergie que d'énergie apportée", "annee": 2022, "epoque": "reel", "salle": "climat-energie", "type": "decouverte", "tags": [],
+    "resume": "Une expérience de fusion produit pour la première fois plus d'énergie que celle des lasers qui l'ont déclenchée.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Le 5 décembre 2022, la National Ignition Facility atteint l'ignition : une étape symbolique vers une énergie abondante.",
+    "auteurs": ["National Ignition Facility"], "motsCles": ["fusion", "énergie", "laser"],
+    "sources": ["https://lasers.llnl.gov/science/achieving-fusion-ignition"]
+  },
+  {
+    "id": "kit-lepine-2031", "titre": "Le parapluie qui recharge les téléphones", "annee": 2031, "epoque": "futur", "salle": "societe", "type": "invention", "tags": ["insolite", "lepine"],
+    "resume": "Souvenir du futur : une lycéenne remporte le concours Lépine avec un parapluie solaire.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Fiction. Ce souvenir commence déjà à s'effacer...",
+    "auteurs": [], "motsCles": ["Lépine", "solaire"], "sources": []
+  },
+  {
+    "id": "reseau-savoirs-2044", "titre": "La Bibliothèque des 8 milliards", "annee": 2044, "epoque": "futur", "salle": "numerique", "type": "aventure", "tags": ["collectif"],
+    "resume": "Souvenir du futur : chaque humain peut apprendre n'importe quel métier, gratuitement, dans sa langue.",
+    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Fiction. Ce souvenir commence déjà à s'effacer...",
+    "auteurs": [], "motsCles": ["éducation", "langues"], "sources": []
+  }
+]

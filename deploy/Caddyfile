@@ -1,0 +1,5 @@
+# /etc/caddy/Caddyfile. Remplacer DOMAINE (ex. 203-0-113-7.sslip.io si pas de nom de domaine).
+DOMAINE {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}

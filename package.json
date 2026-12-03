@@ -1,0 +1,19 @@
+{
+  "name": "musee-40-lumieres",
+  "version": "0.1.0",
+  "description": "Le Musée des 40 Lumières : les réussites de l'Humanité 2006-2046 (Nuit de l'Info 2026, équipe WAKANDA ONE NIGHT)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node --max-old-space-size=128 src/server.js",
+    "dev": "node --watch --max-old-space-size=128 src/server.js",
+    "check": "node src/check.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  }
+}

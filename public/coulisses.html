@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coulisses · Le Musée des 40 Lumières</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="entete"><a class="logo" href="/">Le Musée des 40 Lumières</a></header>
+<main id="contenu">
+  <h1>Coulisses : la mémoire du musée en direct</h1>
+  <p class="intro">Défi « Prends tes ailes ! » : tout le musée tient sous 300 Mo. Mesure rafraîchie toutes les 2 secondes.</p>
+  <!-- Membre 4 : ajouter le graphique, la liste des optimisations et le résultat du test de charge. -->
+  <dl id="mem"></dl>
+</main>
+<script>
+const dl = document.getElementById('mem');
+async function maj() {
+  const j = await (await fetch('/coulisses.json')).json();
+  dl.innerHTML = Object.entries(j).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+maj(); setInterval(maj, 2000);
+</script>
+</body></html>

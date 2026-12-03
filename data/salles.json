@@ -1,0 +1,8 @@
+[
+  { "id": "sante", "nom": "Santé", "description": "Soigner, réparer, comprendre le vivant.", "ordre": 1, "plan": { "x": 0, "y": 0, "l": 4, "h": 3 } },
+  { "id": "climat-energie", "nom": "Climat et énergie", "description": "Produire autrement, réparer la planète.", "ordre": 2, "plan": { "x": 4, "y": 0, "l": 4, "h": 3 } },
+  { "id": "espace", "nom": "Espace", "description": "Regarder plus loin, aller plus loin.", "ordre": 3, "plan": { "x": 8, "y": 0, "l": 4, "h": 3 } },
+  { "id": "numerique", "nom": "Numérique", "description": "Calculer, relier, partager le savoir.", "ordre": 4, "plan": { "x": 0, "y": 5, "l": 4, "h": 3 } },
+  { "id": "societe", "nom": "Société", "description": "Aventures humaines et collectifs engagés.", "ordre": 5, "plan": { "x": 4, "y": 5, "l": 4, "h": 3 } },
+  { "id": "hasards", "nom": "Hasards heureux", "description": "Quand l'erreur devient découverte.", "ordre": 6, "plan": { "x": 8, "y": 5, "l": 4, "h": 3 } }
+]

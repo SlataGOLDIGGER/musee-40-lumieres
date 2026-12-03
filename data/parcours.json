@@ -1,0 +1,5 @@
+[
+  { "id": "cinq-minutes", "nom": "5 minutes chrono", "description": "L'essentiel du musée en quatre étapes.", "duree": 5, "oeuvres": ["crispr-2012", "boson-higgs-2012", "fusion-ignition-2022", "reseau-savoirs-2044"] },
+  { "id": "visite-enfant", "nom": "Visite enfant", "description": "Des histoires simples, racontées par la mascotte.", "duree": 10, "oeuvres": ["enzyme-plastique-2018", "ondes-gravitationnelles-2015", "kit-lepine-2031"] },
+  { "id": "nes-par-hasard", "nom": "Nés par hasard", "description": "Les réussites qui n'auraient jamais dû arriver.", "duree": 8, "oeuvres": ["enzyme-plastique-2018", "kit-lepine-2031"] }
+]
