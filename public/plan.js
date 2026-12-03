@@ -40,6 +40,8 @@ plan.addEventListener('click', (e) => {
   const r = plan.getBoundingClientRect();
   const but = { x: ((e.clientX - r.left) / r.width) * COLS, y: ((e.clientY - r.top) / r.height) * RANGS };
   cancelAnimationFrame(anim);
+  but.x = Math.min(COLS-.3,Math.max(.3,but.x)); but.y = Math.min(RANGS-.3,Math.max(.3,but.y));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sans-flou")) { pos = but; placer(); plan.focus(); return; }
   const pas = () => {
     const dx = but.x - pos.x, dy = but.y - pos.y, dist = Math.hypot(dx, dy);
     if (dist < 0.1) return;

@@ -13,13 +13,13 @@ export function couper(texte, largeur = L, retrait = '') {
   if (cur.trim()) out.push(cur.trimEnd());
   return out.join('\n');
 }
-const oeuvreCourte = (o) => `${couper(`${o.annee}  ${o.titre}${o.epoque === 'futur' ? ' (souvenir du futur)' : ''}`, L, '  ')}\n${couper(`→ /oeuvres/${o.id}`, L, '        ')}`;
+const oeuvreCourte = (o) => `${couper(`${o.annee}  ${o.titre}${o.epoque === 'futur' ? ' (fiction : souvenir du futur)' : ''}`, L, '  ')}\n${couper(`→ /oeuvres/${o.id}`, L, '        ')}`;
 
 const blocs = {
   texte: (b) => [b.titre && `## ${b.titre}${b.href ? `  → ${b.href}` : ''}`, couper(b.contenu)].filter(Boolean).join('\n'),
   'liste-oeuvres': (b) => b.oeuvres.map(oeuvreCourte).join('\n') || '  (salle vide)',
   oeuvre: ({ oeuvre: o }) => [
-    `${o.annee} · ${o.type}${o.epoque === 'futur' ? ' · souvenir du futur' : ''}`, '', o.recit.split('\n').map((p) => couper(p)).join('\n\n'),
+    `${o.annee} · ${o.type}${o.epoque === 'futur' ? ' · fiction : souvenir du futur' : ''}`, '', o.recit.split('\n').map((p) => couper(p)).join('\n\n'),
     o.auteurs.length && `\nPar : ${o.auteurs.join(', ')}`,
     o.sources.length && `\nSources :\n${o.sources.map((s) => `  ${s}`).join('\n')}`
   ].filter(Boolean).join('\n'),

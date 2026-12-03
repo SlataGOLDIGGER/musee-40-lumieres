@@ -19,6 +19,7 @@ export const Oeuvre = z.object({
   auteurs: z.array(z.string()).default([]),
   motsCles: z.array(z.string()).default([]),
   image: z.string().optional(),
+  credit: z.string().optional(),
   alt: z.string().optional(),
   sources: z.array(z.string().url()).default([])
 }).superRefine((o, ctx) => {

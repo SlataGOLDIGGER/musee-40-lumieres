@@ -1,0 +1,68 @@
+/* Habillage pixel art (classe .pixel sur le body). Que de la forme : angles droits, bordures en escalier,
+   ombres dures, textures tramées dessinées par pixel.js. Le texte reste net et lisible en police système.
+   Le mode contraste et « Style sobre » retirent tout ce fichier d'un coup (sélecteur :not(.contraste)). */
+body.pixel:not(.contraste){
+  --pas:4px;--mono:"Cascadia Mono","Consolas","DejaVu Sans Mono",ui-monospace,monospace;
+  background:var(--px-ciel,none) 0 0/192px 192px,linear-gradient(180deg,#0a1030 0%,var(--nuit) 60%);
+  image-rendering:pixelated;background-attachment:fixed
+}
+body.pixel img{image-rendering:auto}
+body.pixel:not(.contraste) :is(.plan,.piece,.avatar){image-rendering:pixelated}
+/* Bordure en escalier : quatre ombres décalées d'un « pixel » de 4 px, sans coins arrondis. */
+body.pixel:not(.contraste) :is(.carte,.piece,.souvenirs li,button,input,textarea,.recit p:last-child,.plan){
+  border-radius:0;border-color:transparent;
+  box-shadow:0 calc(var(--pas)*-1) 0 0 var(--bord,var(--ligne)),0 var(--pas) 0 0 var(--bord,var(--ligne)),
+    calc(var(--pas)*-1) 0 0 0 var(--bord,var(--ligne)),var(--pas) 0 0 0 var(--bord,var(--ligne)),
+    var(--pas) calc(var(--pas)*2) 0 0 #000a
+}
+body.pixel:not(.contraste) .carte{--bord:var(--or);border-top-width:1px;background:#111a40}
+body.pixel:not(.contraste) .carte.futur{--bord:var(--futur)}
+body.pixel:not(.contraste) .carte:hover,body.pixel:not(.contraste) .carte:focus-within{transform:translate(-2px,-2px)}
+body.pixel:not(.contraste) button{--bord:var(--doux);margin:var(--pas)}
+body.pixel:not(.contraste) button[aria-pressed="true"]{--bord:var(--or)}
+body.pixel:not(.contraste) .recit p:last-child{--bord:var(--or);border-left:0}
+body.pixel:not(.contraste) :focus-visible{outline:var(--pas) solid var(--or);outline-offset:var(--pas)}
+
+/* Titres : police à chasse fixe, ombre portée dure, comme un écran d'arcade. Le corps de texte ne change pas. */
+body.pixel:not(.contraste) :is(h1,h2,.logo,.piece strong,.etape,.meta){font-family:var(--mono);letter-spacing:.02em;text-shadow:3px 3px 0 #000}
+body.pixel:not(.contraste) h1{font-size:clamp(1.8rem,4.4vw,2.9rem);text-transform:uppercase}
+body.pixel:not(.contraste) .recit p:first-child::first-letter{font-family:var(--mono);text-shadow:4px 4px 0 #000}
+
+/* Guirlande : des ampoules carrées. */
+body.pixel:not(.contraste) .entete::before{height:8px;filter:none;
+  background:linear-gradient(var(--or),var(--or)) 0 0/8px 8px,repeating-linear-gradient(90deg,var(--or) 0 8px,transparent 8px 32px)}
+
+/* Plan : sol tramé par salle, couloir en pierre, étiquettes sur un cartouche opaque (contraste garanti). */
+body.pixel:not(.contraste) .plan{--bord:var(--or);background-size:64px 64px;gap:var(--pas);padding:calc(var(--pas)*2)}
+body.pixel:not(.contraste) .plan::after{font-family:var(--mono);color:#ffffff55}
+body.pixel:not(.contraste) .piece{--bord:var(--c);background-size:64px 64px;transition:none}
+body.pixel:not(.contraste) .piece:hover{transform:none;filter:brightness(1.25)}
+body.pixel:not(.contraste) .piece.ici{--bord:#fff;filter:brightness(1.35)}
+body.pixel:not(.contraste) .piece :is(strong,small){background:#070b1fe6;padding:.1rem .45rem;color:var(--texte)}
+body.pixel:not(.contraste) .piece small{color:var(--doux)}
+body.pixel:not(.contraste) .avatar{width:3.2%;aspect-ratio:8/13;border-radius:0;background:var(--cadre0) center/contain no-repeat;
+  box-shadow:none;animation:none;filter:drop-shadow(0 0 6px var(--or))}
+body.pixel:not(.contraste) .avatar[data-cadre="1"]{background-image:var(--cadre1)}
+body.pixel:not(.contraste) .avatar[data-cadre="2"]{background-image:var(--cadre2)}
+
+/* Frise : des marches de pixels à la place des points ronds. */
+body.pixel:not(.contraste) .frise>li::before{border-radius:0;box-shadow:3px 3px 0 #000}
+@media (max-width:40rem){body.pixel:not(.contraste) .avatar{width:5%}}
+
+/* Galerie : mur éclairé, parquet, cartels et portes de la carte. */
+.galerie{display:none}.galerie[hidden]{display:none}
+.pixel:not(.contraste) .galerie:not([hidden]){display:block}
+.fenetre{position:relative;overflow:hidden;height:clamp(16rem,35vw,22rem);border:4px solid #bb9459;background:repeating-linear-gradient(90deg,transparent 0 39px,#382e38 40px 42px) bottom/100% 20% no-repeat,linear-gradient(#151b32,#344055 73%,#d1af73 73% 75%,#58434a 75%)}
+.rail{display:flex;height:75%;width:max-content;align-items:center}
+.rail figure{width:clamp(12rem,44vw,20rem);margin:0;text-align:center;position:relative}
+.rail img{width:78%;border:5px ridge #d2a457;image-rendering:pixelated;filter:saturate(var(--net,1)) brightness(calc(.55 + .45 * var(--net,1)))}
+.rail figcaption{color:white;background:#151b32;width:max-content;margin:auto;padding:2px 8px}
+.marcheur{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:32px;height:52px;background:var(--gardien) center/contain no-repeat;image-rendering:pixelated}
+.commandes{display:flex;justify-content:space-between;margin:.7rem 0}.cartel{border-left:4px solid #dcbf80;padding:.8rem 1rem;background:#151b32;color:white}.credit{display:block}
+.pixel:not(.contraste) .piece::after{content:'';position:absolute;bottom:-4px;left:45%;width:10%;height:8px;background:#ffe4a0;border:2px solid #171d31}
+.pixel:not(.contraste) .piece:nth-child(n+4)::after{top:-4px;bottom:auto}
+
+.rail figure canvas{position:absolute;top:0;left:11%;width:78%;height:auto;aspect-ratio:8/5;image-rendering:pixelated;border:5px ridge #d2a457;box-sizing:border-box}
+.rail figure img{position:relative;box-sizing:border-box;mask-image:linear-gradient(to right,#000 0 calc(var(--net,1)*100%),transparent calc(var(--net,1)*100%))}
+.sans-flou .rail figure img{mask-image:none;filter:none}
+@media(prefers-reduced-motion:reduce){.rail figure img{mask-image:none;filter:none}}

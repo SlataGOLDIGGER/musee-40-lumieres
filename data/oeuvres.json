@@ -27,7 +27,153 @@
       "https://www.nobelprize.org/prizes/medicine/2012/press-release/",
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
       "https://www.ucsf.edu/news/2012/10/104393/archive-shinya-yamanaka-wins-2012-nobel-prize-medicine"
-    ]
+    ],
+    "image": "/img/cellules-ips-2006.webp",
+    "alt": "Affiche illustrée : Remonter le temps des cellules : les cellules iPS (2006).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "les-genes-a-la-loupe-2007",
+    "titre": "Les gènes à la loupe",
+    "annee": 2007,
+    "epoque": "reel",
+    "salle": "sante",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Le Nobel de médecine distingue une manière de comprendre le rôle des gènes chez la souris.",
+    "recit": "Le Nobel de médecine distingue une manière de comprendre le rôle des gènes chez la souris.\nComparer des organismes permet de relier une différence observable à une question précise sur l’hérédité.",
+    "auteurs": [
+      "Mario Capecchi",
+      "Martin Evans",
+      "Oliver Smithies"
+    ],
+    "motsCles": [
+      "Les",
+      "gènes",
+      "à",
+      "la",
+      "loupe"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2018/06/press.pdf"
+    ],
+    "image": "/img/les-genes-a-la-loupe-2007.webp",
+    "alt": "Affiche illustrée : Les gènes à la loupe (2007).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-lumiere-dune-meduse-2008",
+    "titre": "La lumière d’une méduse",
+    "annee": 2008,
+    "epoque": "reel",
+    "salle": "hasards",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "La protéine fluorescente verte est à l’honneur au Nobel de chimie.",
+    "recit": "La protéine fluorescente verte est à l’honneur au Nobel de chimie.\nVenue d’une méduse, cette lumière rend visibles des structures que les biologistes cherchent dans les cellules.",
+    "auteurs": [
+      "Osamu Shimomura",
+      "Martin Chalfie",
+      "Roger Tsien"
+    ],
+    "motsCles": [
+      "La",
+      "lumière",
+      "d’une",
+      "méduse"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/"
+    ],
+    "image": "/img/la-lumiere-dune-meduse-2008.webp",
+    "alt": "Affiche illustrée : La lumière d’une méduse (2008).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "un-fil-pour-la-lumiere-2009",
+    "titre": "Un fil pour la lumière",
+    "annee": 2009,
+    "epoque": "reel",
+    "salle": "numerique",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Le Nobel de physique récompense les travaux de Charles Kao sur la fibre optique.",
+    "recit": "Le Nobel de physique récompense les travaux de Charles Kao sur la fibre optique.\nUn message peut traverser un fil de verre sous forme de lumière. L’enjeu est de ne pas perdre le signal en chemin.",
+    "auteurs": [
+      "Charles Kao"
+    ],
+    "motsCles": [
+      "Un",
+      "fil",
+      "pour",
+      "la",
+      "lumière"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-physics/all/"
+    ],
+    "image": "/img/un-fil-pour-la-lumiere-2009.webp",
+    "alt": "Affiche illustrée : Un fil pour la lumière (2009).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "une-feuille-dun-atome-2010",
+    "titre": "Une feuille d’un atome",
+    "annee": 2010,
+    "epoque": "reel",
+    "salle": "numerique",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Les expériences sur le graphène reçoivent le Nobel de physique.",
+    "recit": "Les expériences sur le graphène reçoivent le Nobel de physique.\nImaginez un grillage dont chaque sommet est un atome de carbone : une feuille si mince qu’on la décrit en deux dimensions.",
+    "auteurs": [
+      "Andre Geim",
+      "Konstantin Novoselov"
+    ],
+    "motsCles": [
+      "Une",
+      "feuille",
+      "d’un",
+      "atome"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-physics/all/"
+    ],
+    "image": "/img/une-feuille-dun-atome-2010.webp",
+    "alt": "Affiche illustrée : Une feuille d’un atome (2010).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "trois-voix-a-la-table-de-la-paix-2011",
+    "titre": "Trois voix à la table de la paix",
+    "annee": 2011,
+    "epoque": "reel",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [],
+    "resume": "Trois femmes partagent le Nobel de la paix pour leur engagement non violent.",
+    "recit": "Trois femmes partagent le Nobel de la paix pour leur engagement non violent.\nQui peut prendre place aux négociations ? Du Liberia au Yémen, leurs engagements mettent les droits des femmes au centre de cette question.",
+    "auteurs": [
+      "Ellen Johnson Sirleaf",
+      "Leymah Gbowee",
+      "Tawakkol Karman"
+    ],
+    "motsCles": [
+      "Trois",
+      "voix",
+      "à",
+      "la",
+      "table",
+      "de",
+      "la",
+      "paix"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/"
+    ],
+    "image": "/img/trois-voix-a-la-table-de-la-paix-2011.webp",
+    "alt": "Affiche illustrée : Trois voix à la table de la paix (2011).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "crispr-2012",
@@ -61,7 +207,10 @@
       "https://www.nobelprize.org/prizes/chemistry/2020/summary/",
       "https://www.science.org/doi/10.1126/science.1225829",
       "https://www.embo.org/people/fascinated-by-crispr-for-three-decades/"
-    ]
+    ],
+    "image": "/img/crispr-2012.webp",
+    "alt": "Affiche illustrée : CRISPR-Cas9, les ciseaux génétiques (2012).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "boson-higgs-2012",
@@ -94,7 +243,38 @@
     "sources": [
       "https://home.cern/science/physics/higgs-boson",
       "https://www.nobelprize.org/prizes/physics/2013/summary/"
-    ]
+    ],
+    "image": "/img/boson-higgs-2012.webp",
+    "alt": "Affiche illustrée : Le boson de Higgs (2012).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "une-reaction-sur-ecran-2013",
+    "titre": "Une réaction sur écran",
+    "annee": 2013,
+    "epoque": "reel",
+    "salle": "numerique",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Le Nobel de chimie récompense des modèles qui travaillent à plusieurs échelles.",
+    "recit": "Le Nobel de chimie récompense des modèles qui travaillent à plusieurs échelles.\nPour suivre une réaction, le calcul peut décrire très finement quelques atomes et plus simplement leur entourage.",
+    "auteurs": [
+      "Martin Karplus",
+      "Michael Levitt",
+      "Arieh Warshel"
+    ],
+    "motsCles": [
+      "Une",
+      "réaction",
+      "sur",
+      "écran"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2018/07/annual_report_13.pdf"
+    ],
+    "image": "/img/une-reaction-sur-ecran-2013.webp",
+    "alt": "Affiche illustrée : Une réaction sur écran (2013).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "ice-bucket-challenge-2014",
@@ -128,7 +308,10 @@
       "https://www.als.org/blog/breaking-research-news-largest-ever-study-inherited-als-identifies-new-als-gene-nek1",
       "https://time.com/4426072/ice-bucket-challenge-als-discovery/",
       "https://www.npr.org/2020/11/23/937859693/ice-bucket-challenge-co-creator-dies-at-37"
-    ]
+    ],
+    "image": "/img/ice-bucket-challenge-2014.webp",
+    "alt": "Affiche illustrée : L'Ice Bucket Challenge : un seau d'eau glacée contre la maladie de Charcot (2014).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "philae-comete-2014",
@@ -161,7 +344,10 @@
       "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Touchdown!_Rosetta_s_Philae_probe_lands_on_comet",
       "https://www.jpl.nasa.gov/news/rosettas-philae-makes-historic-first-landing-on-a-comet/",
       "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Philae_s_extraordinary_comet_landing_relived"
-    ]
+    ],
+    "image": "/img/philae-comete-2014.webp",
+    "alt": "Affiche illustrée : Philae se pose sur une comète (2014).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "malala-nobel-2014",
@@ -194,7 +380,10 @@
       "https://www.nobelprize.org/prizes/peace/2014/summary/",
       "https://www.guinnessworldrecords.com/world-records/youngest-nobel-peace-prize-winner",
       "https://www.pbs.org/newshour/world/malala-yousafzai-and-kailash-satyarthi-honor-forgotten-children"
-    ]
+    ],
+    "image": "/img/malala-nobel-2014.webp",
+    "alt": "Affiche illustrée : Malala, 17 ans, prix Nobel de la paix (2014).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "ondes-gravitationnelles-2015",
@@ -227,7 +416,10 @@
     "sources": [
       "https://www.ligo.caltech.edu/page/press-release-gw150914",
       "https://www.nobelprize.org/prizes/physics/2017/summary/"
-    ]
+    ],
+    "image": "/img/ondes-gravitationnelles-2015.webp",
+    "alt": "Affiche illustrée : On entend l'Univers : les ondes gravitationnelles (2015).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "accord-paris-2015",
@@ -259,7 +451,65 @@
     "sources": [
       "https://unfccc.int/fr/node/13935",
       "https://digitallibrary.un.org/record/831040"
-    ]
+    ],
+    "image": "/img/accord-paris-2015.webp",
+    "alt": "Affiche illustrée : L'Accord de Paris : tous les pays face au climat (2015).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "une-paix-a-construire-2016",
+    "titre": "Une paix à construire",
+    "annee": 2016,
+    "epoque": "reel",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [],
+    "resume": "Le Nobel de la paix salue les efforts de Juan Manuel Santos pour sortir la Colombie de la guerre civile.",
+    "recit": "Le Nobel de la paix salue les efforts de Juan Manuel Santos pour sortir la Colombie de la guerre civile.\nLa distinction récompense une démarche de négociation. Elle ne signifie pas que les violences ont disparu.",
+    "auteurs": [
+      "Juan Manuel Santos"
+    ],
+    "motsCles": [
+      "Une",
+      "paix",
+      "à",
+      "construire"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2018/07/annual_report_16-2.pdf"
+    ],
+    "image": "/img/une-paix-a-construire-2016.webp",
+    "alt": "Affiche illustrée : Une paix à construire (2016).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "un-portrait-dans-la-glace-2017",
+    "titre": "Un portrait dans la glace",
+    "annee": 2017,
+    "epoque": "reel",
+    "salle": "sante",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Le Nobel de chimie distingue la cryomicroscopie électronique.",
+    "recit": "Le Nobel de chimie distingue la cryomicroscopie électronique.\nDes molécules immobilisées dans une fine couche de glace livrent des vues sous de nombreux angles. Leur assemblage permet de retrouver une forme en volume.",
+    "auteurs": [
+      "Jacques Dubochet",
+      "Joachim Frank",
+      "Richard Henderson"
+    ],
+    "motsCles": [
+      "Un",
+      "portrait",
+      "dans",
+      "la",
+      "glace"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2018/06/press-41.pdf"
+    ],
+    "image": "/img/un-portrait-dans-la-glace-2017.webp",
+    "alt": "Affiche illustrée : Un portrait dans la glace (2017).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "enzyme-plastique-2018",
@@ -292,7 +542,10 @@
       "https://www.pnas.org/doi/10.1073/pnas.1718804115",
       "https://www.science.org/doi/10.1126/science.aad6359",
       "https://www.sciencedaily.com/releases/2018/04/180416155619.htm"
-    ]
+    ],
+    "image": "/img/enzyme-plastique-2018.webp",
+    "alt": "Affiche illustrée : L'enzyme qui mange le plastique, améliorée par erreur (2018).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "trou-noir-image-2019",
@@ -322,7 +575,10 @@
       "https://eso.org/public/images/eso1907a/",
       "https://ui.adsabs.harvard.edu/abs/2019ApJ...875L...4E/abstract",
       "https://www.pbs.org/wgbh/nova/article/first-black-hole-image/"
-    ]
+    ],
+    "image": "/img/trou-noir-image-2019.webp",
+    "alt": "Affiche illustrée : La première photo d'un trou noir (2019).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "vaccins-arnm-2020",
@@ -355,7 +611,10 @@
       "https://www.nobelprize.org/prizes/medicine/2023/summary/",
       "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
       "https://penntoday.upenn.edu/news/wrong-number-cryptic-message-and-big-win-nobel-weissman-kariko"
-    ]
+    ],
+    "image": "/img/vaccins-arnm-2020.webp",
+    "alt": "Affiche illustrée : Les vaccins à ARN messager (2020).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "alphafold-2020",
@@ -388,7 +647,10 @@
       "https://www.nobelprize.org/prizes/chemistry/2024/press-release/",
       "https://www.nature.com/articles/s41586-021-03819-2",
       "https://alphafold.ebi.ac.uk/"
-    ]
+    ],
+    "image": "/img/alphafold-2020.webp",
+    "alt": "Affiche illustrée : AlphaFold : le casse-tête des protéines résolu (2020).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "webb-lancement-2021",
@@ -421,7 +683,10 @@
       "https://science.nasa.gov/missions/webb/nasas-webb-telescope-launches-to-see-first-galaxies-distant-worlds/",
       "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe",
       "https://www.esa.int/Science_Exploration/Space_Science/Webb/One_year_ago_a_perfect_launch_for_the_James_Webb_Space_Telescope"
-    ]
+    ],
+    "image": "/img/webb-lancement-2021.webp",
+    "alt": "Affiche illustrée : Le télescope Webb s'envole le jour de Noël (2021).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   },
   {
     "id": "fusion-ignition-2022",
@@ -453,6 +718,604 @@
       "https://lasers.llnl.gov/science/achieving-fusion-ignition",
       "https://www.llnl.gov/article/49306/lawrence-livermore-national-laboratory-achieves-fusion-ignition",
       "https://www.aip.org/fyi/2022/national-ignition-facility-achieves-long-sought-fusion-goal"
-    ]
+    ],
+    "image": "/img/fusion-ignition-2022.webp",
+    "alt": "Affiche illustrée : Plus d'énergie que d'énergie apportée (2022).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "un-eclair-pour-voir-les-electrons-2023",
+    "titre": "Un éclair pour voir les électrons",
+    "annee": 2023,
+    "epoque": "reel",
+    "salle": "numerique",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Le Nobel de physique récompense des outils qui éclairent la matière pendant des attosecondes.",
+    "recit": "Le Nobel de physique récompense des outils qui éclairent la matière pendant des attosecondes.\nPour suivre un mouvement rapide en photographie, on raccourcit la pose. Ici, c’est la lumière elle-même que l’on découpe en impulsions extrêmement brèves.",
+    "auteurs": [
+      "Pierre Agostini",
+      "Ferenc Krausz",
+      "Anne L’Huillier"
+    ],
+    "motsCles": [
+      "Un",
+      "éclair",
+      "pour",
+      "voir",
+      "les",
+      "électrons"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf"
+    ],
+    "image": "/img/un-eclair-pour-voir-les-electrons-2023.webp",
+    "alt": "Affiche illustrée : Un éclair pour voir les électrons (2023).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-memoire-des-hibakusha-2024",
+    "titre": "La mémoire des hibakusha",
+    "annee": 2024,
+    "epoque": "reel",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [],
+    "resume": "Le collectif japonais Nihon Hidankyo reçoit le Nobel de la paix.",
+    "recit": "Le collectif japonais Nihon Hidankyo reçoit le Nobel de la paix.\nLes survivants de Hiroshima et Nagasaki portent une parole personnelle dans le débat sur les armes nucléaires. Leurs témoignages donnent un visage aux conséquences humaines.",
+    "auteurs": [
+      "Nihon Hidankyo"
+    ],
+    "motsCles": [
+      "La",
+      "mémoire",
+      "des",
+      "hibakusha"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2024/11/press-peaceprize2024-2.pdf"
+    ],
+    "image": "/img/la-memoire-des-hibakusha-2024.webp",
+    "alt": "Affiche illustrée : La mémoire des hibakusha (2024).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-circuit-quantique-2025",
+    "titre": "Le circuit quantique",
+    "annee": 2025,
+    "epoque": "reel",
+    "salle": "numerique",
+    "type": "decouverte",
+    "tags": [],
+    "resume": "Le Nobel de physique distingue des expériences sur les phénomènes quantiques dans un circuit électrique.",
+    "recit": "Le Nobel de physique distingue des expériences sur les phénomènes quantiques dans un circuit électrique.\nOn associe souvent le monde quantique aux particules isolées. Ces expériences montrent certains de ses effets à l’échelle d’un circuit.",
+    "auteurs": [
+      "John Clarke",
+      "Michel Devoret",
+      "John Martinis"
+    ],
+    "motsCles": [
+      "Le",
+      "circuit",
+      "quantique"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2026/04/annual-report-2025.pdf"
+    ],
+    "image": "/img/le-circuit-quantique-2025.webp",
+    "alt": "Affiche illustrée : Le circuit quantique (2025).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "orion-revient-de-la-lune-2026",
+    "titre": "Orion revient de la Lune",
+    "annee": 2026,
+    "epoque": "reel",
+    "salle": "espace",
+    "type": "aventure",
+    "tags": [],
+    "resume": "Après leur survol de la Lune, les quatre astronautes d’Artemis II amerrissent dans le Pacifique le 10 avril.",
+    "recit": "Après leur survol de la Lune, les quatre astronautes d’Artemis II amerrissent dans le Pacifique le 10 avril.\nDepuis leur capsule, les astronautes ont pu voir le Soleil disparaître derrière la Lune. Leur voyage de dix jours ne comportait pas d’alunissage.",
+    "auteurs": [
+      "NASA",
+      "Agence spatiale canadienne"
+    ],
+    "motsCles": [
+      "Orion",
+      "revient",
+      "de",
+      "la",
+      "Lune"
+    ],
+    "sources": [
+      "https://www.nasa.gov/mission/artemis-ii/"
+    ],
+    "image": "/img/orion-revient-de-la-lune-2026.webp",
+    "alt": "Affiche illustrée : Orion revient de la Lune (2026).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "les-bancs-de-pluie-2027",
+    "titre": "Les bancs de pluie",
+    "annee": 2027,
+    "epoque": "futur",
+    "salle": "climat-energie",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Dans la cour, personne ne court chercher un arrosoir.",
+    "recit": "Dans la cour, personne ne court chercher un arrosoir.\nSous le banc, une réserve a gardé l’averse de lundi. Les élèves ouvrent le petit robinet pour le tilleul.",
+    "auteurs": [],
+    "motsCles": [
+      "Les",
+      "bancs",
+      "de",
+      "pluie"
+    ],
+    "sources": [],
+    "image": "/img/les-bancs-de-pluie-2027.webp",
+    "alt": "Affiche illustrée : Les bancs de pluie (2027).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-gant-du-premier-rang-2028",
+    "titre": "Le gant du premier rang",
+    "annee": 2028,
+    "epoque": "futur",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Au concert, Lina suit la basse du bout des doigts.",
+    "recit": "Au concert, Lina suit la basse du bout des doigts.\nLe gant lui transmet les vibrations choisies pendant la répétition. Ce soir, elle reconnaît le morceau avant son frère.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "gant",
+      "du",
+      "premier",
+      "rang"
+    ],
+    "sources": [],
+    "image": "/img/le-gant-du-premier-rang-2028.webp",
+    "alt": "Affiche illustrée : Le gant du premier rang (2028).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-tuile-qui-siffle-2029",
+    "titre": "La tuile qui siffle",
+    "annee": 2029,
+    "epoque": "futur",
+    "salle": "hasards",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Un défaut de cuisson transforme une tuile en sifflet.",
+    "recit": "Un défaut de cuisson transforme une tuile en sifflet.\nAu premier coup de vent, la couvreuse entend le toit chanter. Elle garde le moule pour prévenir les promeneurs des bourrasques.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "tuile",
+      "qui",
+      "siffle"
+    ],
+    "sources": [],
+    "image": "/img/la-tuile-qui-siffle-2029.webp",
+    "alt": "Affiche illustrée : La tuile qui siffle (2029).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-drap-des-nuits-calmes-2030",
+    "titre": "Le drap des nuits calmes",
+    "annee": 2030,
+    "epoque": "futur",
+    "salle": "sante",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "À l’hôpital, Sami peut enfin dire où il a mal sans parler.",
+    "recit": "À l’hôpital, Sami peut enfin dire où il a mal sans parler.\nSur son drap, des silhouettes cousues en relief lui permettent de désigner son épaule dans le noir.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "drap",
+      "des",
+      "nuits",
+      "calmes"
+    ],
+    "sources": [],
+    "image": "/img/le-drap-des-nuits-calmes-2030.webp",
+    "alt": "Affiche illustrée : Le drap des nuits calmes (2030).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-boite-a-accents-2031",
+    "titre": "La boîte à accents",
+    "annee": 2031,
+    "epoque": "futur",
+    "salle": "numerique",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "La radio du village retrouve les voix de ses grands-parents.",
+    "recit": "La radio du village retrouve les voix de ses grands-parents.\nChaque famille choisit une expression à enregistrer. Il faut tourner une véritable molette pour entendre les différentes façons de dire la pluie.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "boîte",
+      "à",
+      "accents"
+    ],
+    "sources": [],
+    "image": "/img/la-boite-a-accents-2031.webp",
+    "alt": "Affiche illustrée : La boîte à accents (2031).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-jardin-des-ombres-2032",
+    "titre": "Le jardin des ombres",
+    "annee": 2032,
+    "epoque": "futur",
+    "salle": "espace",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une jardinière lunaire dessine l’ombre de chaque feuille sur un carnet.",
+    "recit": "Une jardinière lunaire dessine l’ombre de chaque feuille sur un carnet.\nQuand la liaison se coupe, ses croquis permettent à son équipe de régler la lampe de la serre.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "jardin",
+      "des",
+      "ombres"
+    ],
+    "sources": [],
+    "image": "/img/le-jardin-des-ombres-2032.webp",
+    "alt": "Affiche illustrée : Le jardin des ombres (2032).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-rue-des-voiles-2033",
+    "titre": "La rue des voiles",
+    "annee": 2033,
+    "epoque": "futur",
+    "salle": "climat-energie",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "À midi, une rue entière hisse ses voiles.",
+    "recit": "À midi, une rue entière hisse ses voiles.\nLes couturières ont assemblé de vieilles toiles. Les habitants déplacent leurs ombres au fil des heures pour garder le marché au frais.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "rue",
+      "des",
+      "voiles"
+    ],
+    "sources": [],
+    "image": "/img/la-rue-des-voiles-2033.webp",
+    "alt": "Affiche illustrée : La rue des voiles (2033).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-billet-a-deux-noms-2034",
+    "titre": "Le billet à deux noms",
+    "annee": 2034,
+    "epoque": "futur",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une gare expose un billet dont la seconde place reste blanche.",
+    "recit": "Une gare expose un billet dont la seconde place reste blanche.\nLe voyageur peut inviter la personne qui lui a appris à lire. Ce matin, une institutrice retrouve son premier élève sur le quai.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "billet",
+      "à",
+      "deux",
+      "noms"
+    ],
+    "sources": [],
+    "image": "/img/le-billet-a-deux-noms-2034.webp",
+    "alt": "Affiche illustrée : Le billet à deux noms (2034).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-bleu-des-flaques-2035",
+    "titre": "Le bleu des flaques",
+    "annee": 2035,
+    "epoque": "futur",
+    "salle": "hasards",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une potière oublie un bol dehors et découvre un motif inattendu.",
+    "recit": "Une potière oublie un bol dehors et découvre un motif inattendu.\nLa pluie a dessiné des anneaux dans son émail cru. Désormais, elle inscrit la météo au dos de ses pièces.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "bleu",
+      "des",
+      "flaques"
+    ],
+    "sources": [],
+    "image": "/img/le-bleu-des-flaques-2035.webp",
+    "alt": "Affiche illustrée : Le bleu des flaques (2035).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-poignee-du-retour-2036",
+    "titre": "La poignée du retour",
+    "annee": 2036,
+    "epoque": "futur",
+    "salle": "sante",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une porte d’atelier sert à réapprendre le geste de rentrer chez soi.",
+    "recit": "Une porte d’atelier sert à réapprendre le geste de rentrer chez soi.\nLa résistance de la poignée se règle avec un contrepoids. Aujourd’hui, Lucie l’ouvre pour la première fois sans aide.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "poignée",
+      "du",
+      "retour"
+    ],
+    "sources": [],
+    "image": "/img/la-poignee-du-retour-2036.webp",
+    "alt": "Affiche illustrée : La poignée du retour (2036).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-carte-a-manivelle-2037",
+    "titre": "La carte à manivelle",
+    "annee": 2037,
+    "epoque": "futur",
+    "salle": "numerique",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Après la panne, la carte du quartier fonctionne toujours.",
+    "recit": "Après la panne, la carte du quartier fonctionne toujours.\nTrois tours de manivelle suffisent pour afficher le chemin jusqu’à la fontaine. Les habitants corrigent le plan à chaque chantier.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "carte",
+      "à",
+      "manivelle"
+    ],
+    "sources": [],
+    "image": "/img/la-carte-a-manivelle-2037.webp",
+    "alt": "Affiche illustrée : La carte à manivelle (2037).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "les-lettres-du-silence-2038",
+    "titre": "Les lettres du silence",
+    "annee": 2038,
+    "epoque": "futur",
+    "salle": "espace",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Sur la route de Mars, une boîte aux lettres ne sonne jamais.",
+    "recit": "Sur la route de Mars, une boîte aux lettres ne sonne jamais.\nLes messages arrivent avec retard. Chaque astronaute choisit une heure pour ouvrir son courrier, comme on pousserait la porte de la maison.",
+    "auteurs": [],
+    "motsCles": [
+      "Les",
+      "lettres",
+      "du",
+      "silence"
+    ],
+    "sources": [],
+    "image": "/img/les-lettres-du-silence-2038.webp",
+    "alt": "Affiche illustrée : Les lettres du silence (2038).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-phare-des-marees-2039",
+    "titre": "Le phare des marées",
+    "annee": 2039,
+    "epoque": "futur",
+    "salle": "climat-energie",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Au port, une lampe bleue s’allume quand la mer remonte.",
+    "recit": "Au port, une lampe bleue s’allume quand la mer remonte.\nLes pêcheurs ont relié le flotteur de la jetée à une petite génératrice. Le premier soir, ils restent regarder la lumière jusqu’au jusant.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "phare",
+      "des",
+      "marées"
+    ],
+    "sources": [],
+    "image": "/img/le-phare-des-marees-2039.webp",
+    "alt": "Affiche illustrée : Le phare des marées (2039).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-bibliotheque-des-gestes-2040",
+    "titre": "La bibliothèque des gestes",
+    "annee": 2040,
+    "epoque": "futur",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "À l’entrée, on emprunte une heure de savoir-faire.",
+    "recit": "À l’entrée, on emprunte une heure de savoir-faire.\nMina vient pour réparer une fermeture éclair. Elle repart avec son manteau et laisse une heure de leçon de vélo au prochain visiteur.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "bibliothèque",
+      "des",
+      "gestes"
+    ],
+    "sources": [],
+    "image": "/img/la-bibliotheque-des-gestes-2040.webp",
+    "alt": "Affiche illustrée : La bibliothèque des gestes (2040).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-violon-de-travers-2041",
+    "titre": "Le violon de travers",
+    "annee": 2041,
+    "epoque": "futur",
+    "salle": "hasards",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une éclisse montée à l’envers donne au violon un timbre étrange.",
+    "recit": "Une éclisse montée à l’envers donne au violon un timbre étrange.\nLe luthier voulait recommencer. Une musicienne l’arrête : elle vient d’entendre la voix qui manquait à son quatuor.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "violon",
+      "de",
+      "travers"
+    ],
+    "sources": [],
+    "image": "/img/le-violon-de-travers-2041.webp",
+    "alt": "Affiche illustrée : Le violon de travers (2041).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-jardin-des-odeurs-2042",
+    "titre": "Le jardin des odeurs",
+    "annee": 2042,
+    "epoque": "futur",
+    "salle": "sante",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une allée de menthe accueille les patients à leur sortie.",
+    "recit": "Une allée de menthe accueille les patients à leur sortie.\nLes jardiniers espacent les plantes pour laisser chacun avancer à son rythme. Au dernier banc, un visiteur reconnaît le parfum de sa cuisine.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "jardin",
+      "des",
+      "odeurs"
+    ],
+    "sources": [],
+    "image": "/img/le-jardin-des-odeurs-2042.webp",
+    "alt": "Affiche illustrée : Le jardin des odeurs (2042).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-clavier-des-deux-rives-2043",
+    "titre": "Le clavier des deux rives",
+    "annee": 2043,
+    "epoque": "futur",
+    "salle": "numerique",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Deux ateliers séparés par un fleuve composent une chanson.",
+    "recit": "Deux ateliers séparés par un fleuve composent une chanson.\nChaque touche allume son double sur l’autre rive. Le soir du concert, le pont devient une portée de lumière.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "clavier",
+      "des",
+      "deux",
+      "rives"
+    ],
+    "sources": [],
+    "image": "/img/le-clavier-des-deux-rives-2043.webp",
+    "alt": "Affiche illustrée : Le clavier des deux rives (2043).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-fenetre-de-poche-2044",
+    "titre": "La fenêtre de poche",
+    "annee": 2044,
+    "epoque": "futur",
+    "salle": "espace",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Dans la station, une enfant ouvre une minuscule fenêtre sur la Terre.",
+    "recit": "Dans la station, une enfant ouvre une minuscule fenêtre sur la Terre.\nSon père a enregistré le ciel de leur rue au lever du jour. Elle attend le passage familier des martinets.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "fenêtre",
+      "de",
+      "poche"
+    ],
+    "sources": [],
+    "image": "/img/la-fenetre-de-poche-2044.webp",
+    "alt": "Affiche illustrée : La fenêtre de poche (2044).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "la-derniere-borne-rouge-2045",
+    "titre": "La dernière borne rouge",
+    "annee": 2045,
+    "epoque": "futur",
+    "salle": "climat-energie",
+    "type": "invention",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Une vallée décroche son dernier panneau de restriction d’eau.",
+    "recit": "Une vallée décroche son dernier panneau de restriction d’eau.\nLes habitants le gardent au musée avec le registre des fuites réparées. Sur la dernière page, on distingue encore une tache de pluie.",
+    "auteurs": [],
+    "motsCles": [
+      "La",
+      "dernière",
+      "borne",
+      "rouge"
+    ],
+    "sources": [],
+    "image": "/img/la-derniere-borne-rouge-2045.webp",
+    "alt": "Affiche illustrée : La dernière borne rouge (2045).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+  },
+  {
+    "id": "le-ticket-de-retour-2046",
+    "titre": "Le ticket de retour",
+    "annee": 2046,
+    "epoque": "futur",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [
+      "fiction"
+    ],
+    "resume": "Dans votre poche, il reste un billet pour 2026.",
+    "recit": "Dans votre poche, il reste un billet pour 2026.\nL’encre de 2046 pâlit déjà. Au verso, quelqu’un a écrit : raconte une chose dont tu veux prendre soin, et le musée restera ouvert.",
+    "auteurs": [],
+    "motsCles": [
+      "Le",
+      "ticket",
+      "de",
+      "retour"
+    ],
+    "sources": [],
+    "image": "/img/le-ticket-de-retour-2046.webp",
+    "alt": "Affiche illustrée : Le ticket de retour (2046).",
+    "credit": "Affiche pixel originale du Musée des 40 Lumières."
   }
 ]
