@@ -112,3 +112,13 @@ body.contraste .recit p:last-child{background:#000;color:#fff}
 body.sans-flou{--flou-actif:0}body.sans-flou *{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:40rem){.plan{aspect-ratio:auto;grid-template-rows:repeat(8,2.2rem)}.piece small{display:none}.piece strong{font-size:.75rem}.plan::after{display:none}.recit p:first-child::first-letter{font-size:2.6rem}}
+/* curl-moi ça : les lumières (mêmes compteurs que le terminal) et les souvenirs en relecture */
+.lumieres{color:var(--or);font-weight:700;margin:.4rem 0 0}
+.lumiere{margin:2rem 0;padding:1rem 1.25rem;background:var(--nuit2);border-radius:.6rem;border-left:4px solid var(--or)}
+.lumiere h2{margin:0 0 .5rem;color:var(--or)}
+.aide-curl,.commandes code{color:var(--doux);font-size:.9rem}
+.classement{list-style:none;padding:0}.classement li{display:flex;gap:1rem;align-items:center;padding:.35rem 0;flex-wrap:wrap}
+.classement a{flex:1 1 16rem}.classement .nombre{color:var(--or);font-weight:700;font-variant-numeric:tabular-nums}
+.jauge{flex:0 0 10rem;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--or) calc(var(--part)*100%),var(--nuit) 0)}
+.classement .futur .jauge{background:linear-gradient(90deg,var(--futur) calc(var(--part)*100%),var(--nuit) 0)}
+.souvenirs .relecture{border:1px dashed var(--doux)}.etiquette{color:var(--or);font-size:.85rem}

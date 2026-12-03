@@ -1,5 +1,8 @@
 # /etc/caddy/Caddyfile. Remplacer DOMAINE (ex. 203-0-113-7.sslip.io si pas de nom de domaine).
 DOMAINE {
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:3000
+	reverse_proxy 127.0.0.1:3000 {
+		# curl-moi ça : transmettre chaque image de /live dès qu'elle est écrite
+		flush_interval -1
+	}
 }
