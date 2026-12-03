@@ -36,24 +36,28 @@ export function brouiller(texte, f, graine = 0) {
 
 /* ─────────────────────────── Commandes copiables ─────────────────────────── */
 
-// Une commande curl complète. Si elle dépasse la ligne (domaine long, identifiant long),
-// elle est coupée avant l'adresse avec « \ » : elle reste copiable telle quelle.
+// Une commande curl complète, déjà indentée de « retrait » espaces. Si elle dépasse la ligne
+// (domaine long, identifiant long), elle est coupée avant l'adresse avec « \ » ; l'adresse
+// remonte vers la gauche autant qu'il faut pour tenir dans 80 colonnes. Elle reste copiable.
 const SIMPLE = /^[\w.=-]+$/;
 function curl(base, l, retrait = 6) {
   const url = base + l.href;
+  const marge = ' '.repeat(retrait);
+  const suite = ' '.repeat(Math.max(0, Math.min(retrait + 5, WIDTH - width(url)))) + url;
   if (l.post && !l.post.every((c) => SIMPLE.test(c))) {
-    return [...l.post.map((c, i) => `${i ? '     ' : 'curl '}--data-urlencode "${c}" \\`), `     ${url}`];
+    return [...l.post.map((c, i) => `${marge}${i ? '     ' : 'curl '}--data-urlencode "${c}" \\`), suite];
   }
   const debut = l.post ? `curl -d "${l.post.join('&')}"` : 'curl -sL';
-  return retrait + width(`${debut} ${url}`) <= WIDTH ? [`${debut} ${url}`] : [`${debut} \\`, `     ${url}`];
+  return retrait + width(`${debut} ${url}`) <= WIDTH ? [`${marge}${debut} ${url}`] : [`${marge}${debut} \\`, suite];
 }
-const commandeLignes = (base, l, retrait) => curl(base, l, retrait).map((c) => ' '.repeat(retrait) + ansi.cyan(c));
+// Les mêmes lignes, en couleur (l'indentation reste hors couleur).
+const commandeLignes = (base, l, retrait) => curl(base, l, retrait).map((c) => c.replace(/^( *)(.*)$/, (_, e, t) => e + ansi.cyan(t)));
 
 function commandes(liste, base) {
   const lw = Math.min(26, Math.max(...liste.map((l) => width(l.label))));
   return liste.flatMap((l) => {
     const cmd = curl(base, l, 6);
-    const une = `  ${ansi.gray('▸')} ${pad(truncate(l.label, lw), lw)}  ${ansi.cyan(cmd[0])}`;
+    const une = `  ${ansi.gray('▸')} ${pad(truncate(l.label, lw), lw)}  ${ansi.cyan(cmd[0].trim())}`;
     if (cmd.length === 1 && width(une) <= WIDTH) return [une];
     return [`  ${ansi.gray('▸')} ${l.label}`, ...commandeLignes(base, l, 6)];
   });
@@ -72,8 +76,12 @@ function ligneOeuvre(o, { chemin = true, annee = true, graine = o.annee, f = flo
   const debut = `  ${an} ${eclat ? OR('✦') : trait} ${eclat ? OR(ansi.bold(titre)) : ansi.bold(titre)}`;
   const lignes = [lum ? pad(debut, WIDTH - width(lum)) + lum : debut];
   if (chemin) {
-    const nature = TYPES[o.type] + (o.epoque === 'futur' ? ' · souvenir du futur' : '');
-    lignes.push(`       ${trait} ${ansi.gray('↳')} ${ansi.cyan(`/oeuvres/${o.id}`)}  ${ansi.gray(nature)}`);
+    const debutChemin = `       ${trait} ${ansi.gray('↳')} ${ansi.cyan(`/oeuvres/${o.id}`)}`;
+    const natures = o.epoque === 'futur'
+      ? [`${TYPES[o.type]} · fiction : souvenir du futur`, 'fiction : souvenir du futur', 'fiction']
+      : [TYPES[o.type]];
+    const nature = natures.find((n) => width(debutChemin) + 2 + width(n) <= WIDTH);
+    lignes.push(nature ? `${debutChemin}  ${ansi.gray(nature)}` : debutChemin);
   }
   return lignes;
 }
@@ -180,7 +188,7 @@ const blocs = {
 
   oeuvre: (b) => {
     const o = b.oeuvre, futur = o.epoque === 'futur', c = couleurSalle(o.salle);
-    const meta = `${o.annee} · ${TYPES[o.type]} · ${propre(b.salle)}${futur ? ' · souvenir du futur' : ''}`;
+    const meta = `${o.annee} · ${TYPES[o.type]} · ${propre(b.salle)}${futur ? ' · fiction : souvenir du futur' : ''}`;
     const brouille = (p) => brouiller(p, b.flou, o.annee);
     // Un paragraphe par ligne du récit ; le dernier (« Le saviez-vous ? ») a son encadré, comme sur le web.
     const paras = String(o.recit).split(/\n+/).map(propre).filter(Boolean);
@@ -190,7 +198,9 @@ const blocs = {
     const out = indente(box(corps, { title: c(meta), footer: OR(`✦ ${pluriel(o.lumieres, 'lumière')}`), width: WIDTH - 4, color: c }));
     if (saviez) out.push(...indente(box(wrap(brouille(saviez), WIDTH - 8), { title: OR(ansi.bold('Le saviez-vous ?')), width: WIDTH - 4, color: OR })));
     if (futur && b.flou) out.push('', `  ${ansi.magenta(`Ce souvenir s'efface : ${Math.round((b.flou / 6) * 100)} % brouillé à cette heure de la nuit.`)}`);
-    if (o.sources.length) out.push('', `  ${ansi.bold('Sources')}`, ...o.sources.map((s) => `    ${ansi.gray('↗')} ${propre(s)}`));
+    // Une adresse trop longue est repliée sur plusieurs lignes plutôt que coupée : elle reste complète.
+    if (o.sources.length) out.push('', `  ${ansi.bold('Sources')}`, ...o.sources.flatMap((s) =>
+      wrap(propre(s), WIDTH - 6).map((l, i) => `${i ? '      ' : `    ${ansi.gray('↗')} `}${l}`)));
     return out;
   },
 
@@ -268,7 +278,7 @@ const blocs = {
     ...(b.erreurs ? [`  ${ansi.red(ansi.bold('Souvenir refusé :'))}`, ...b.erreurs.map((e) => `    ${ansi.red('-')} ${propre(e)}`), ''] : []),
     `  ${ansi.bold('Proposer un souvenir de 2046')}`,
     `  ${ansi.gray('Titre : 3 à 80 caractères · année : 2027 à 2046 · texte : 10 à 500 caractères')}`,
-    ...curl(base, { href: '/expo', post: ['titre=Mon souvenir de 2046', 'annee=2040', 'texte=Ce que j’ai vu ce jour-là…'] }).map((l) => `    ${ansi.cyan(l)}`)
+    ...commandeLignes(base, { href: '/expo', post: ['titre=Mon souvenir de 2046', 'annee=2040', 'texte=Ce que j’ai vu ce jour-là…'] }, 4)
   ],
 
   // Titres entiers, échelle fixe (au moins 10) : une seule lumière ne remplit pas toute la barre.
@@ -472,14 +482,15 @@ function imageLive(d, { courante, k = 0, eclat = false, glitch = false, finale =
 }
 
 // Ne renvoie que les lignes qui changent : on remonte en haut de l'image, on saute les lignes
-// identiques (simple saut de ligne) et on réécrit les autres. Chaque morceau finit par un saut
+// identiques (simple saut de ligne) et on réécrit les autres, puis on efface ce qui reste dessous. Chaque morceau finit par un saut
 // de ligne : curl l'affiche aussitôt, même sans -N.
 function morceaux(images) {
   let avant = [];
   return images.map(({ lignes, ms }) => {
     const l = lignes.map((x) => (width(x) > WIDTH ? truncate(x, WIDTH) : x));
     const monte = avant.length ? `\x1b[${avant.length}A\r` : '';
-    const corps = l.map((x, i) => (x === avant[i] ? '' : `${x}\x1b[K`)).join('\n');
+    // La dernière ligne est toujours réécrite : l'effacement ESC[J qui la suit la viderait sinon.
+    const corps = l.map((x, i) => (x === avant[i] && i < l.length - 1 ? '' : `${x}\x1b[K`)).join('\n');
     avant = l;
     return { morceau: monte + corps + '\x1b[J\n', ms };
   });

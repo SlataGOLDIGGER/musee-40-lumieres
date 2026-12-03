@@ -12,12 +12,21 @@ const carteOeuvre = (o) => `
   </li>`;
 
 const blocs = {
+  'scene-salle': ({salle:s}) => s.oeuvres.length ? `<section class="galerie" hidden aria-label="Galerie interactive">
+    <h2>Dans la galerie</h2><p>Flèches pour marcher, Entrée pour lire, Échap pour revenir au plan.</p>
+    <div class="fenetre" tabindex="0" role="group" aria-label="Marcher dans la salle">
+      <div class="rail" aria-hidden="true">${s.oeuvres.map(o=>`<figure data-url="/oeuvres/${esc(o.id)}" data-nom="${esc(o.titre)}" data-note="${esc(o.resume)}" data-date="${o.annee}${o.epoque==='futur'?' · Fiction':''}">
+      <img loading="lazy" src="${esc(o.image)}" alt=""><figcaption>${o.annee}</figcaption></figure>`).join('')}</div>
+      <span class="marcheur" aria-hidden="true"></span></div>
+    <div class="commandes"><button type="button" data-pas="-1">Précédente</button><button type="button" data-pas="1">Suivante</button></div>
+    <div class="cartel" aria-live="polite" aria-atomic="true"><strong></strong><p></p><a>Lire la fiche</a></div>
+    </section><script src="/salle.js" defer></script>` : '',
   texte: (b) => `<section class="texte">${b.titre ? `<h2>${b.href ? lien({ href: b.href, label: b.titre }) : esc(b.titre)}</h2>` : ''}<p>${esc(b.contenu)}</p></section>`,
   'liste-oeuvres': (b) => b.oeuvres.length ? `<ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul>` : '<p class="vide">Cette salle attend encore ses œuvres.</p>',
   oeuvre: ({ oeuvre: o, flou }) => `
     <article class="oeuvre ${o.epoque}"${flou ? ` style="--flou:${flou}px" data-souvenir` : ''}>
-      ${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.alt)}" loading="lazy" width="640" height="400">` : ''}
-      <p class="meta">${o.annee} · ${esc(o.type)}${o.epoque === 'futur' ? ' · souvenir du futur' : ''}</p>
+      ${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.alt)}" loading="lazy" width="640" height="400"><small class="credit">${esc(o.credit)}</small>` : ''}
+      <p class="meta">${o.annee} · ${esc(o.type)}${o.epoque === 'futur' ? ' · fiction : souvenir du futur' : ''}</p>
       <div class="recit">${esc(o.recit).split('\n').map((p) => `<p>${p}</p>`).join('')}</div>
       ${o.auteurs.length ? `<p><strong>Par :</strong> ${esc(o.auteurs.join(', '))}</p>` : ''}
       ${o.sources.length ? `<h2>Sources</h2><ul>${o.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(s)}</a></li>`).join('')}</ul>` : ''}
@@ -86,9 +95,11 @@ export function renderHtml(page) {
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pixel.css">
 <script src="/a11y.js" defer></script>
+<script src="/pixel.js" defer></script>
 </head>
-<body>
+<body class="pixel">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <a class="logo" href="/">${NOM_MUSEE}</a>
@@ -100,6 +111,7 @@ export function renderHtml(page) {
     <button type="button" data-a11y="texte">A+ Texte</button>
     <button type="button" data-a11y="contraste">Contraste</button>
     <button type="button" data-a11y="mouvement">Sans flou</button>
+    <button type="button" data-a11y="sobre">Style sobre</button>
   </div>
 </header>
 ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.fil.map((l, i) => `<li>${i === page.fil.length - 1 ? `<span aria-current="page">${esc(l.label)}</span>` : lien(l)}</li>`).join('')}</ol></nav>` : ''}
