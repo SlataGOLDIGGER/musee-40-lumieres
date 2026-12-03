@@ -1,6 +1,6 @@
 # Le Musée des 40 Lumières
 
-Les réussites de l'Humanité entre 2006 et 2046. Nuit de l'Info 2026, équipe **WAKANDA ONE NIGHT**.
+Les réussites de l'Humanité entre 2006 et 2046. Nuit de l'Info 2026, équipe **WAKANDA BY NIGHT**.
 
 - Sujet national : le Musée. Défis annexes : curl-moi ça, IA qu'à demander (MCP), To IA or not to BE (Gardien), GreenSkill, Prends tes ailes ! (300 Mo).
 
@@ -32,16 +32,16 @@ requête ─► server.js ─► pages.js (objet page neutre) ─┬─► rende
 
 **Règle d'or : personne ne lit les JSON directement.** Tout le monde passe par les 8 fonctions de `src/data.js` :
 
-| Fonction | Renvoie |
-| --- | --- |
-| `listSalles()` | salles triées, avec `nbOeuvres` |
-| `getSalle(id)` | salle + ses œuvres triées par année, ou `null` |
-| `getOeuvre(id)` | une œuvre, ou `null` |
-| `searchOeuvres({ q, salle, epoque, type, tag, de, a })` | œuvres filtrées (texte sans accents) |
-| `getFrise()` | `[{ annee, oeuvres }]` |
-| `listParcours()`, `getParcours(id)` | parcours avec les œuvres résolues |
-| `listSouvenirs({ statut })` | souvenirs de l'expo éphémère |
-| `addSouvenir(input)` | souvenir créé (`en_attente`), lève une `ZodError` si invalide |
+| Fonction                                                  | Renvoie                                                              |
+| --------------------------------------------------------- | -------------------------------------------------------------------- |
+| `listSalles()`                                          | salles triées, avec `nbOeuvres`                                   |
+| `getSalle(id)`                                          | salle + ses œuvres triées par année, ou `null`                  |
+| `getOeuvre(id)`                                         | une œuvre, ou `null`                                              |
+| `searchOeuvres({ q, salle, epoque, type, tag, de, a })` | œuvres filtrées (texte sans accents)                               |
+| `getFrise()`                                            | `[{ annee, oeuvres }]`                                             |
+| `listParcours()`, `getParcours(id)`                   | parcours avec les œuvres résolues                                  |
+| `listSouvenirs({ statut })`                             | souvenirs de l'expo éphémère                                      |
+| `addSouvenir(input)`                                    | souvenir créé (`en_attente`), lève une `ZodError` si invalide |
 
 Les formats (œuvre, salle, parcours, souvenir) sont dans `src/schemas.js` et détaillés dans le journal (section 5). Les données de `data/` sont **factices** : SLATA les remplace pendant la nuit, le format ne bouge plus.
 
@@ -49,13 +49,13 @@ L'objet page renvoyé par `src/pages.js` : `{ titre, fil, intro, blocs, liens, s
 
 ## Qui fait quoi, et où
 
-| Qui | Défi | Tes fichiers | Point de départ |
-| --- | --- | --- | --- |
-| SLATA | Musée | `data/*.json`, `src/pages.js`, `src/render/html.js`, `public/style.css`, `public/plan.js` | Tout tourne déjà avec 8 œuvres factices. |
-| Membre 1 | curl-moi ça | `src/render/text.js`, `src/negociation.js` | Le rendu texte de base marche (`curl -sL localhost:3000/frise`). À faire : frise ASCII, mise en page, version texte de `/gardien` et `/coulisses`, test `curl -sL --max-time 10` sur l'URL en ligne. |
-| Membre 2 | IA qu'à demander | `src/mcp/` | Les 4 tools sont écrits dans `src/mcp/tools.js`. À faire : les brancher sur un `McpServer` avec le transport Streamable HTTP à la place du stub `/mcp` de `src/server.js`, sécurité (limite de requêtes, validation), `README-MCP.md`. |
-| Membre 3 | To IA or not to BE | `src/gardien/`, `public/gardien.html` | Marche en mode scripté sans clé. Avec `ANTHROPIC_API_KEY`, appelle Claude via `fetch`. À faire : le prompt, la personnalité, le verdict justifié, l'interface. Le serveur reste **sans état**. |
-| Membre 4 | GreenSkill + Red Bull | `.claude/skills/`, `public/coulisses.html` | `/coulisses.json` donne la mémoire en direct. À faire : skill `/greenskill-analyser`, test de charge, page Coulisses. |
+| Qui       | Défi                 | Tes fichiers                                                                                        | Point de départ                                                                                                                                                                                                                                       |
+| --------- | --------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SLATA     | Musée                | `data/*.json`, `src/pages.js`, `src/render/html.js`, `public/style.css`, `public/plan.js` | Tout tourne déjà avec 8 œuvres factices.                                                                                                                                                                                                            |
+| J-Daniel  | curl-moi ça          | `src/render/text.js`, `src/negociation.js`                                                      | Le rendu texte de base marche (`curl -sL localhost:3000/frise`). À faire : frise ASCII, mise en page, version texte de `/gardien` et `/coulisses`, test `curl -sL --max-time 10` sur l'URL en ligne.                                          |
+| J-Daniel  | IA qu'à demander     | `src/mcp/`                                                                                        | Les 4 tools sont écrits dans `src/mcp/tools.js`. À faire : les brancher sur un `McpServer` avec le transport Streamable HTTP à la place du stub `/mcp` de `src/server.js`, sécurité (limite de requêtes, validation), `README-MCP.md`. |
+| Maïmouna | To IA or not to BE    | `src/gardien/`, `public/gardien.html`                                                           | Marche en mode scripté sans clé. Avec `ANTHROPIC_API_KEY`, appelle Claude via `fetch`. À faire : le prompt, la personnalité, le verdict justifié, l'interface. Le serveur reste **sans état**.                                         |
+| Vaneck    | GreenSkill + Red Bull | `.claude/skills/`, `public/coulisses.html`                                                      | `/coulisses.json` donne la mémoire en direct. À faire : skill `/greenskill-analyser`, test de charge, page Coulisses.                                                                                                                            |
 
 Si tu as besoin d'une nouvelle fonction de données, ajoute-la dans `data.js` et préviens SLATA : ne duplique pas de lecture de fichier.
 
@@ -68,16 +68,16 @@ Si tu as besoin d'une nouvelle fonction de données, ajoute-la dans `data.js` et
 
 ## Routes
 
-| Route | Rôle |
-| --- | --- |
-| `/` | Plan du musée vu de dessus, avatar au clavier (flèches, ZQSD, Entrée) ou au clic |
-| `/visite` | Visite en liste, accessible sans le plan |
-| `/frise`, `/salles/:id`, `/oeuvres/:id`, `/parcours`, `/parcours/:id` | Pages du musée |
-| `/expo` (GET, POST) | Expo éphémère : souvenirs de 2046 |
-| `/gardien`, `/api/gardien` | Le Gardien (chatbot) |
-| `/mcp` | Serveur MCP (stub en 501 pour l'instant) |
-| `/coulisses`, `/coulisses.json` | Mémoire en direct |
-| `/sante` | Contrôle de vie pour l'hébergeur |
+| Route                                                                           | Rôle                                                                               |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `/`                                                                           | Plan du musée vu de dessus, avatar au clavier (flèches, ZQSD, Entrée) ou au clic |
+| `/visite`                                                                     | Visite en liste, accessible sans le plan                                            |
+| `/frise`, `/salles/:id`, `/oeuvres/:id`, `/parcours`, `/parcours/:id` | Pages du musée                                                                     |
+| `/expo` (GET, POST)                                                           | Expo éphémère : souvenirs de 2046                                                |
+| `/gardien`, `/api/gardien`                                                  | Le Gardien (chatbot)                                                                |
+| `/mcp`                                                                        | Serveur MCP (stub en 501 pour l'instant)                                            |
+| `/coulisses`, `/coulisses.json`                                             | Mémoire en direct                                                                  |
+| `/sante`                                                                      | Contrôle de vie pour l'hébergeur                                                  |
 
 Chaque page du musée répond en HTML au navigateur et en texte à `curl`, `wget`, `httpie`… Forcer : `?format=texte` ou `?format=html`.
 
