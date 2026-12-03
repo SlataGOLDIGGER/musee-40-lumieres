@@ -1,29 +1,38 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Gardien · Le Musée des 40 Lumières</title><link rel="stylesheet" href="/style.css"></head>
-<body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Gardien · Le Musée des 40 Lumières</title>
+<meta name="description" content="Le Gardien de la salle du futur vous soupçonne d'être une IA. Cinq à huit questions pour le convaincre du contraire.">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pixel.css">
+<link rel="stylesheet" href="/gardien.css">
+<script src="/a11y.js" defer></script>
+<script src="/pixel.js" defer></script>
+<script src="/gardien.js" defer></script>
+</head>
+<body class="pixel">
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="entete"><a class="logo" href="/">Le Musée des 40 Lumières</a><nav aria-label="Navigation principale"><ul><li><a href="/visite">Visite en liste</a></li><li><a href="/">Plan</a></li></ul></nav></header>
-<main id="contenu">
+<header class="entete">
+  <a class="logo" href="/">Le Musée des 40 Lumières</a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="/visite">Visite en liste</a></li><li><a href="/frise">Frise</a></li>
+    <li><a href="/parcours">Visites guidées</a></li><li><a href="/expo">Expo éphémère</a></li><li><a href="/lumieres">Lumières</a></li><li><a href="/gardien" aria-current="page">Le Gardien</a></li>
+  </ul></nav>
+  <div class="reglages" aria-label="Réglages d'accessibilité">
+    <button type="button" data-a11y="texte">A+ Texte</button>
+    <button type="button" data-a11y="contraste">Contraste</button>
+    <button type="button" data-a11y="mouvement">Sans flou</button>
+    <button type="button" data-a11y="sobre">Style sobre</button>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
   <h1>Le Gardien de la salle du futur</h1>
-  <p class="intro">Avant d'entrer, le Gardien doit s'assurer que vous êtes bien humain. Vous pouvez partir quand vous voulez.</p>
-  <!-- Membre 3 : interface à embellir. L'historique vit dans le navigateur, le serveur ne garde rien. -->
-  <ol id="fil" aria-live="polite" class="souvenirs"></ol>
-  <form id="f" class="souvenir"><label>Votre réponse <textarea id="m" rows="2" maxlength="600" required></textarea></label><button>Répondre</button></form>
-  <p><a href="/">Quitter l'interrogatoire</a></p>
+  <p class="intro">Des IA se font passer pour des visiteurs. Avant d'ouvrir la salle du futur, le Gardien vous interroge : cinq à huit réponses, puis son verdict. Vous pouvez partir quand vous voulez.</p>
+  <div id="gardien-app"></div>
+  <noscript><p>Le Gardien a besoin de JavaScript pour mener son interrogatoire. Le reste du musée se visite sans : <a href="/visite">visite en liste</a>.</p></noscript>
 </main>
-<script>
-const hist = [], fil = document.getElementById('fil'), f = document.getElementById('f'), m = document.getElementById('m');
-const ajouter = (qui, t) => { const li = document.createElement('li'); li.innerHTML = '<strong></strong><p></p>'; li.children[0].textContent = qui; li.children[1].textContent = t; fil.append(li); };
-async function tour() {
-  const r = await fetch('/api/gardien', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ historique: hist }) });
-  const j = await r.json();
-  if (!r.ok) return ajouter('Gardien', j.erreur || 'Erreur');
-  hist.push({ role: 'assistant', content: j.texte }); ajouter('Gardien', j.texte);
-  if (j.fini) f.hidden = true;
-}
-f.addEventListener('submit', (e) => { e.preventDefault(); hist.push({ role: 'user', content: m.value }); ajouter('Vous', m.value); m.value = ''; tour(); });
-tour();
-</script>
-</body></html>
+<footer><p>Le Musée des 40 Lumières · Nuit de l'Info 2026 · équipe WAKANDA ONE NIGHT · <a href="/coulisses">Coulisses</a> · Défi « To IA or not to BE »</p></footer>
+</body>
+</html>
