@@ -19,7 +19,7 @@ const blocs = {
   texte: (b) => [b.titre && `## ${b.titre}${b.href ? `  → ${b.href}` : ''}`, couper(b.contenu)].filter(Boolean).join('\n'),
   'liste-oeuvres': (b) => b.oeuvres.map(oeuvreCourte).join('\n') || '  (salle vide)',
   oeuvre: ({ oeuvre: o }) => [
-    `${o.annee} · ${o.type}${o.epoque === 'futur' ? ' · souvenir du futur' : ''}`, '', couper(o.recit),
+    `${o.annee} · ${o.type}${o.epoque === 'futur' ? ' · souvenir du futur' : ''}`, '', o.recit.split('\n').map((p) => couper(p)).join('\n\n'),
     o.auteurs.length && `\nPar : ${o.auteurs.join(', ')}`,
     o.sources.length && `\nSources :\n${o.sources.map((s) => `  ${s}`).join('\n')}`
   ].filter(Boolean).join('\n'),
