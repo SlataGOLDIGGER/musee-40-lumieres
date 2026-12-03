@@ -1,56 +1,458 @@
 [
   {
-    "id": "crispr-2012", "titre": "CRISPR-Cas9, les ciseaux génétiques", "annee": 2012, "epoque": "reel", "salle": "sante", "type": "decouverte", "tags": ["collectif"],
-    "resume": "Deux chercheuses montrent qu'on peut couper l'ADN à un endroit précis : la génétique change d'échelle.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. En 2012, Emmanuelle Charpentier et Jennifer Doudna publient une méthode pour programmer une enzyme bactérienne afin de couper l'ADN là où on le souhaite. Prix Nobel de chimie 2020.",
-    "auteurs": ["Emmanuelle Charpentier", "Jennifer Doudna"], "motsCles": ["génétique", "ADN", "Nobel"],
-    "sources": ["https://www.nobelprize.org/prizes/chemistry/2020/summary/"]
+    "id": "cellules-ips-2006",
+    "titre": "Remonter le temps des cellules : les cellules iPS",
+    "annee": 2006,
+    "epoque": "reel",
+    "salle": "sante",
+    "type": "decouverte",
+    "tags": [
+      "nobel"
+    ],
+    "resume": "Shinya Yamanaka prouve qu'une cellule de peau adulte peut redevenir une cellule capable de tout devenir. Le temps d'une cellule n'est plus à sens unique.",
+    "recit": "Toutes les cellules de notre corps viennent d'une cellule unique, capable de devenir peau, cœur ou neurone. En grandissant, chacune se spécialise, et pendant longtemps on a cru ce chemin sans retour.\nEn 2006, au Japon, Shinya Yamanaka et son équipe de l'université de Kyoto partent d'une liste de 24 gènes candidats et la réduisent, test après test, à quatre seulement. En les introduisant dans des cellules de peau de souris, ils les font revenir à un état de jeunesse : ce sont les cellules souches pluripotentes induites, ou cellules iPS. En 2007, la même équipe réussit avec des cellules de peau humaine.\nLa promesse est immense : fabriquer en laboratoire des cellules du patient lui-même, pour étudier une maladie ou, un jour, réparer un organe, sans passer par des embryons. En 2012, Shinya Yamanaka partage le prix Nobel de médecine avec John Gurdon, qui avait montré dès les années 1960 chez la grenouille qu'une cellule spécialisée garde toute l'information pour redevenir autre chose.\nLe saviez-vous ? Yamanaka a trouvé la recette en partant de 24 candidats et en retirant les gènes un par un, comme on cherche l'ingrédient d'une recette. Il en restait quatre.",
+    "auteurs": [
+      "Shinya Yamanaka",
+      "Kazutoshi Takahashi"
+    ],
+    "motsCles": [
+      "cellules souches",
+      "reprogrammation",
+      "médecine régénérative",
+      "Kyoto",
+      "Nobel de médecine",
+      "pluripotence"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2012/press-release/",
+      "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+      "https://www.ucsf.edu/news/2012/10/104393/archive-shinya-yamanaka-wins-2012-nobel-prize-medicine"
+    ]
   },
   {
-    "id": "vaccins-arnm-2020", "titre": "Les vaccins à ARN messager", "annee": 2020, "epoque": "reel", "salle": "sante", "type": "invention", "tags": ["collectif"],
-    "resume": "Des décennies de recherche obstinée permettent de produire un vaccin en moins d'un an.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Les travaux de Katalin Karikó et Drew Weissman sur l'ARN modifié rendent possibles les vaccins contre la Covid-19. Prix Nobel de médecine 2023.",
-    "auteurs": ["Katalin Karikó", "Drew Weissman"], "motsCles": ["vaccin", "ARN", "pandémie", "Nobel"],
-    "sources": ["https://www.nobelprize.org/prizes/medicine/2023/summary/"]
+    "id": "crispr-2012",
+    "titre": "CRISPR-Cas9, les ciseaux génétiques",
+    "annee": 2012,
+    "epoque": "reel",
+    "salle": "sante",
+    "type": "decouverte",
+    "tags": [
+      "collectif",
+      "nobel",
+      "pionnieres"
+    ],
+    "resume": "Deux chercheuses transforment une arme de bactérie en ciseaux capables de couper l'ADN à la lettre près. La génétique devient un traitement de texte.",
+    "recit": "Pendant des millions d'années, des bactéries ont gardé en mémoire des morceaux d'ADN des virus qui les attaquaient, pour les reconnaître et les découper la fois suivante. Personne ne savait à quoi servaient ces étranges répétitions, baptisées CRISPR.\nEn juin 2012, Emmanuelle Charpentier, microbiologiste française, et Jennifer Doudna, biochimiste américaine, publient dans la revue Science une découverte simple et vertigineuse : on peut détourner ce système. Il suffit de donner à l'enzyme Cas9 un petit guide d'ARN pour qu'elle aille couper l'ADN exactement à l'endroit choisi, chez n'importe quel être vivant.\nEn quelques années, des milliers de laboratoires adoptent l'outil, bon marché et facile à utiliser. Fin 2023, le Royaume-Uni autorise le premier médicament issu de CRISPR, qui soigne la drépanocytose, une maladie du sang. En 2020, les deux chercheuses reçoivent le prix Nobel de chimie : c'est la première fois qu'un Nobel scientifique est partagé par deux femmes seulement.\nLe saviez-vous ? Le nom CRISPR a été proposé par Francisco Mojica, un microbiologiste espagnol de l'université d'Alicante. Dès 1992, il avait repéré ces étranges répétitions chez des microbes des salines de Santa Pola, au bord de la Méditerranée. Une curiosité de bord de mer est devenue l'un des outils les plus puissants de la biologie.",
+    "auteurs": [
+      "Emmanuelle Charpentier",
+      "Jennifer Doudna"
+    ],
+    "motsCles": [
+      "génétique",
+      "ADN",
+      "ciseaux moléculaires",
+      "édition du génome",
+      "Cas9",
+      "bactéries",
+      "drépanocytose",
+      "Nobel de chimie"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/chemistry/2020/summary/",
+      "https://www.science.org/doi/10.1126/science.1225829",
+      "https://www.embo.org/people/fascinated-by-crispr-for-three-decades/"
+    ]
   },
   {
-    "id": "boson-higgs-2012", "titre": "Le boson de Higgs", "annee": 2012, "epoque": "reel", "salle": "espace", "type": "decouverte", "tags": ["collectif"],
-    "resume": "Des milliers de physiciens du CERN observent la particule qui explique la masse des autres.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Le 4 juillet 2012, les expériences ATLAS et CMS du LHC annoncent l'observation d'une particule compatible avec le boson de Higgs, prédit en 1964.",
-    "auteurs": ["Collaborations ATLAS et CMS"], "motsCles": ["physique", "CERN", "LHC"],
-    "sources": ["https://home.cern/science/physics/higgs-boson"]
+    "id": "boson-higgs-2012",
+    "titre": "Le boson de Higgs",
+    "annee": 2012,
+    "epoque": "reel",
+    "salle": "espace",
+    "type": "decouverte",
+    "tags": [
+      "collectif",
+      "nobel",
+      "europe"
+    ],
+    "resume": "Des milliers de physiciens du CERN trouvent la particule imaginée en 1964 pour expliquer pourquoi la matière a une masse. Un vieux rêve devient réel.",
+    "recit": "En 1964, plusieurs physiciens, dont le Belge François Englert, son collègue Robert Brout et le Britannique Peter Higgs, imaginent qu'un champ invisible remplit tout l'Univers et donne leur masse aux particules. Sans lui, pas d'atomes, pas d'étoiles, pas de nous. Mais ce champ devrait laisser une trace : une particule, le boson de Higgs. Personne ne l'a jamais vue.\nPour la chercher, l'Europe construit le plus grand instrument scientifique jamais bâti : le LHC, un anneau de 27 kilomètres enterré à une centaine de mètres sous la frontière franco-suisse, où des protons se percutent à une vitesse proche de celle de la lumière.\nLe 4 juillet 2012, au CERN, les équipes des expériences ATLAS et CMS, plus de 6 000 personnes venues du monde entier, annoncent la découverte. L'amphithéâtre se lève et applaudit. L'année suivante, Englert et Higgs reçoivent le prix Nobel de physique.\nLe saviez-vous ? Ce jour-là, Peter Higgs, 83 ans, était dans la salle. On l'a vu essuyer une larme : il avait attendu presque cinquante ans pour voir sa particule exister.",
+    "auteurs": [
+      "Collaborations ATLAS et CMS",
+      "François Englert",
+      "Peter Higgs"
+    ],
+    "motsCles": [
+      "physique",
+      "CERN",
+      "LHC",
+      "particules",
+      "masse",
+      "accélérateur",
+      "Nobel de physique"
+    ],
+    "sources": [
+      "https://home.cern/science/physics/higgs-boson",
+      "https://www.nobelprize.org/prizes/physics/2013/summary/"
+    ]
   },
   {
-    "id": "ondes-gravitationnelles-2015", "titre": "On entend l'Univers : les ondes gravitationnelles", "annee": 2015, "epoque": "reel", "salle": "espace", "type": "decouverte", "tags": [],
-    "resume": "LIGO capte le frisson de l'espace-temps causé par deux trous noirs qui fusionnent.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Le 14 septembre 2015, les détecteurs LIGO enregistrent pour la première fois des ondes gravitationnelles, prédites par Einstein un siècle plus tôt.",
-    "auteurs": ["Collaborations LIGO et Virgo"], "motsCles": ["Einstein", "trous noirs", "LIGO"],
-    "sources": ["https://www.ligo.caltech.edu/page/press-release-gw150914"]
+    "id": "ice-bucket-challenge-2014",
+    "titre": "L'Ice Bucket Challenge : un seau d'eau glacée contre la maladie de Charcot",
+    "annee": 2014,
+    "epoque": "reel",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [
+      "collectif",
+      "insolite"
+    ],
+    "resume": "Des millions de personnes se versent un seau d'eau glacée sur la tête. Le défi récolte plus de 115 millions de dollars et aide à trouver un gène de la maladie.",
+    "recit": "La sclérose latérale amyotrophique, ou SLA, appelée maladie de Charcot en France, paralyse peu à peu les muscles. Elle reste incurable, et la recherche manque d'argent et d'attention.\nAu cours de l'été 2014, deux jeunes Américains atteints de la maladie, Pat Quinn et Pete Frates, ancien capitaine de l'équipe de baseball de Boston College, popularisent un défi un peu fou : se filmer en train de se renverser un seau d'eau glacée sur la tête, faire un don, puis lancer le défi à trois amis. En juillet et en août, la vague traverse les réseaux sociaux du monde entier, des cours d'école aux plateaux de télévision.\nEn 2014, le défi rapporte plus de 115 millions de dollars pour la lutte contre la maladie. Une partie finance le projet international MinE, qui analyse l'ADN de milliers de malades. En juillet 2016, ses chercheurs annoncent dans la revue Nature Genetics la découverte d'un nouveau gène lié à la maladie, NEK1, une piste pour de futurs traitements.\nLe saviez-vous ? Pat Quinn et Pete Frates n'ont pas inventé le seau d'eau glacée, mais ils lui ont donné une cause. Une vidéo de quelques secondes, faite pour rire, a prouvé qu'un geste minuscule répété par des millions de personnes peut faire avancer la science.",
+    "auteurs": [
+      "Pat Quinn",
+      "Pete Frates",
+      "Des millions de participants"
+    ],
+    "motsCles": [
+      "maladie de Charcot",
+      "SLA",
+      "solidarité",
+      "réseaux sociaux",
+      "dons",
+      "recherche médicale",
+      "NEK1",
+      "défi"
+    ],
+    "sources": [
+      "https://www.als.org/blog/breaking-research-news-largest-ever-study-inherited-als-identifies-new-als-gene-nek1",
+      "https://time.com/4426072/ice-bucket-challenge-als-discovery/",
+      "https://www.npr.org/2020/11/23/937859693/ice-bucket-challenge-co-creator-dies-at-37"
+    ]
   },
   {
-    "id": "enzyme-plastique-2018", "titre": "L'enzyme qui mange le plastique, améliorée par erreur", "annee": 2018, "epoque": "reel", "salle": "hasards", "type": "hasard", "tags": ["insolite"],
-    "resume": "En étudiant une enzyme qui dégrade le PET, des chercheurs la rendent par accident plus efficace.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. En 2018, une équipe des universités de Portsmouth et du NREL modifie la PETase pour comprendre son fonctionnement et obtient par hasard une version plus performante.",
-    "auteurs": ["John McGeehan", "Gregg Beckham"], "motsCles": ["recyclage", "PET", "enzyme"],
-    "sources": ["https://www.pnas.org/doi/10.1073/pnas.1718804115"]
+    "id": "philae-comete-2014",
+    "titre": "Philae se pose sur une comète",
+    "annee": 2014,
+    "epoque": "reel",
+    "salle": "espace",
+    "type": "aventure",
+    "tags": [
+      "collectif",
+      "europe"
+    ],
+    "resume": "Après dix ans de voyage, l'Europe pose pour la première fois un robot sur une comète. Il rebondit, vacille, mais envoie ses images et ses mesures.",
+    "recit": "Une comète est un vestige de la naissance du système solaire, il y a plus de quatre milliards d'années. Pour la comprendre, l'Agence spatiale européenne envoie la sonde Rosetta, lancée en 2004, rejoindre la comète 67P/Tchourioumov-Guérassimenko. En août 2014, après dix ans de voyage, Rosetta arrive enfin et se met en orbite : c'est la première fois qu'un engin accompagne une comète.\nLe 12 novembre 2014, son petit robot Philae se détache et descend pendant sept heures vers la surface. À Darmstadt, en Allemagne, la salle de contrôle attend le signal. Il arrive : Philae a touché la comète, c'est la première fois dans l'histoire qu'un engin se pose sur un tel astre.\nL'atterrissage ne se passe pas comme prévu : les harpons censés ancrer le robot ne se déclenchent pas. Philae rebondit et finit dans une zone d'ombre, où ses panneaux solaires reçoivent peu de lumière. Il a le temps d'envoyer ses premières mesures avant de s'endormir.\nLe saviez-vous ? Les messages entre la Terre et la sonde mettaient près d'une demi-heure à voyager à la vitesse de la lumière. Les équipes ont donc suivi l'atterrissage avec une demi-heure de retard sur la réalité.",
+    "auteurs": [
+      "Agence spatiale européenne",
+      "DLR",
+      "CNES"
+    ],
+    "motsCles": [
+      "comète",
+      "Rosetta",
+      "Philae",
+      "ESA",
+      "système solaire",
+      "atterrissage",
+      "exploration spatiale"
+    ],
+    "sources": [
+      "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Touchdown!_Rosetta_s_Philae_probe_lands_on_comet",
+      "https://www.jpl.nasa.gov/news/rosettas-philae-makes-historic-first-landing-on-a-comet/",
+      "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Philae_s_extraordinary_comet_landing_relived"
+    ]
   },
   {
-    "id": "fusion-ignition-2022", "titre": "Plus d'énergie que d'énergie apportée", "annee": 2022, "epoque": "reel", "salle": "climat-energie", "type": "decouverte", "tags": [],
-    "resume": "Une expérience de fusion produit pour la première fois plus d'énergie que celle des lasers qui l'ont déclenchée.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Le 5 décembre 2022, la National Ignition Facility atteint l'ignition : une étape symbolique vers une énergie abondante.",
-    "auteurs": ["National Ignition Facility"], "motsCles": ["fusion", "énergie", "laser"],
-    "sources": ["https://lasers.llnl.gov/science/achieving-fusion-ignition"]
+    "id": "malala-nobel-2014",
+    "titre": "Malala, 17 ans, prix Nobel de la paix",
+    "annee": 2014,
+    "epoque": "reel",
+    "salle": "societe",
+    "type": "aventure",
+    "tags": [
+      "jeunesse",
+      "nobel",
+      "pionnieres"
+    ],
+    "resume": "À 17 ans, Malala Yousafzai devient la plus jeune lauréate d'un prix Nobel, avec Kailash Satyarthi, pour le droit de tous les enfants à l'éducation.",
+    "recit": "Dans la vallée de la Swat, au Pakistan, Malala Yousafzai défend dès l'enfance le droit des filles à aller à l'école, quand les talibans l'interdisent. En 2012, à 15 ans, elle est visée par une attaque en rentrant de classe. Elle survit, est soignée au Royaume-Uni, et continue.\nLe 10 octobre 2014, le comité Nobel annonce que le prix de la paix est partagé entre elle et l'Indien Kailash Satyarthi, né en 1954, qui défend de longue date les enfants contraints au travail. Ils sont récompensés, dit le comité, pour leur lutte contre l'oppression des enfants et des jeunes et pour le droit de tous les enfants à l'éducation. À 17 ans, Malala est la plus jeune lauréate de l'histoire du prix.\nLe prix a fait de leur combat une cause mondiale : il rappelle que des millions d'enfants n'ont toujours pas accès à l'école, et qu'une voix très jeune peut faire bouger les adultes.\nLe saviez-vous ? Quand la nouvelle est tombée, Malala était en classe, et elle a terminé sa journée de cours avant de répondre aux journalistes.",
+    "auteurs": [
+      "Malala Yousafzai",
+      "Kailash Satyarthi"
+    ],
+    "motsCles": [
+      "éducation",
+      "droits des enfants",
+      "paix",
+      "courage",
+      "filles",
+      "Nobel de la paix",
+      "jeunesse"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/peace/2014/summary/",
+      "https://www.guinnessworldrecords.com/world-records/youngest-nobel-peace-prize-winner",
+      "https://www.pbs.org/newshour/world/malala-yousafzai-and-kailash-satyarthi-honor-forgotten-children"
+    ]
   },
   {
-    "id": "kit-lepine-2031", "titre": "Le parapluie qui recharge les téléphones", "annee": 2031, "epoque": "futur", "salle": "societe", "type": "invention", "tags": ["insolite", "lepine"],
-    "resume": "Souvenir du futur : une lycéenne remporte le concours Lépine avec un parapluie solaire.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Fiction. Ce souvenir commence déjà à s'effacer...",
-    "auteurs": [], "motsCles": ["Lépine", "solaire"], "sources": []
+    "id": "ondes-gravitationnelles-2015",
+    "titre": "On entend l'Univers : les ondes gravitationnelles",
+    "annee": 2015,
+    "epoque": "reel",
+    "salle": "espace",
+    "type": "decouverte",
+    "tags": [
+      "collectif",
+      "nobel"
+    ],
+    "resume": "LIGO capte le frisson de l'espace-temps causé par deux trous noirs qui ont fusionné il y a 1,3 milliard d'années. L'Univers devient audible.",
+    "recit": "En 1916, Albert Einstein prédit que les objets massifs qui bougent font vibrer l'espace-temps lui-même, comme une pierre jetée dans l'eau. Mais il pense que ces ondes seront toujours trop faibles pour être mesurées.\nCent ans plus tard, le 14 septembre 2015, les deux détecteurs américains LIGO, deux tunnels en forme de L dont les bras mesurent 4 kilomètres, enregistrent un signal de deux dixièmes de seconde. Il vient de deux trous noirs, chacun environ trente fois plus lourd que le Soleil, qui ont tourné l'un autour de l'autre avant de fusionner il y a 1,3 milliard d'années. Sur Terre, la vibration a déformé les bras du détecteur d'environ un millième de la largeur d'un proton.\nL'annonce, en février 2016, ouvre une nouvelle façon d'observer le ciel : non plus seulement avec la lumière, mais en écoutant. Le détecteur européen Virgo, installé près de Pise, rejoint bientôt la chasse. En 2017, Rainer Weiss, Barry Barish et Kip Thorne reçoivent le prix Nobel de physique.\nLe saviez-vous ? Transformé en son, le signal ressemble à un petit « gazouillis » qui monte vers l'aigu. Les physiciens l'appellent le chirp, le cri d'oiseau de l'Univers.",
+    "auteurs": [
+      "Collaborations LIGO et Virgo",
+      "Rainer Weiss",
+      "Barry Barish",
+      "Kip Thorne"
+    ],
+    "motsCles": [
+      "Einstein",
+      "trous noirs",
+      "espace-temps",
+      "LIGO",
+      "Virgo",
+      "astronomie",
+      "Nobel de physique"
+    ],
+    "sources": [
+      "https://www.ligo.caltech.edu/page/press-release-gw150914",
+      "https://www.nobelprize.org/prizes/physics/2017/summary/"
+    ]
   },
   {
-    "id": "reseau-savoirs-2044", "titre": "La Bibliothèque des 8 milliards", "annee": 2044, "epoque": "futur", "salle": "numerique", "type": "aventure", "tags": ["collectif"],
-    "resume": "Souvenir du futur : chaque humain peut apprendre n'importe quel métier, gratuitement, dans sa langue.",
-    "recit": "DONNÉE FACTICE À RÉÉCRIRE. Fiction. Ce souvenir commence déjà à s'effacer...",
-    "auteurs": [], "motsCles": ["éducation", "langues"], "sources": []
+    "id": "accord-paris-2015",
+    "titre": "L'Accord de Paris : tous les pays face au climat",
+    "annee": 2015,
+    "epoque": "reel",
+    "salle": "climat-energie",
+    "type": "aventure",
+    "tags": [
+      "collectif",
+      "planete",
+      "europe"
+    ],
+    "resume": "Le 12 décembre 2015, près de 200 pays signent ensemble un traité pour limiter le réchauffement bien en dessous de 2 °C, et si possible 1,5 °C.",
+    "recit": "Pendant des années, les négociations climatiques ont échoué à rassembler tout le monde. En 2015, la France accueille la COP21, au Bourget, près de Paris, du 30 novembre au 12 décembre. Des milliers de délégués, des États, des villes, des entreprises et des associations y travaillent de jour comme de nuit.\nLe 12 décembre 2015, les pays adoptent par consensus l'Accord de Paris, un traité international qui fixe un cap commun : contenir la hausse des températures nettement en dessous de 2 °C par rapport à l'ère préindustrielle, et poursuivre les efforts pour la limiter à 1,5 °C. Les sources donnent 195 ou 196 parties selon la façon de compter.\nL'objectif de 1,5 °C a été poussé par les États insulaires, menacés par la montée des eaux. Chaque pays fixe ses propres engagements et doit les renforcer avec le temps. L'accord n'a pas réglé le problème, mais il a donné pour la première fois un cadre à toutes les nations.\nLe saviez-vous ? Le texte a été adopté au terme de deux semaines de négociations : un traité, ça se fabrique mot à mot, et il a fallu que chaque pays accepte chaque phrase.",
+    "auteurs": [
+      "Pays membres de la CCNUCC",
+      "Présidence française de la COP21"
+    ],
+    "motsCles": [
+      "climat",
+      "COP21",
+      "traité",
+      "1,5 °C",
+      "réchauffement",
+      "diplomatie",
+      "États insulaires"
+    ],
+    "sources": [
+      "https://unfccc.int/fr/node/13935",
+      "https://digitallibrary.un.org/record/831040"
+    ]
+  },
+  {
+    "id": "enzyme-plastique-2018",
+    "titre": "L'enzyme qui mange le plastique, améliorée par erreur",
+    "annee": 2018,
+    "epoque": "reel",
+    "salle": "hasards",
+    "type": "hasard",
+    "tags": [
+      "insolite",
+      "planete"
+    ],
+    "resume": "En voulant seulement comprendre une enzyme qui digère les bouteilles en plastique, des chercheurs la rendent par accident plus gourmande.",
+    "recit": "En 2016, des chercheurs japonais découvrent, près d'une usine de recyclage de bouteilles à Sakai, une bactérie qui se nourrit de PET, le plastique de nos bouteilles d'eau. Ce plastique n'existe que depuis les années 1940 : en quelques décennies, la vie a appris à le manger. Son secret est une enzyme, baptisée PETase.\nEn 2018, une équipe de l'université de Portsmouth, au Royaume-Uni, et du laboratoire américain NREL veut comprendre comment cette enzyme fonctionne. Les chercheurs l'observent aux rayons X avec une précision extrême, puis modifient quelques-unes de ses briques pour voir ce qui se passe. Surprise : la version modifiée dégrade le plastique mieux que l'originale.\nCe coup de chance relance la recherche dans le monde entier. Des enzymes toujours plus rapides sont mises au point, et en France, l'entreprise Carbios développe le recyclage du plastique par des enzymes à l'échelle industrielle.\nLe saviez-vous ? Les chercheurs ne cherchaient pas du tout à améliorer l'enzyme. Le gain n'était que d'environ 20 %, mais il a révélé l'essentiel : la nature n'avait pas encore fini d'optimiser cette enzyme, et l'Humanité pouvait l'aider.",
+    "auteurs": [
+      "John McGeehan",
+      "Gregg Beckham"
+    ],
+    "motsCles": [
+      "recyclage",
+      "plastique",
+      "PET",
+      "enzyme",
+      "PETase",
+      "bactérie",
+      "pollution",
+      "sérendipité"
+    ],
+    "sources": [
+      "https://www.pnas.org/doi/10.1073/pnas.1718804115",
+      "https://www.science.org/doi/10.1126/science.aad6359",
+      "https://www.sciencedaily.com/releases/2018/04/180416155619.htm"
+    ]
+  },
+  {
+    "id": "trou-noir-image-2019",
+    "titre": "La première photo d'un trou noir",
+    "annee": 2019,
+    "epoque": "reel",
+    "salle": "espace",
+    "type": "decouverte",
+    "tags": [
+      "collectif"
+    ],
+    "resume": "Huit radiotélescopes répartis sur la Terre forment un œil grand comme la planète et photographient l'ombre d'un trou noir, à 55 millions d'années-lumière.",
+    "recit": "Un trou noir ne laisse pas échapper la lumière : comment le photographier ? En visant ce qui l'entoure. Le gaz brûlant qui tombe vers lui forme un anneau lumineux, et au centre se dessine une zone sombre : son ombre.\nPour voir si loin et si petit, il faut un télescope grand comme la Terre. La collaboration Event Horizon Telescope relie huit radiotélescopes répartis sur plusieurs continents, qui observent ensemble la galaxie M87, dans l'amas de la Vierge, à environ 55 millions d'années-lumière. Les observations sont faites en avril 2017. Il faut ensuite près de deux ans à plus de 200 chercheurs pour transformer des montagnes de données en une image.\nLe 10 avril 2019, le monde découvre l'anneau orangé : une masse de 6,5 milliards de fois celle du Soleil, vue de l'autre côté de l'Univers, qui confirme ce que la théorie d'Einstein prévoyait.\nLe saviez-vous ? Les données étaient si volumineuses qu'on ne pouvait pas les envoyer par Internet : les disques durs ont voyagé par avion jusqu'au centre de calcul.",
+    "auteurs": [
+      "Collaboration Event Horizon Telescope"
+    ],
+    "motsCles": [
+      "trou noir",
+      "M87",
+      "Event Horizon Telescope",
+      "radioastronomie",
+      "Einstein",
+      "image",
+      "interférométrie"
+    ],
+    "sources": [
+      "https://eso.org/public/images/eso1907a/",
+      "https://ui.adsabs.harvard.edu/abs/2019ApJ...875L...4E/abstract",
+      "https://www.pbs.org/wgbh/nova/article/first-black-hole-image/"
+    ]
+  },
+  {
+    "id": "vaccins-arnm-2020",
+    "titre": "Les vaccins à ARN messager",
+    "annee": 2020,
+    "epoque": "reel",
+    "salle": "sante",
+    "type": "invention",
+    "tags": [
+      "collectif",
+      "nobel",
+      "pionnieres"
+    ],
+    "resume": "Trente ans d'obstination d'une chercheuse que personne ne voulait financer permettent de créer un vaccin en moins d'un an, face à une pandémie.",
+    "recit": "Dans les années 1990, Katalin Karikó, biochimiste d'origine hongroise, est persuadée que l'ARN messager, la molécule qui transmet les recettes de nos protéines, peut devenir un médicament. Ses demandes de financement sont refusées les unes après les autres, et son université la rétrograde. Elle continue.\nAvec l'immunologiste Drew Weissman, elle trouve en 2005 l'astuce qui manquait : en modifiant une seule brique de l'ARN, on évite que le corps le prenne pour un intrus et le détruise. La découverte passe presque inaperçue.\nQuinze ans plus tard, en janvier 2020, la séquence génétique d'un nouveau coronavirus est publiée en ligne. Grâce à leurs travaux, des vaccins sont conçus en quelques jours, testés sur des dizaines de milliers de volontaires et autorisés dès décembre 2020. Des milliards de doses suivront. En 2023, Karikó et Weissman reçoivent le prix Nobel de médecine.\nLe saviez-vous ? Les deux chercheurs se sont rencontrés par hasard à la fin des années 1990, en attendant leur tour devant une photocopieuse de l'université de Pennsylvanie. Ils ont parlé de leurs recherches, et ne se sont plus quittés.",
+    "auteurs": [
+      "Katalin Karikó",
+      "Drew Weissman"
+    ],
+    "motsCles": [
+      "vaccin",
+      "ARN messager",
+      "pandémie",
+      "Covid-19",
+      "persévérance",
+      "immunologie",
+      "Nobel de médecine"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2023/summary/",
+      "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
+      "https://penntoday.upenn.edu/news/wrong-number-cryptic-message-and-big-win-nobel-weissman-kariko"
+    ]
+  },
+  {
+    "id": "alphafold-2020",
+    "titre": "AlphaFold : le casse-tête des protéines résolu",
+    "annee": 2020,
+    "epoque": "reel",
+    "salle": "numerique",
+    "type": "invention",
+    "tags": [
+      "collectif",
+      "nobel"
+    ],
+    "resume": "Une intelligence artificielle devine la forme 3D des protéines à partir de leur recette. Un casse-tête vieux de 50 ans tombe, et le résultat est offert à tous.",
+    "recit": "Les protéines sont les petites machines de la vie : elles digèrent, transportent l'oxygène, défendent le corps. Leur rôle dépend de leur forme, un fil de briques qui se replie en une sculpture compliquée. Depuis plus de cinquante ans, prédire cette forme à partir de la seule suite de briques est l'un des grands casse-tête de la biologie. Le déterminer en laboratoire peut prendre des années.\nEn novembre 2020, lors du concours scientifique CASP14, le programme AlphaFold 2, conçu par Demis Hassabis, John Jumper et l'équipe de Google DeepMind, prédit ces formes avec une précision proche des meilleures mesures expérimentales. Les organisateurs du concours considèrent que le problème est en grande partie résolu.\nPlutôt que de garder ce trésor, l'équipe publie son code et, avec l'Institut européen de bio-informatique, ouvre une base de données gratuite. En juillet 2022, elle contient plus de 200 millions de structures, presque toutes les protéines connues. Des chercheurs de 190 pays s'en servent pour étudier des maladies, des vaccins ou des enzymes. En 2024, Hassabis et Jumper partagent le prix Nobel de chimie avec David Baker, qui invente de nouvelles protéines.\nLe saviez-vous ? Ce qui demandait parfois une thèse entière de doctorat pour une seule protéine se calcule désormais en quelques minutes, et le résultat est offert à n'importe qui, n'importe où.",
+    "auteurs": [
+      "Demis Hassabis",
+      "John Jumper",
+      "Équipe Google DeepMind"
+    ],
+    "motsCles": [
+      "protéines",
+      "intelligence artificielle",
+      "biologie",
+      "structure 3D",
+      "science ouverte",
+      "CASP",
+      "Nobel de chimie"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/chemistry/2024/press-release/",
+      "https://www.nature.com/articles/s41586-021-03819-2",
+      "https://alphafold.ebi.ac.uk/"
+    ]
+  },
+  {
+    "id": "webb-lancement-2021",
+    "titre": "Le télescope Webb s'envole le jour de Noël",
+    "annee": 2021,
+    "epoque": "reel",
+    "salle": "espace",
+    "type": "invention",
+    "tags": [
+      "collectif",
+      "europe"
+    ],
+    "resume": "Le 25 décembre 2021, une fusée Ariane 5 lance depuis la Guyane le plus puissant télescope spatial, parti à la recherche des premières galaxies.",
+    "recit": "Le télescope spatial James Webb est le fruit de plus de vingt ans de travail de la NASA, de l'Agence spatiale européenne et de l'Agence spatiale canadienne. Son but : observer l'Univers dans l'infrarouge, pour voir les premières galaxies et étudier l'atmosphère de planètes lointaines. C'est un projet d'environ dix milliards de dollars, retardé de nombreuses fois.\nLe 25 décembre 2021, à 7 h 20 du matin à New York, une fusée européenne Ariane 5 décolle de Kourou, en Guyane, avec Webb à son bord. Vingt-six minutes plus tard, le télescope est libéré sur la bonne route. Il lui faut environ 29 jours pour atteindre le point de Lagrange L2, à environ 1,5 million de kilomètres de la Terre, déplier son miroir et son immense bouclier thermique, sans aucun droit à l'erreur.\nLe pari réussit. Six mois plus tard, en juillet 2022, les premières images sont dévoilées au monde entier : des galaxies lointaines, des nébuleuses, le spectre d'une planète.\nLe saviez-vous ? Le lancement a été si précis que le télescope a économisé du carburant, ce qui lui permet de fonctionner bien plus longtemps que prévu.",
+    "auteurs": [
+      "NASA",
+      "Agence spatiale européenne",
+      "Agence spatiale canadienne"
+    ],
+    "motsCles": [
+      "télescope",
+      "infrarouge",
+      "Webb",
+      "Ariane 5",
+      "Kourou",
+      "premières galaxies",
+      "exoplanètes"
+    ],
+    "sources": [
+      "https://science.nasa.gov/missions/webb/nasas-webb-telescope-launches-to-see-first-galaxies-distant-worlds/",
+      "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe",
+      "https://www.esa.int/Science_Exploration/Space_Science/Webb/One_year_ago_a_perfect_launch_for_the_James_Webb_Space_Telescope"
+    ]
+  },
+  {
+    "id": "fusion-ignition-2022",
+    "titre": "Plus d'énergie que d'énergie apportée",
+    "annee": 2022,
+    "epoque": "reel",
+    "salle": "climat-energie",
+    "type": "decouverte",
+    "tags": [
+      "collectif",
+      "planete"
+    ],
+    "resume": "192 lasers allument une minuscule étoile : pour la première fois, une fusion nucléaire produit plus d'énergie que celle qu'on lui a donnée.",
+    "recit": "Le Soleil brille parce qu'en son cœur, des atomes d'hydrogène fusionnent et libèrent une énergie immense, sans gaz à effet de serre et presque sans déchets durables. Depuis les années 1950, des scientifiques rêvent de reproduire ce feu sur Terre. Le problème : chaque expérience consommait plus d'énergie qu'elle n'en produisait.\nLe 5 décembre 2022, en Californie, la National Ignition Facility du laboratoire Lawrence Livermore concentre 192 faisceaux laser sur une capsule de combustible pas plus grosse qu'un petit pois. Pendant un instant, elle devient plus chaude que le cœur du Soleil. Les lasers ont apporté 2,05 mégajoules, la fusion en libère 3,15 : c'est l'ignition, attendue depuis plus de soixante ans.\nHonnêteté oblige : pour alimenter ses lasers, l'installation a tiré plus de 300 mégajoules du réseau électrique. Le chemin vers une centrale reste très long, et il faudra encore des décennies d'efforts. Mais ce jour-là, l'Humanité a prouvé que l'idée tenait debout. En France, le chantier international ITER, à Cadarache, poursuit le même rêve avec une autre méthode.\nLe saviez-vous ? Le bâtiment qui abrite les lasers est grand comme trois terrains de football, tout ça pour chauffer une bille de quelques millimètres pendant quelques milliardièmes de seconde.",
+    "auteurs": [
+      "National Ignition Facility",
+      "Lawrence Livermore National Laboratory"
+    ],
+    "motsCles": [
+      "fusion nucléaire",
+      "énergie",
+      "laser",
+      "ignition",
+      "Soleil",
+      "climat",
+      "ITER"
+    ],
+    "sources": [
+      "https://lasers.llnl.gov/science/achieving-fusion-ignition",
+      "https://www.llnl.gov/article/49306/lawrence-livermore-national-laboratory-achieves-fusion-ignition",
+      "https://www.aip.org/fyi/2022/national-ignition-facility-achieves-long-sought-fusion-goal"
+    ]
   }
 ]

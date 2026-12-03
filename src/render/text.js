@@ -134,7 +134,9 @@ const blocs = {
   oeuvre: (b) => {
     const o = b.oeuvre, futur = o.epoque === 'futur', c = couleurEpoque(o);
     const meta = `${o.annee} · ${TYPES[o.type]} · ${propre(b.salle)}${futur ? ' · souvenir du futur' : ''}`;
-    const corps = wrap(brouiller(propre(o.recit), b.flou, o.annee), WIDTH - 8);
+    // Un paragraphe par ligne du récit, séparés par une ligne vide.
+    const corps = String(o.recit).split(/\n+/).filter((p) => p.trim())
+      .flatMap((p, i) => [...(i ? [''] : []), ...wrap(brouiller(propre(p), b.flou, o.annee), WIDTH - 8)]);
     if (o.auteurs.length) corps.push('', ...wrap(`Par : ${propre(o.auteurs.join(', '))}`, WIDTH - 8));
     const out = indente(box(corps, { title: c(meta), footer: OR(`✦ ${pluriel(o.lumieres, 'lumière')}`), width: WIDTH - 4, color: c }));
     if (futur && b.flou) out.push('', `  ${ansi.magenta(`Ce souvenir s'efface : ${Math.round((b.flou / 6) * 100)} % brouillé à cette heure de la nuit.`)}`);
