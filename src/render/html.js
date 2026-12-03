@@ -60,9 +60,11 @@ export function renderHtml(page) {
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pixel.css">
 <script src="/a11y.js" defer></script>
+<script src="/pixel.js" defer></script>
 </head>
-<body>
+<body class="pixel">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <a class="logo" href="/">${NOM_MUSEE}</a>
@@ -74,6 +76,7 @@ export function renderHtml(page) {
     <button type="button" data-a11y="texte">A+ Texte</button>
     <button type="button" data-a11y="contraste">Contraste</button>
     <button type="button" data-a11y="mouvement">Sans flou</button>
+    <button type="button" data-a11y="sobre">Style sobre</button>
   </div>
 </header>
 ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.fil.map((l, i) => `<li>${i === page.fil.length - 1 ? `<span aria-current="page">${esc(l.label)}</span>` : lien(l)}</li>`).join('')}</ol></nav>` : ''}
