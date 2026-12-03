@@ -107,12 +107,13 @@ export function classementLumieres() {
   return tri.map((x) => ({ ...x, rang: 1 + tri.findIndex((y) => y.lumieres === x.lumieres) }));
 }
 
-/** Allume une lumière. Renvoie { oeuvre, lumieres, rang, sur } ou null si l'œuvre n'existe pas. */
+/** Allume une lumière. Renvoie { oeuvre, lumieres, rang, ancienRang, sur } ou null si l'œuvre n'existe pas. */
 export function allumerLumiere(id) {
   const oeuvre = oeuvreParId.get(id);
   if (!oeuvre) return null;
+  const rangDe = () => classementLumieres().find((x) => x.oeuvre.id === id).rang;
+  const ancienRang = rangDe();
   lumieres.set(id, nbLumieres(id) + 1);
   programmerEcriture('lumieres.json', () => Object.fromEntries(lumieres));
-  const { rang, lumieres: n } = classementLumieres().find((x) => x.oeuvre.id === id);
-  return { oeuvre, lumieres: n, rang, sur: oeuvres.length };
+  return { oeuvre, lumieres: nbLumieres(id), rang: rangDe(), ancienRang, sur: oeuvres.length };
 }

@@ -55,8 +55,9 @@ export function pageAccueil() {
       'Le passé est sourcé, le futur fait de souvenirs qui s’effacent.',
       'Allumez une lumière sur ce qui vous inspire avant le lever du jour.'
     ],
-    banniere: { sousTitre: "Les réussites de l'Humanité", periode: [2006, 2046], lumieres: data.totalLumieres() },
+    banniere: { sousTitre: "Les réussites de l'Humanité", periode: [2006, 2046], oeuvres: data.searchOeuvres().length, salles: data.listSalles().length },
     blocs: [
+      { type: 'en-ce-moment', vue: 'texte', lumieres: data.totalLumieres(), top: data.classementLumieres()[0], souvenirs: data.listSouvenirs().length },
       { type: 'plan', salles: data.listSalles().map((s) => ({ ...s, lumieres: lumieresSalle(s.id) })) },
       { type: 'texte', vue: 'web', contenu: 'Déplacez-vous avec les flèches du clavier ou en cliquant, puis entrez dans une salle. Vous préférez une liste ? Prenez la visite en liste.' },
       { type: 'commandes', vue: 'texte', titre: 'Les commandes', liste: commandesTerminal() }
@@ -79,7 +80,7 @@ export function pageVisite() {
     intro: 'Toutes les salles et leurs œuvres, dans l’ordre de la visite.',
     blocs: data.listSalles().flatMap((s) => [
       { type: 'texte', titre: s.nom, contenu: s.description, href: `/salles/${s.id}` },
-      { type: 'liste-oeuvres', oeuvres: avecLumieres(data.getSalle(s.id).oeuvres) }
+      { type: 'liste-oeuvres', compacte: true, oeuvres: avecLumieres(data.getSalle(s.id).oeuvres) }
     ]),
     liens: [lienLumieres, accueil]
   };
@@ -111,8 +112,9 @@ export function pageOeuvre(id, { allumee = null, erreur = null } = {}) {
     intro: o.resume,
     statut: erreur ? 400 : 200,
     blocs: [
-      { type: 'oeuvre', oeuvre: { ...o, lumieres: data.nbLumieres(o.id) }, salle: s.nom, flou: flou(o.annee) },
-      { type: 'lumiere', id: o.id, titre: o.titre, lumieres: data.nbLumieres(o.id), allumee, erreur }
+      // Après une action, le terminal montre l'écran de résultat ; la fiche complète reste sur le web.
+      { type: 'oeuvre', vue: allumee || erreur ? 'web' : undefined, oeuvre: { ...o, lumieres: data.nbLumieres(o.id) }, salle: s.nom, flou: flou(o.annee) },
+      { type: 'lumiere', id: o.id, titre: o.titre, lumieres: data.nbLumieres(o.id), allumee, erreur, podium: allumee ? data.classementLumieres().slice(0, 3) : null }
     ],
     liens: [allumer(o.id), lienLumieres, { label: `Retour à la salle ${s.nom}`, href: `/salles/${s.id}` }]
   };
@@ -190,7 +192,7 @@ export function pageLumieres() {
       type: 'classement-lumieres', total: data.totalLumieres(), classement: data.classementLumieres(),
       salles: data.listSalles().map((s) => ({ id: s.id, nom: s.nom, lumieres: lumieresSalle(s.id) }))
     }],
-    liens: [{ label: 'Allumer une lumière (choisissez une œuvre)', href: '/visite' }, accueil]
+    liens: [{ label: 'Choisir une œuvre', href: '/visite' }, accueil]
   };
 }
 
@@ -234,5 +236,8 @@ export function pageGardien({ replique, reponse = null, erreur = null }) {
 
 // Données de l'animation /live (terminal seulement).
 export function donneesLive() {
-  return { de: 2006, a: 2046, frise: data.getFrise().map((g) => ({ ...g, oeuvres: avecLumieres(g.oeuvres) })), lumieres: data.totalLumieres() };
+  return {
+    de: 2006, a: 2046, frise: data.getFrise().map((g) => ({ ...g, oeuvres: avecLumieres(g.oeuvres) })),
+    lumieres: data.totalLumieres(), souvenirs: data.listSouvenirs().length
+  };
 }

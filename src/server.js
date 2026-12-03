@@ -131,7 +131,7 @@ app.get('/coulisses', (c, next) => {
   return rendre(c, pages.pageCoulisses(mesures(), poids));
 });
 
-// curl-moi ça : animation (environ 5 s), images envoyées une à une. Le navigateur va sur la frise.
+// curl-moi ça : animation (environ 5 s), images envoyées une à une, seules les lignes qui changent. Le navigateur va sur la frise.
 app.get('/live', (c) => {
   if (!isTerminal(c)) return c.redirect('/frise');
   const donnees = pages.donneesLive();
@@ -141,7 +141,11 @@ app.get('/live', (c) => {
   for (const [k, v] of Object.entries(EN_TETES_TEXTE)) c.header(k, v);
   c.header('X-Accel-Buffering', 'no');
   return stream(c, async (s) => {
-    for (const image of images) { await s.write(image); await s.sleep(90); }
+    for (const { morceau, ms } of images) {
+      if (s.aborted) return; // curl coupé (Ctrl+C, --max-time) : on n'envoie plus rien
+      await s.write(morceau);
+      if (ms) await s.sleep(ms);
+    }
     await s.write(RESET);
   });
 });
