@@ -1,10 +1,10 @@
 // Couche de données : les JSON sont lus et validés UNE fois au démarrage,
 // puis gelés en mémoire avec des index. Aucune lecture de fichier par requête.
-// Tout le monde (pages, curl, MCP, Gardien) code contre les 8 fonctions exportées.
+// Tout le monde (pages, curl, MCP, Gardien) code contre les fonctions exportées.
 import { readFileSync, writeFile } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { Oeuvre, Salle, Parcours, Souvenir, SouvenirInput } from './schemas.js';
+import { Oeuvre, Salle, Parcours, Souvenir, SouvenirInput, Lumieres } from './schemas.js';
 
 const DIR = new URL('../data/', import.meta.url);
 const lire = (f) => JSON.parse(readFileSync(new URL(f, DIR), 'utf8'));
@@ -17,7 +17,15 @@ const valider = (schema, f) => {
 const salles = valider(Salle, 'salles.json').sort((a, b) => a.ordre - b.ordre);
 const oeuvres = valider(Oeuvre, 'oeuvres.json').sort((a, b) => a.annee - b.annee || a.titre.localeCompare(b.titre));
 const parcoursBruts = valider(Parcours, 'parcours.json');
-const souvenirs = valider(Souvenir, 'souvenirs.json'); // seul tableau mutable
+const souvenirs = valider(Souvenir, 'souvenirs.json'); // mutable
+// Lumières : fichier créé à la première lumière allumée (hors dépôt, voir .gitignore).
+const lumieres = (() => {
+  let brut;
+  try { brut = lire('lumieres.json'); } catch (e) { if (e.code === 'ENOENT') return new Map(); throw e; }
+  const r = Lumieres.safeParse(brut);
+  if (!r.success) throw new Error(`data/lumieres.json invalide :\n${z.prettifyError(r.error)}`);
+  return new Map(Object.entries(r.data));
+})();
 
 const oeuvreParId = new Map(oeuvres.map((o) => [o.id, Object.freeze(o)]));
 const salleParId = new Map(salles.map((s) => [s.id, s]));
@@ -67,16 +75,16 @@ export const getParcours = (id) => parcoursParId.get(id) ?? null;
 export const listSouvenirs = ({ statut } = {}) =>
   statut ? souvenirs.filter((s) => s.statut === statut) : souvenirs.slice();
 
-// Écriture groupée : on ajoute en mémoire, on écrit au plus une fois toutes les 5 s.
+// Écriture groupée : on modifie en mémoire, on écrit chaque fichier au plus une fois toutes les 5 s.
 const MAX_SOUVENIRS = 500;
-let ecritureProgrammee = null;
-function programmerEcriture() {
-  if (ecritureProgrammee) return;
-  ecritureProgrammee = setTimeout(() => {
-    ecritureProgrammee = null;
-    writeFile(new URL('souvenirs.json', DIR), JSON.stringify(souvenirs, null, 2), (e) => e && console.error('souvenirs :', e.message));
-  }, 5000);
-  ecritureProgrammee.unref();
+const ecritures = new Set();
+function programmerEcriture(fichier, contenu) {
+  if (ecritures.has(fichier)) return;
+  ecritures.add(fichier);
+  setTimeout(() => {
+    ecritures.delete(fichier);
+    writeFile(new URL(fichier, DIR), JSON.stringify(contenu(), null, 2), (e) => e && console.error(`${fichier} :`, e.message));
+  }, 5000).unref();
 }
 
 /** Valide avec le même schéma pour le web et le MCP. Lève une ZodError si invalide. */
@@ -84,6 +92,27 @@ export function addSouvenir(input) {
   if (souvenirs.length >= MAX_SOUVENIRS) throw new Error('L’expo éphémère est pleine pour cette nuit.');
   const s = Object.freeze({ ...SouvenirInput.parse(input), id: randomUUID(), statut: 'en_attente', cree_le: new Date().toISOString() });
   souvenirs.push(s);
-  programmerEcriture();
+  programmerEcriture('souvenirs.json', () => souvenirs);
   return s;
+}
+
+// Lumières : un visiteur (curl, web ou IA) allume une lumière sur une œuvre qui l'inspire.
+export const nbLumieres = (id) => lumieres.get(id) ?? 0;
+export const totalLumieres = () => oeuvres.reduce((n, o) => n + nbLumieres(o.id), 0);
+
+/** Œuvres de la plus lumineuse à la moins lumineuse : [{ oeuvre, lumieres, rang }]. */
+export function classementLumieres() {
+  const tri = oeuvres.map((o) => ({ oeuvre: o, lumieres: nbLumieres(o.id) }))
+    .sort((a, b) => b.lumieres - a.lumieres || a.oeuvre.annee - b.oeuvre.annee);
+  return tri.map((x) => ({ ...x, rang: 1 + tri.findIndex((y) => y.lumieres === x.lumieres) }));
+}
+
+/** Allume une lumière. Renvoie { oeuvre, lumieres, rang, sur } ou null si l'œuvre n'existe pas. */
+export function allumerLumiere(id) {
+  const oeuvre = oeuvreParId.get(id);
+  if (!oeuvre) return null;
+  lumieres.set(id, nbLumieres(id) + 1);
+  programmerEcriture('lumieres.json', () => Object.fromEntries(lumieres));
+  const { rang, lumieres: n } = classementLumieres().find((x) => x.oeuvre.id === id);
+  return { oeuvre, lumieres: n, rang, sur: oeuvres.length };
 }

@@ -8,6 +8,7 @@ const carteOeuvre = (o) => `
   <li class="carte ${o.epoque}">
     <a href="/oeuvres/${esc(o.id)}"><span class="annee">${o.annee}</span> ${esc(o.titre)}</a>
     <p>${esc(o.resume)}</p>
+    ${o.lumieres != null ? `<p class="lumieres" aria-label="${o.lumieres} lumière(s) allumée(s)">✦ ${o.lumieres}</p>` : ''}
   </li>`;
 
 const blocs = {
@@ -36,7 +37,7 @@ const blocs = {
     <p class="aide" id="plan-aide" aria-live="polite"></p>
     <script src="/plan.js" defer></script>`,
   'liste-souvenirs': (b) => b.souvenirs.length ? `<ul class="souvenirs">${b.souvenirs.map((s) => `
-    <li><strong>${s.annee} · ${esc(s.titre)}</strong><p>${esc(s.texte)}</p>${s.pseudo ? `<small>Vu par ${esc(s.pseudo)}</small>` : ''}</li>`).join('')}</ul>` : '',
+    <li${s.statut === 'publie' ? '' : ' class="relecture"'}><strong>${s.annee} · ${esc(s.titre)}</strong>${s.statut === 'publie' ? '' : ' <em class="etiquette">en relecture</em>'}<p>${esc(s.texte)}</p>${s.pseudo ? `<small>Vu par ${esc(s.pseudo)}</small>` : ''}</li>`).join('')}</ul>` : '',
   'formulaire-souvenir': ({ erreurs, envoye, valeurs: v }) => `
     ${envoye ? `<p class="ok" role="status">Merci ! Votre souvenir « ${esc(envoye.titre)} » sera exposé après relecture.</p>` : ''}
     ${erreurs ? `<div class="erreurs" role="alert"><p>Le souvenir n'a pas pu être enregistré :</p><ul>${erreurs.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
@@ -47,11 +48,36 @@ const blocs = {
       <label>Ce que vous avez vu (500 caractères max.) <textarea name="texte" required maxlength="500" rows="4">${esc(v.texte)}</textarea></label>
       <label>Pseudo (facultatif) <input name="pseudo" maxlength="40" value="${esc(v.pseudo)}"></label>
       <button>Confier ce souvenir au musée</button>
-    </form>`
+    </form>`,
+  lumiere: ({ id, titre, lumieres, allumee, erreur }) => `
+    <section class="lumiere" aria-labelledby="lumiere-titre">
+      <h2 id="lumiere-titre">✦ ${lumieres} lumière${lumieres > 1 ? 's' : ''}</h2>
+      ${allumee ? `<p class="ok" role="status">Lumière allumée ! « ${esc(titre)} » est ${allumee.rang === 1 ? '1re' : `${allumee.rang}e`} des ${allumee.sur} œuvres du musée.</p>` : ''}
+      ${erreur ? `<p class="erreurs" role="alert">${esc(erreur)}</p>` : ''}
+      <form method="post" action="/oeuvres/${esc(id)}">
+        <input type="hidden" name="lumiere" value="oui">
+        <button>Allumer une lumière sur cette œuvre</button>
+      </form>
+      <p class="aide-curl">Aussi au terminal : <code>curl -d "lumiere=oui" …/oeuvres/${esc(id)}</code></p>
+    </section>`,
+  'classement-lumieres': ({ total, classement, salles }) => {
+    const max = Math.max(1, ...classement.map((x) => x.lumieres));
+    return `
+    <p class="intro">✦ ${total} lumière${total > 1 ? 's' : ''} allumée${total > 1 ? 's' : ''} dans le musée.</p>
+    <ol class="classement">${classement.map((x) => `
+      <li class="${x.oeuvre.epoque}"><a href="/oeuvres/${esc(x.oeuvre.id)}">${esc(x.oeuvre.titre)}</a>
+        <span class="jauge" style="--part:${(x.lumieres / max).toFixed(3)}" aria-hidden="true"></span><span class="nombre">✦ ${x.lumieres}</span></li>`).join('')}</ol>
+    <h2>Par salle</h2>
+    <ul class="classement">${salles.map((s) => `<li><a href="/salles/${esc(s.id)}">${esc(s.nom)}</a> <span class="nombre">✦ ${s.lumieres}</span></li>`).join('')}</ul>`;
+  },
+  commandes: ({ titre, liste }) => `
+    <section class="commandes">${titre ? `<h2>${esc(titre)}</h2>` : ''}<ul>${liste.map((l) => `
+      <li>${esc(l.label)} : <code>curl ${l.post ? `-d "${esc(l.post.join('&'))}"` : '-sL'} …${esc(l.href)}</code></li>`).join('')}</ul></section>`
 };
 
 export function renderHtml(page) {
-  const corps = page.blocs.map((b) => (blocs[b.type] ?? (() => `<!-- bloc ${esc(b.type)} non rendu -->`))(b)).join('\n');
+  const corps = page.blocs.filter((b) => b.vue !== 'texte').map((b) => (blocs[b.type] ?? (() => `<!-- bloc ${esc(b.type)} non rendu -->`))(b)).join('\n');
+  const liens = page.liens.filter((l) => !l.post); // les actions sont des formulaires dans les blocs
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -68,7 +94,7 @@ export function renderHtml(page) {
   <a class="logo" href="/">${NOM_MUSEE}</a>
   <nav aria-label="Navigation principale"><ul>
     <li><a href="/visite">Visite en liste</a></li><li><a href="/frise">Frise</a></li>
-    <li><a href="/parcours">Visites guidées</a></li><li><a href="/expo">Expo éphémère</a></li><li><a href="/gardien">Le Gardien</a></li>
+    <li><a href="/parcours">Visites guidées</a></li><li><a href="/expo">Expo éphémère</a></li><li><a href="/lumieres">Lumières</a></li><li><a href="/gardien">Le Gardien</a></li>
   </ul></nav>
   <div class="reglages" aria-label="Réglages d'accessibilité">
     <button type="button" data-a11y="texte">A+ Texte</button>
@@ -81,7 +107,7 @@ ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.f
   <h1>${esc(page.titre)}</h1>
   ${page.intro ? `<p class="intro">${esc(page.intro)}</p>` : ''}
   ${corps}
-  ${page.liens.length ? `<nav class="suite" aria-label="Pour continuer"><ul>${page.liens.map((l) => `<li>${lien(l)}</li>`).join('')}</ul></nav>` : ''}
+  ${liens.length ? `<nav class="suite" aria-label="Pour continuer"><ul>${liens.map((l) => `<li>${lien(l)}</li>`).join('')}</ul></nav>` : ''}
 </main>
 <footer><p>${NOM_MUSEE} · Nuit de l'Info 2026 · équipe WAKANDA ONE NIGHT · <a href="/coulisses">Coulisses</a> · Aussi en texte : <code>curl -sL cette-adresse</code></p></footer>
 </body>

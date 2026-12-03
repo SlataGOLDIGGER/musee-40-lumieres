@@ -8,3 +8,4 @@ wakanda.pub
 *.pem
 id_*
 JOURNAL-NDLI.md
+data/lumieres.json

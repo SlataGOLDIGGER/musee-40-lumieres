@@ -55,6 +55,9 @@ export const SouvenirInput = z.object({
   pseudo: z.string().trim().max(40).optional().or(z.literal('').transform(() => undefined))
 });
 
+// Lumières allumées par les visiteurs (curl ou web) : { "<id d'œuvre>": nombre }.
+export const Lumieres = z.record(id, z.number().int().min(0));
+
 export const Souvenir = SouvenirInput.extend({
   id: z.string(),
   statut: z.enum(['en_attente', 'publie']),
