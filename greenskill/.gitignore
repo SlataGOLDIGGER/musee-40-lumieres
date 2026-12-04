@@ -1,0 +1,6 @@
+# Copies des projets analysés (json-server, http-server, musée) : jamais versionnées.
+cibles/*/
+node_modules/
+# Traces de session : seules les transcriptions de mesure des tokens sont versionnées (nom d'utilisateur masqué).
+*.jsonl
+!docs/resultats/tokens/*.jsonl
