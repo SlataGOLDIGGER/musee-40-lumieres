@@ -1,26 +1,52 @@
-.ouverture[open] {
-  position:fixed; inset:0; margin:0; width:100%; max-width:none;
-  height:100%; height:100dvh; max-height:none; box-sizing:border-box;
-  padding:clamp(1rem,4vw,3rem); border:0; overflow:auto;
-  display:grid; grid-template-rows:auto 1fr; color:#ffe9b0;
-  background:#080e20; font-family:ui-monospace,Consolas,monospace;
-}
-.ouverture::backdrop {background:#080e20}
-.ouverture header {display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.ouverture header span {font-size:.8rem;letter-spacing:.13em}
-.ouverture button {background:#152238;color:#fff4d2;border:2px solid #d5b571;padding:.65rem 1rem;cursor:pointer;font:inherit}
-.ouverture button:focus-visible {outline:3px solid white;outline-offset:3px}
-.ouverture-film {align-self:center;justify-self:center;width:min(100%,54rem);margin-block:1.5rem}
-.ouverture canvas {display:block;width:100%;height:auto;image-rendering:pixelated;border-bottom:2px solid #826e50}
-.ouverture-texte {padding:1.15rem 0;min-height:5rem}
-.ouverture-texte small {font-size:.75rem;color:#c2cbe0;letter-spacing:.1em}
-.ouverture-texte p {margin:.55rem 0;color:#a6f1c9;font:600 clamp(1.1rem,3vw,1.8rem)/1.35 ui-monospace,Consolas,monospace}
-.ouverture[open]{background:radial-gradient(ellipse at center,#101d1c,#050809 70%);color:#afcabf}
-.ouverture-film{background:#070e0c;border:1px solid #37564b;box-shadow:0 0 4rem #203b302e}
-.ouverture canvas{border-color:#37564b}
-.ouverture-texte{padding:1rem 1.3rem;min-height:8.5rem}
-.ouverture-texte small{color:#93b4a3}.ouverture-texte samp{color:#d1beb4}
-.ouverture button{color:#c6ddd0;background:#101917;border:1px solid #718a7e}
-.ouverture[open]{background:radial-gradient(ellipse at center,#252031,#090810 72%);color:#c8bfd1}
-.ouverture-film{background:#121019;border-color:#51485b;box-shadow:0 0 4rem #362b492b}
-.ouverture canvas{border-color:#51485b}.ouverture-texte small{color:#aea3bd}.ouverture-texte p{color:#e1dae9}.ouverture-texte samp{color:#dcc49f}
+/* Ouverture : noir violet, texte gris phosphore, une seule lumière chaude (la porte du musée dans l'écran). */
+.ouverture[open]{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;
+  box-sizing:border-box;padding:clamp(.5rem,2.5vw,2rem);border:0;overflow:auto;display:grid;place-items:center;
+  background:radial-gradient(ellipse at center,#160d24 0%,#030206 75%);color:#cbbfe0;font-family:"Cascadia Mono",Consolas,ui-monospace,monospace}
+.ouverture::backdrop{background:#030206}
+.ouv-ecran{position:relative;width:min(100%,56rem);display:flex;flex-direction:column;gap:.75rem;
+  background:#07040d;border:2px solid #3b2a57;box-shadow:0 0 0 6px #0d0817,0 0 5rem #6b3cff2e,inset 0 0 5rem #000;
+  padding:clamp(.75rem,2vw,1.4rem);overflow:hidden;transform-origin:center}
+.ouv-ecran::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,#ffffff07 0 1px,transparent 1px 3px);animation:scintille 4s steps(2) infinite}
+@keyframes scintille{50%{opacity:.6}}
+.ouverture header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.ouverture h2{margin:0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.2;color:#8c7fa6}
+.ouv-oeil{width:3.6rem;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px #7a3cff)}
+.ouv-nom{font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:800;letter-spacing:.14em;color:#efe6ff;opacity:.35}
+.ouv-nom.visible{opacity:1;text-shadow:2px 0 #ff2e88,-2px 0 #2ee6ff;animation:glitch 2.6s steps(1) infinite}
+@keyframes glitch{0%,86%,100%{clip-path:none;transform:none}88%{clip-path:inset(20% 0 55% 0);transform:translateX(-5px)}
+  91%{clip-path:inset(60% 0 10% 0);transform:translateX(4px)}94%{clip-path:inset(35% 0 40% 0);transform:translateX(-3px)}}
+.ouverture h2 small{font-size:.8rem;letter-spacing:.06em}
+.ouv-passer{font:inherit;background:#120a1f;color:#efe6ff;border:2px solid #b48cff;padding:.6rem 1rem;min-height:44px;cursor:pointer}
+.ouv-passer:hover{background:#2a1748}
+.ouv-passer:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ouv-film{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #3b2a57;background:#100e19}
+.ouv-log{margin:0;white-space:pre-wrap;font-family:inherit;font-size:clamp(.9rem,1.7vw,1.08rem);line-height:1.6;min-height:9.6em}
+.ouv-log .inv{color:#8c7fa6}
+.l-err{color:#ff6b9a}.l-ia{color:#e3d6ff}.l-ia .inv{color:#b48cff;font-weight:700}.l-moi{color:#c9c3b4}.l-moi .inv{color:#ffd45e}
+.frappe::after{content:"▌";color:#b48cff;animation:curseur .8s steps(1) infinite}
+@keyframes curseur{50%{opacity:0}}
+.ouv-lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.secousse .ouv-ecran{animation:secousse .35s steps(5)}
+@keyframes secousse{25%{transform:translate(4px,-2px)}50%{transform:translate(-5px,2px)}75%{transform:translate(2px,3px)}}
+@media (max-height:44rem) and (min-width:40rem){.ouv-ecran{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;width:min(100%,72rem)}
+  .ouverture header{grid-column:1/-1}.ouv-log{align-self:center}}
+
+/* Fin : le moniteur s'éteint (trait lumineux), puis le noir s'efface sur le hall. */
+.ouverture.fin .ouv-ecran{animation:eteindre .7s cubic-bezier(.6,0,.9,.4) forwards}
+.ouverture.fin{animation:effacer .8s .7s ease forwards}
+.ouverture.fin::backdrop{animation:effacer .8s .7s ease forwards}
+@keyframes eteindre{0%{transform:none;filter:none}55%{transform:scale(1,.006);filter:brightness(4)}100%{transform:scale(0,.006);filter:brightness(6)}}
+@keyframes effacer{to{opacity:0;background:transparent}}
+
+/* Allumage du hall : les salles passent du noir à leur couleur, l'une après l'autre. */
+body.allumage .plan .piece{animation:rallumer .5s steps(4) both}
+body.allumage .plan .piece:nth-of-type(1){animation-delay:.9s}
+body.allumage .plan .piece:nth-of-type(2){animation-delay:1.1s}
+body.allumage .plan .piece:nth-of-type(3){animation-delay:1.3s}
+body.allumage .plan .piece:nth-of-type(4){animation-delay:1.5s}
+body.allumage .plan .piece:nth-of-type(5){animation-delay:1.7s}
+body.allumage .plan .piece:nth-of-type(6){animation-delay:1.9s}
+@keyframes rallumer{from{filter:brightness(.1) saturate(0)}to{filter:none}}
+
+@media (prefers-reduced-motion:reduce){.ouverture *,.ouverture{animation:none!important;transition:none!important}}

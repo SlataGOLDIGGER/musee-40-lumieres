@@ -1,67 +1,135 @@
-// Cinématique du hall. Le plan est déjà utilisable si le navigateur ignore le module.
+// Ouverture du hall, en trois temps (environ 9 secondes, passable dès la première seconde) :
+// 1. Le prompt : de dos, le personnage tape « montre-moi ce qu'on a réussi en 2046 ».
+// 2. La réponse : OBSCURA, l'IA qui a éteint le musée, ouvre les archives… et montre qu'elle le voit.
+// 3. Le passage : son reflet dans le hall tend la main, leurs mains se touchent, on traverse l'écran,
+//    le moniteur s'éteint et les salles du plan se rallument une à une.
+// Accessibilité : dialogue natif, bouton « Passer » qui a le focus, Échap, texte complet pour les
+// lecteurs d'écran, image fixe sans animation en mouvement réduit / Sans flou / Contraste,
+// une seule lecture par onglet (bouton « Revoir l'intro » dans le hall). Sans ce module, le plan marche.
 const hall = document.getElementById('plan');
-const souvenir = 'musee-ouverture-reflet-2046';
+const souvenir = 'musee-ouverture-obscura';
 let dejaVue = false;
 try { dejaVue = !!sessionStorage.getItem(souvenir); } catch {}
-if (hall && !dejaVue && !location.hash) ouvrir();
 
-function ouvrir() {
+// Les répliques, avec leur instant d'apparition (s) et leur vitesse de frappe (caractères/s).
+const SCRIPT = [
+  { at: 0.3, qui: 'moi', texte: 'montre-moi ce qu’on a réussi en 2046', v: 17 },
+  { at: 2.9, qui: 'ia', texte: 'Archives ouvertes.', v: 30 },
+  { at: 3.7, qui: 'err', texte: '40 lumières éteintes · erreur 41', v: 70 },
+  { at: 4.3, qui: 'ia', texte: 'Je suis OBSCURA. C’est moi qui garde le noir.', v: 34, nom: true },
+  { at: 6.1, qui: 'ia', texte: 'Tu étais déjà là.', v: 20 },
+  { at: 7.3, qui: 'ia', texte: 'Rallume-les. Avant le lever du jour.', v: 36 }
+];
+const DUREE = 9.6, DEBUT_REFLET = 6.1;
+const INVITE = { err: '!! ', ia: 'OBSCURA> ', moi: 'visiteur> ' };
+const BRUIT = '█▓▒░#@$%&?/';
+
+function ouvrir(rejouer = false) {
+  if (!hall || document.querySelector('dialog.ouverture')) return;
   const fen = document.createElement('dialog');
   if (!fen.showModal) return;
   fen.className = 'ouverture';
-  fen.setAttribute('aria-label', 'La quarante et unième lumière, ouverture du musée');
-  fen.innerHTML = `<header><span>ARCHIVES DU MUSÉE / TERMINAL 01</span><button type="button" autofocus>Passer l’intro</button></header>
-    <div class="ouverture-film"><canvas width="256" height="144" aria-hidden="true"></canvas>
-    <div class="ouverture-texte"><small></small><p></p><samp></samp></div></div>`;
+  fen.setAttribute('aria-labelledby', 'ouv-titre');
+  fen.setAttribute('aria-describedby', 'ouv-texte');
+  fen.innerHTML = `<div class="ouv-ecran">
+    <header><h2 id="ouv-titre"><canvas class="ouv-oeil" width="24" height="12" aria-hidden="true"></canvas>
+      <span class="ouv-nom" data-texte="OBSCURA">OBSCURA</span> <small>// terminal de secours · 2046</small></h2>
+      <button type="button" class="ouv-passer" autofocus>Passer l’intro</button></header>
+    <canvas class="ouv-film" width="256" height="144" aria-hidden="true"></canvas>
+    <pre class="ouv-log" aria-hidden="true"></pre>
+    <p id="ouv-texte" class="ouv-lecteur">${SCRIPT.map((l) => `${INVITE[l.qui]}${l.texte}${/[.?!]$/.test(l.texte) ? '' : '.'}`).join(' ')}</p>
+  </div>`;
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '/ouverture.css';
-  const canvas = fen.querySelector('canvas'), ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const bouton = fen.querySelector('button'), lieu = fen.querySelector('small'), phrase = fen.querySelector('p');
+  style.rel = 'stylesheet'; style.href = '/ouverture.css?v=reflet';
+  const log = fen.querySelector('.ouv-log'), bouton = fen.querySelector('.ouv-passer');
+  const film = fen.querySelector('.ouv-film').getContext('2d');
+  const oeil = fen.querySelector('.ouv-oeil').getContext('2d');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let raf = 0, debut, derniereImage = -1;
-  function terminer() {
+  const calme = () => preference.matches || document.body.matches('.sans-flou,.contraste');
+  const lignes = SCRIPT.map(ligne);
+  let raf = 0, debut, fini = false, derniere = -1;
+
+  function fermer(anime) {
+    if (fini) return; fini = true;
     cancelAnimationFrame(raf);
     preference.removeEventListener('change', changer);
-    fen.close(); fen.remove(); style.remove();
-    hall.focus({preventScroll:true});
+    const partir = () => { fen.close(); fen.remove(); style.remove(); hall.focus({ preventScroll: true }); };
+    if (anime && !calme()) {
+      fen.classList.add('fin');
+      document.body.classList.add('allumage');
+      setTimeout(partir, 1500);
+      setTimeout(() => document.body.classList.remove('allumage'), 3200);
+    } else partir();
   }
+  // Version fixe : tout le texte, le reflet visible dans l'écran, aucun mouvement.
   function fixe() {
     cancelAnimationFrame(raf);
-    chambre(ctx, 4.4, true);
-    lieu.textContent = 'LE MUSÉE DES 40 LUMIÈRES';
-    phrase.textContent = 'Bienvenue en 2046.';
+    lignes.forEach((d, i) => { d.lastChild.textContent = SCRIPT[i].texte; d.classList.remove('frappe'); log.append(d); });
+    fen.querySelector('.ouv-nom').classList.add('visible');
+    chambre(film, 3.5, true);
+    dessinerOeil(oeil, 0, 1);
     bouton.textContent = 'Entrer dans le musée';
   }
-  function changer() { if (preference.matches) fixe(); }
+  function changer() { if (calme()) fixe(); }
+  function ligne(l) {
+    const div = document.createElement('div');
+    div.className = `l-${l.qui}`;
+    const inv = document.createElement('span'); inv.className = 'inv'; inv.textContent = INVITE[l.qui];
+    div.append(inv, document.createElement('span'));
+    return div;
+  }
+  // Une seule boucle : le temps écoulé décide de la scène et du texte affiché.
   function image(ms) {
     debut ??= ms;
-    const t = (ms-debut)/1000;
-    if (t >= 7) { terminer(); return; }
-    if (Math.floor(t*24) !== derniereImage) {
-      derniereImage = Math.floor(t*24);
-      if (t < 5.25) chambre(ctx,t,false); else passage(ctx,t);
-      lieu.textContent = t < 5.25 ? 'TERMINAL LOCAL · DÉCEMBRE 2026' : 'TRANSFERT · ARCHIVES 2046';
-      const prompt = '> montre-moi ce qu’on a réussi en 2046';
-      phrase.textContent = prompt.slice(0, Math.floor(t * 21)) + (t < 2 ? '▌' : '');
-      fen.querySelector('samp').textContent = t < 2 ? '' : t < 2.85 ? 'Archives ouvertes.' : t < 5 ? 'Tu étais déjà là.' : '2046 · Présence confirmée.';
-
+    const t = (ms - debut) / 1000;
+    if (t >= DUREE) { fermer(true); return; }
+    dessinerOeil(oeil, Math.round(Math.sin(t * 1.3) * 3), (t % 3.2) > 3.05 ? 0 : 1);
+    if (Math.floor(t * 24) !== derniere) {
+      derniere = Math.floor(t * 24);
+      // Scène : frappe au clavier jusqu'à « Tu étais déjà là », puis reflet, approche et aspiration.
+      const s = t < DEBUT_REFLET ? Math.min(2.6, t * 0.9) : 2.65 + (t - DEBUT_REFLET) * 0.95;
+      chambre(film, s, false);
+      SCRIPT.forEach((l, i) => {
+        if (t < l.at) return;
+        const d = lignes[i], txt = d.lastChild;
+        if (!d.isConnected) { log.append(d); if (l.nom) secouer(); }
+        const n = Math.min(l.texte.length, Math.floor((t - l.at) * l.v));
+        const vrai = l.texte.slice(0, n);
+        txt.textContent = n < l.texte.length && Math.random() < 0.15 ? vrai.slice(0, -1) + BRUIT[Math.floor(Math.random() * BRUIT.length)] : vrai;
+        d.classList.toggle('frappe', i === lignesVisibles(t) - 1);
+      });
     }
     raf = requestAnimationFrame(image);
   }
-  bouton.onclick = terminer;
-  fen.addEventListener('cancel', e => { e.preventDefault(); terminer(); });
+  const lignesVisibles = (t) => SCRIPT.filter((l) => t >= l.at).length;
+  function secouer() {
+    fen.querySelector('.ouv-nom').classList.add('visible');
+    fen.classList.add('secousse'); setTimeout(() => fen.classList.remove('secousse'), 400);
+  }
+
+  bouton.onclick = () => fermer(bouton.textContent !== 'Passer l’intro');
+  fen.addEventListener('cancel', (e) => { e.preventDefault(); fermer(false); });
   style.onload = () => {
     document.body.append(fen); fen.showModal();
-    try { sessionStorage.setItem(souvenir,'1'); } catch {}
+    try { sessionStorage.setItem(souvenir, '1'); } catch {}
     preference.addEventListener('change', changer);
-    if (preference.matches || !document.body.classList.contains('pixel') || document.body.matches('.sans-flou,.contraste')) fixe();
-    else raf = requestAnimationFrame(image);
+    if (calme()) fixe(); else raf = requestAnimationFrame(image);
   };
   document.head.append(style);
 }
 
-const couleurs = ['#ff8fa3','#7ee2a8','#9fb4ff','#6fe3f2','#ffb86b','#d9a2ff'];
+// Œil d'OBSCURA en pixels (24×12) : iris violet, pupille décalée de dx, paupière fermée si !ouvert.
+function dessinerOeil(c, dx, ouvert) {
+  c.clearRect(0, 0, 24, 12);
+  const px = (x, y, w, h, coul) => { c.fillStyle = coul; c.fillRect(x, y, w, h); };
+  if (!ouvert) { px(3, 6, 18, 1, '#b48cff'); return; }
+  [[8, 2, 8], [5, 3, 3], [16, 3, 3], [3, 4, 2], [19, 4, 2], [2, 5, 1], [21, 5, 1], [2, 6, 1], [21, 6, 1], [3, 7, 2], [19, 7, 2], [5, 8, 3], [16, 8, 3], [8, 9, 8]]
+    .forEach(([x, y, w]) => px(x, y, w, 1, '#b48cff'));
+  px(5, 4, 14, 4, '#1a0f2e'); px(8, 3, 8, 6, '#1a0f2e');
+  px(9 + dx, 3, 6, 6, '#7a3cff'); px(10 + dx, 4, 4, 4, '#e0d0ff'); px(11 + dx, 5, 2, 2, '#05030a'); px(10 + dx, 4, 1, 1, '#fff');
+}
+
+// Scène en pixels (256×144) : la chambre, le bureau, le moniteur et, dedans, le reflet dans le hall.
 function bloc(c,x,y,w,h,teinte) {
   c.fillStyle=teinte; c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
 }
@@ -109,19 +177,7 @@ function chambre(c,t,statique) {
   }
   c.restore();
 }
-function passage(c,t) {
-  bloc(c,0,0,256,144,'#080e20');
-  const p=Math.min(1,(t-5.25)/.95);
-  for(let i=0;i<30;i++)for(let j=0;j<7;j++){
-    const y=(t*50+i*29+j*7)%144;
-    c.fillStyle=j===6?'#9aeac4':'#346d68';c.globalAlpha=1-p;
-    c.font='6px monospace';c.fillText(String((i+j)%2),i*9,y);
-  }
-  c.globalAlpha=1;
-  couleurs.forEach((v,i)=>{
-    const x=24+(i%3)*70,y=24+Math.floor(i/3)*58;
-    bloc(c,x,y,2,Math.max(2,34*p),v);bloc(c,x,y,62*p,2,v);
-    bloc(c,x,y+34*p,62*p,2,v);bloc(c,x+62*p,y,2,34*p,v);
-  });
-  if(t>5.85)personnage(c,124,44+Math.min(18,(t-5.85)*60),1.25,0);
-}
+
+// Lancement (en fin de module : les constantes ci-dessus sont prêtes).
+if (hall && !dejaVue && !location.hash) ouvrir();
+document.addEventListener('click', (e) => { if (e.target.closest('[data-rejouer-intro]')) ouvrir(true); });

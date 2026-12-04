@@ -44,6 +44,23 @@ function commandesTerminal() {
   ];
 }
 
+// Le hall (web) : chaque salle avec ses vitrines (affiches des premières œuvres) et ses années.
+function sallesDuHall() {
+  return data.listSalles().map((s) => {
+    const oeuvres = data.getSalle(s.id).oeuvres;
+    const annees = oeuvres.map((o) => o.annee);
+    return {
+      ...s, lumieres: lumieresSalle(s.id),
+      de: Math.min(...annees), a: Math.max(...annees),
+      vitrines: oeuvres.filter((o) => o.image).slice(0, 4).map((o) => ({ id: o.id, titre: o.titre, annee: o.annee, image: o.image }))
+    };
+  });
+}
+const chiffresDuMusee = () => ({
+  oeuvres: data.searchOeuvres().length, annees: data.getFrise().length,
+  salles: data.listSalles().length, lumieres: data.totalLumieres(), souvenirs: data.listSouvenirs().length
+});
+
 export function pageAccueil() {
   return {
     titre: NOM_MUSEE,
@@ -58,8 +75,8 @@ export function pageAccueil() {
     banniere: { sousTitre: "Les réussites de l'Humanité", periode: [2006, 2046], oeuvres: data.searchOeuvres().length, salles: data.listSalles().length },
     blocs: [
       { type: 'en-ce-moment', vue: 'texte', lumieres: data.totalLumieres(), top: data.classementLumieres()[0], souvenirs: data.listSouvenirs().length },
-      { type: 'plan', salles: data.listSalles().map((s) => ({ ...s, lumieres: lumieresSalle(s.id) })) },
-      { type: 'texte', vue: 'web', contenu: 'Déplacez-vous avec les flèches du clavier ou en cliquant, puis entrez dans une salle. Vous préférez une liste ? Prenez la visite en liste.' },
+      { type: 'plan', salles: sallesDuHall(), chiffres: chiffresDuMusee(), top: data.classementLumieres()[0] ?? null },
+      { type: 'salles-cartes', vue: 'web', salles: sallesDuHall() },
       { type: 'commandes', vue: 'texte', titre: 'Les commandes', liste: commandesTerminal() }
     ],
     liens: [

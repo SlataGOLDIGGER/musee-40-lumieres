@@ -13,8 +13,11 @@ const carteOeuvre = (o) => `
 
 const blocs = {
   'scene-salle': ({salle:s}) => s.oeuvres.length ? `<section class="galerie" hidden aria-label="Galerie interactive">
-    <h2>Dans la galerie</h2><p>Flèches pour marcher, Entrée pour lire, Échap pour revenir au plan.</p>
-    <div class="fenetre" tabindex="0" role="group" aria-label="Marcher dans la salle">
+    <h2>Dans la galerie</h2>
+    <aside class="guide" aria-label="Commandes de la galerie">
+      <p id="galerie-guide">Placez-vous sur la galerie avec <kbd>Tab</kbd>. <kbd>←</kbd> et <kbd>→</kbd> pour changer d’œuvre, <kbd>Entrée</kbd> pour lire sa fiche, <kbd>Échap</kbd> pour revenir au hall.</p>
+      <p>Sur écran tactile, balayez la galerie ou utilisez les boutons Précédente et Suivante.</p></aside>
+    <div class="fenetre" tabindex="0" role="group" aria-label="Marcher dans la salle" aria-describedby="galerie-guide">
       <div class="rail" aria-hidden="true">${s.oeuvres.map(o=>`<figure data-url="/oeuvres/${esc(o.id)}" data-nom="${esc(o.titre)}" data-note="${esc(o.resume)}" data-date="${o.annee}${o.epoque==='futur'?' · Fiction':''}">
       <img loading="lazy" src="${esc(o.image)}" alt=""><figcaption>${o.annee}</figcaption></figure>`).join('')}</div>
       <span class="marcheur" aria-hidden="true"></span></div>
@@ -25,26 +28,49 @@ const blocs = {
   'liste-oeuvres': (b) => b.oeuvres.length ? `<ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul>` : '<p class="vide">Cette salle attend encore ses œuvres.</p>',
   oeuvre: ({ oeuvre: o, flou }) => `
     <article class="oeuvre ${o.epoque}"${flou ? ` style="--flou:${flou}px" data-souvenir` : ''}>
-      ${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.alt)}" loading="lazy" width="640" height="400"><small class="credit">${esc(o.credit)}</small>` : ''}
-      <p class="meta">${o.annee} · ${esc(o.type)}${o.epoque === 'futur' ? ' · fiction : souvenir du futur' : ''}</p>
+      ${o.image ? `<figure class="illustration"><img src="${esc(o.image)}" alt="${esc(o.alt)}" loading="lazy" width="640" height="400"><figcaption class="credit">${esc(o.credit)}</figcaption></figure>` : ''}
+      <div class="notice"><p class="meta">${o.annee} · ${esc(o.type)}${o.epoque === 'futur' ? ' · fiction : souvenir du futur' : ''}</p>
       <div class="recit">${esc(o.recit).split('\n').map((p) => `<p>${p}</p>`).join('')}</div>
       ${o.auteurs.length ? `<p><strong>Par :</strong> ${esc(o.auteurs.join(', '))}</p>` : ''}
       ${o.sources.length ? `<h2>Sources</h2><ul>${o.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(s)}</a></li>`).join('')}</ul>` : ''}
       ${flou ? '<button type="button" class="restaurer">Restaurer ce souvenir</button>' : ''}
-    </article>`,
+    </div></article>`,
   frise: (b) => `<ol class="frise">${b.annees.map((g) => `
     <li${g.flou ? ` style="--flou:${g.flou}px" data-souvenir` : ''}><span class="annee">${g.annee}</span>
       <ul>${g.oeuvres.map((o) => `<li><a href="/oeuvres/${esc(o.id)}">${esc(o.titre)}</a></li>`).join('')}</ul></li>`).join('')}</ol>`,
   parcours: (b) => `<ol class="parcours">${b.parcours.oeuvres.map((o, i) => `<li><span class="etape">Étape ${i + 1}</span> ${carteOeuvre(o).replace(/<\/?li[^>]*>/g, '')}</li>`).join('')}</ol>`,
   plan: (b) => `
-    <div class="plan" id="plan" role="group" tabindex="0" aria-label="Plan du musée. Flèches pour marcher, Entrée pour entrer dans une salle. Chaque salle est aussi un lien." aria-describedby="plan-aide">
+    <div class="hall">
+    <div class="plan" id="plan" role="group" tabindex="0" aria-label="Plan du musée. Flèches pour marcher, Entrée pour entrer dans une salle. Chaque salle est aussi un lien." aria-describedby="plan-commandes">
       ${b.salles.map((s) => s.plan ? `<a class="piece" href="/salles/${esc(s.id)}" data-id="${esc(s.id)}"
           style="grid-column:${s.plan.x + 1}/span ${s.plan.l};grid-row:${s.plan.y + 1}/span ${s.plan.h}">
-          <strong>${esc(s.nom)}</strong><small>${s.nbOeuvres} œuvre${s.nbOeuvres > 1 ? 's' : ''}</small></a>` : '').join('')}
+          ${s.vitrines?.length ? `<span class="vitrines" aria-hidden="true">${s.vitrines.map((v) => `<img src="${esc(v.image)}" alt="" loading="lazy" width="64" height="40">`).join('')}</span>` : ''}
+          <strong>${esc(s.nom)}</strong><small>${s.nbOeuvres} œuvre${s.nbOeuvres > 1 ? 's' : ''}${s.de ? ` · ${s.de}–${s.a}` : ''}</small></a>` : '').join('')}
       <div class="avatar" id="avatar" aria-hidden="true"></div>
     </div>
-    <p class="aide" id="plan-aide" aria-live="polite"></p>
-    <script src="/plan.js" defer></script>`,
+    <aside class="guide" aria-labelledby="guide-titre">
+      <h2 id="guide-titre">Se déplacer dans le musée</h2>
+      <dl><dt>Au clavier</dt><dd id="plan-commandes">Sur le plan, utilisez les flèches ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> pour marcher. Devant une porte, appuyez sur <kbd>Entrée</kbd>.</dd>
+      <dt>À la souris ou au toucher</dt><dd>Choisissez une salle pour y entrer, ou le couloir pour y envoyer le gardien.</dd></dl>
+      <p class="aide" id="plan-aide" aria-live="polite"></p>
+      <p class="actions-hall"><a href="/visite">Visiter en liste</a><button type="button" data-rejouer-intro>Revoir l’intro</button></p>
+      ${b.chiffres ? `<h2>Le musée cette nuit</h2>
+      <ul class="chiffres">
+        <li><strong>${b.chiffres.oeuvres}</strong> œuvres</li><li><strong>${b.chiffres.annees}</strong> années</li>
+        <li><strong>${b.chiffres.salles}</strong> salles</li><li><strong>✦ ${b.chiffres.lumieres}</strong> lumières</li>
+      </ul>` : ''}
+      ${b.top?.lumieres ? `<h2>La plus lumineuse</h2>
+      <a class="vedette" href="/oeuvres/${esc(b.top.oeuvre.id)}">${b.top.oeuvre.image ? `<img src="${esc(b.top.oeuvre.image)}" alt="" loading="lazy" width="96" height="60">` : ''}<span><span class="annee">${b.top.oeuvre.annee}</span> ${esc(b.top.oeuvre.titre)}<small>✦ ${b.top.lumieres} lumière${b.top.lumieres > 1 ? 's' : ''}</small></span></a>` : `<p><a href="/lumieres">Allumez la première lumière de la nuit</a></p>`}
+      <p class="gardien-appel">Un souvenir s’efface déjà. <a href="/gardien">Parler au Gardien</a></p>
+    </aside>
+    </div>
+    <script src="/plan.js?v=hall3" defer></script>`,
+  'salles-cartes': (b) => `<section class="salles-cartes" aria-labelledby="salles-titre"><h2 id="salles-titre">Les six salles</h2>
+    <ul>${b.salles.map((s) => `<li class="salle-carte" data-id="${esc(s.id)}">
+      ${s.vitrines?.length ? `<span class="frise-mini" aria-hidden="true">${s.vitrines.slice(0, 3).map((v) => `<img src="${esc(v.image)}" alt="" loading="lazy" width="96" height="60">`).join('')}</span>` : ''}
+      <a href="/salles/${esc(s.id)}">${esc(s.nom)}</a>
+      <p>${esc(s.description)}</p>
+      <p class="meta-salle">${s.nbOeuvres} œuvres · ${s.de}–${s.a} · ✦ ${s.lumieres}</p></li>`).join('')}</ul></section>`,
   'liste-souvenirs': (b) => b.souvenirs.length ? `<ul class="souvenirs">${b.souvenirs.map((s) => `
     <li${s.statut === 'publie' ? '' : ' class="relecture"'}><strong>${s.annee} · ${esc(s.titre)}</strong>${s.statut === 'publie' ? '' : ' <em class="etiquette">en relecture</em>'}<p>${esc(s.texte)}</p>${s.pseudo ? `<small>Vu par ${esc(s.pseudo)}</small>` : ''}</li>`).join('')}</ul>` : '',
   'formulaire-souvenir': ({ erreurs, envoye, valeurs: v }) => `
@@ -94,12 +120,12 @@ export function renderHtml(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/pixel.css">
+<link rel="stylesheet" href="/style.css?v=hall2">
+<link rel="stylesheet" href="/pixel.css?v=hall2">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>
-<body class="pixel">
+<body class="pixel${page.blocs.some((b) => b.type === 'plan') ? ' accueil' : ''}">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <a class="logo" href="/">${NOM_MUSEE}</a>
@@ -107,12 +133,12 @@ export function renderHtml(page) {
     <li><a href="/visite">Visite en liste</a></li><li><a href="/frise">Frise</a></li>
     <li><a href="/parcours">Visites guidées</a></li><li><a href="/expo">Expo éphémère</a></li><li><a href="/lumieres">Lumières</a></li><li><a href="/gardien">Le Gardien</a></li>
   </ul></nav>
-  <div class="reglages" aria-label="Réglages d'accessibilité">
+  <details class="affichage"><summary>Affichage</summary><div class="reglages" aria-label="Réglages d'accessibilité">
     <button type="button" data-a11y="texte">A+ Texte</button>
     <button type="button" data-a11y="contraste">Contraste</button>
     <button type="button" data-a11y="mouvement">Sans flou</button>
     <button type="button" data-a11y="sobre">Style sobre</button>
-  </div>
+  </div></details>
 </header>
 ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.fil.map((l, i) => `<li>${i === page.fil.length - 1 ? `<span aria-current="page">${esc(l.label)}</span>` : lien(l)}</li>`).join('')}</ol></nav>` : ''}
 <main id="contenu" tabindex="-1">

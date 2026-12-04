@@ -66,3 +66,10 @@ body.pixel:not(.contraste) .frise>li::before{border-radius:0;box-shadow:3px 3px 
 .rail figure img{position:relative;box-sizing:border-box;mask-image:linear-gradient(to right,#000 0 calc(var(--net,1)*100%),transparent calc(var(--net,1)*100%))}
 .sans-flou .rail figure img{mask-image:none;filter:none}
 @media(prefers-reduced-motion:reduce){.rail figure img{mask-image:none;filter:none}}
+
+/* Hall pixel : panneaux en escalier, chiffres en chasse fixe, vitrines encadrées dur. */
+body.pixel:not(.contraste) :is(.guide,.salle-carte,.chiffres li,.vedette,.affichage summary,.affichage .reglages){border-radius:0}
+body.pixel:not(.contraste) .guide{--bord:var(--or);border-color:transparent;box-shadow:0 -4px 0 0 var(--ligne),0 4px 0 0 var(--ligne),-4px 0 0 0 var(--or),4px 0 0 0 var(--ligne),4px 8px 0 0 #000a}
+body.pixel:not(.contraste) :is(.chiffres strong,.salle-carte a,.vedette .annee){font-family:var(--mono);text-shadow:2px 2px 0 #000}
+body.pixel:not(.contraste) :is(.vitrines img,.frise-mini img){image-rendering:pixelated;box-shadow:3px 3px 0 #000}
+body.pixel:not(.contraste) .salle-carte{box-shadow:4px 6px 0 #000a}
