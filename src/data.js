@@ -96,6 +96,27 @@ export function addSouvenir(input) {
   return s;
 }
 
+// Modération (MCP, après confirmation d'un humain sur /confirmer).
+export const getSouvenir = (id) => souvenirs.find((s) => s.id === id) ?? null;
+
+/** Passe un souvenir en « publie ». Renvoie le souvenir, ou null s'il n'existe plus. */
+export function publierSouvenir(id) {
+  const i = souvenirs.findIndex((s) => s.id === id);
+  if (i < 0) return null;
+  souvenirs[i] = Object.freeze({ ...souvenirs[i], statut: 'publie' });
+  programmerEcriture('souvenirs.json', () => souvenirs);
+  return souvenirs[i];
+}
+
+/** Retire un souvenir de l'expo. Renvoie le souvenir retiré, ou null s'il n'existe plus. */
+export function retirerSouvenir(id) {
+  const i = souvenirs.findIndex((s) => s.id === id);
+  if (i < 0) return null;
+  const [retire] = souvenirs.splice(i, 1);
+  programmerEcriture('souvenirs.json', () => souvenirs);
+  return retire;
+}
+
 // Lumières : un visiteur (curl, web ou IA) allume une lumière sur une œuvre qui l'inspire.
 export const nbLumieres = (id) => lumieres.get(id) ?? 0;
 export const totalLumieres = () => oeuvres.reduce((n, o) => n + nbLumieres(o.id), 0);
