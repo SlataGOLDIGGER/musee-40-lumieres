@@ -8,4 +8,8 @@ wakanda.pub
 *.pem
 id_*
 JOURNAL-NDLI.md
+RETEX-NDLI-2026.md
+CONTEXTE-CHATGPT.md
+maquette/
+apercu/
 data/lumieres.json
