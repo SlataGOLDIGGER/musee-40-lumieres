@@ -120,6 +120,8 @@ body.pixel:not(.contraste) .logo small{font-family:var(--mono)}
 .vignettes button:hover img,.vignettes button[aria-current="true"] img{opacity:1}
 body.pixel:not(.contraste) .vignettes button{margin:0;box-shadow:none;--bord:var(--ligne)}
 .vignettes button[aria-current="true"]{border-color:var(--c)!important;box-shadow:0 0 12px var(--c)!important}
+/* Petit écran : précédente et suivante sur une ligne, les vignettes en dessous sur toute la largeur. */
+@media (max-width:600px){.galerie .commandes{flex-wrap:wrap}.galerie .vignettes{order:3;flex-basis:100%}}
 /* Cartel : l'œuvre devant laquelle on se trouve, et elle seule. */
 .galerie .cartel{display:grid;gap:1.25rem;align-items:start;border-left:4px solid var(--c);padding:1rem 1.25rem;background:#111a40}
 @media(min-width:48rem){.galerie .cartel{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}}
