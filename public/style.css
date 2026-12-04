@@ -208,3 +208,5 @@ body.contraste .vitrines,body.contraste .frise-mini{display:none}
 @media (max-width:48rem){.logo small{display:none}.menu{order:3;width:100%}.menu ul{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem}.menu a{white-space:nowrap}}
 body.contraste .menu .menu-gardien{background:#ff0;color:#000}
 @media (max-width:48rem){.entete{flex-wrap:wrap}.logo{flex:1;font-size:1.02rem;min-width:0}.logo-lampe{width:1.8rem;height:1.8rem}.affichage summary{padding:.4rem .6rem}}
+/* Hall : le panneau un peu plus à droite, centré verticalement face au plan. */
+@media (min-width:62rem){.hall{align-items:center;gap:2.75rem}}

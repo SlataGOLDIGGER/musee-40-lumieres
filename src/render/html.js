@@ -130,7 +130,7 @@ export function renderHtml(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
-<link rel="stylesheet" href="/style.css?v=salle2">
+<link rel="stylesheet" href="/style.css?v=hall5">
 <link rel="stylesheet" href="/pixel.css?v=salle2">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
