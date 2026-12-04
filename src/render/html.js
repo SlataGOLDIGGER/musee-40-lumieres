@@ -44,10 +44,33 @@ const blocs = {
       ${o.sources.length ? `<h2>Sources</h2><ul>${o.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(s)}</a></li>`).join('')}</ul>` : ''}
       ${flou ? '<button type="button" class="restaurer">Restaurer ce souvenir</button>' : ''}
     </div></article>`,
-  frise: (b) => `<ol class="frise">${b.annees.map((g) => `
-    <li${g.flou ? ` style="--flou:${g.flou}px" data-souvenir` : ''}><span class="annee">${g.annee}</span>
-      <ul>${g.oeuvres.map((o) => `<li><a href="/oeuvres/${esc(o.id)}">${esc(o.titre)}</a></li>`).join('')}</ul></li>`).join('')}</ol>`,
-  parcours: (b) => `<ol class="parcours">${b.parcours.oeuvres.map((o, i) => `<li><span class="etape">Étape ${i + 1}</span> ${carteOeuvre(o).replace(/<\/?li[^>]*>/g, '')}</li>`).join('')}</ol>`,
+  frise: (b) => {
+    const nom = Object.fromEntries((b.salles ?? []).map((x) => [x.id, x.nom]));
+    const decennies = b.annees.filter((g) => g.annee % 10 === 6 || g.annee === b.a).map((g) => g.annee);
+    let passeAujourdhui = false;
+    return `<nav class="frise-reperes" aria-label="Aller à une année">${decennies.map((a) => `<a href="#a${a}">${a}</a>`).join('')}</nav>
+    ${b.salles ? `<ul class="frise-legende" aria-label="Couleurs des salles">${b.salles.map((x) => `<li data-salle="${esc(x.id)}">${esc(x.nom)}</li>`).join('')}<li class="leg-futur">Fiction : souvenir du futur</li></ul>` : ''}
+    <ol class="frise">${b.annees.map((g) => {
+      const futur = g.oeuvres.every((o) => o.epoque === 'futur');
+      const borne = futur && !passeAujourdhui ? (passeAujourdhui = true, `<li class="aujourdhui" aria-hidden="true"><span>Aujourd’hui · au-delà, les souvenirs du futur</span></li>`) : '';
+      return `${borne}
+    <li id="a${g.annee}" class="${futur ? 'an-futur' : 'an-passe'}"${g.flou ? ` style="--flou:${g.flou}px" data-souvenir` : ''}><span class="annee">${g.annee}</span>
+      <ul>${g.oeuvres.map((o) => `<li class="frise-oeuvre" data-salle="${esc(o.salle)}"><a href="/oeuvres/${esc(o.id)}">${o.image ? `<img src="${esc(o.image)}" alt="" loading="lazy" width="96" height="60">` : ''}<span><strong>${esc(o.titre)}</strong><small>${esc(nom[o.salle] ?? o.salle)}${o.lumieres ? ` · ✦ ${o.lumieres}` : ''}</small></span></a></li>`).join('')}</ul></li>`;
+    }).join('')}</ol>`;
+  },
+  parcours: (b) => `<p class="parcours-resume"><span>⏱ ${b.parcours.duree} min</span><span>${b.parcours.oeuvres.length} étapes</span><span>✦ ${b.parcours.oeuvres.reduce((n, o) => n + (o.lumieres ?? 0), 0)} lumières sur le chemin</span></p>
+    <ol class="parcours">${b.parcours.oeuvres.map((o, i) => `<li class="etape-carte ${o.epoque}" data-salle="${esc(o.salle)}">
+      <span class="etape-num" aria-hidden="true">${i + 1}</span>
+      ${o.image ? `<img src="${esc(o.image)}" alt="" loading="lazy" width="320" height="200">` : ''}
+      <div><span class="etape">Étape ${i + 1} · ${o.annee}</span><h2><a href="/oeuvres/${esc(o.id)}">${esc(o.titre)}</a></h2><p>${esc(o.resume)}</p>
+      ${o.lumieres ? `<p class="lumieres">✦ ${o.lumieres}</p>` : ''}</div></li>`).join('')}
+      <li class="etape-fin" aria-hidden="true">Fin de la visite</li></ol>`,
+  'parcours-cartes': (b) => `<ul class="parcours-cartes">${b.parcours.map((p, k) => `<li class="parcours-carte" data-n="${k % 3}">
+      <p class="parcours-badges"><span>⏱ ${p.duree} min</span><span>${p.oeuvres.length} étapes</span></p>
+      <h2><a href="/parcours/${esc(p.id)}">${esc(p.nom)}</a></h2>
+      <p>${esc(p.description)}</p>
+      <ol class="parcours-chemin" aria-label="Les étapes">${p.oeuvres.map((o, i) => `<li title="${esc(o.titre)}">${o.image ? `<img src="${esc(o.image)}" alt="" loading="lazy" width="64" height="40">` : ''}<span>${i + 1}</span><span class="visuellement-cache">${o.annee}, ${esc(o.titre)}</span></li>`).join('')}</ol>
+      <p class="parcours-go" aria-hidden="true">Commencer la visite →</p></li>`).join('')}</ul>`,
   plan: (b) => `
     <div class="hall">
     <div class="plan" id="plan" role="group" tabindex="0" aria-label="Plan du musée. Flèches pour marcher, Entrée pour entrer dans une salle. Chaque salle est aussi un lien." aria-describedby="plan-commandes">
@@ -80,9 +103,13 @@ const blocs = {
       <a href="/salles/${esc(s.id)}">${esc(s.nom)}</a>
       <p>${esc(s.description)}</p>
       <p class="meta-salle">${s.nbOeuvres} œuvres · ${s.de}–${s.a} · ✦ ${s.lumieres}</p></li>`).join('')}</ul></section>`,
-  'liste-souvenirs': (b) => b.souvenirs.length ? `<ul class="souvenirs">${b.souvenirs.map((s) => `
-    <li${s.statut === 'publie' ? '' : ' class="relecture"'}><strong>${s.annee} · ${esc(s.titre)}</strong>${s.statut === 'publie' ? '' : ' <em class="etiquette">en relecture</em>'}<p>${esc(s.texte)}</p>${s.pseudo ? `<small>Vu par ${esc(s.pseudo)}</small>` : ''}</li>`).join('')}</ul>` : '',
-  'formulaire-souvenir': ({ erreurs, envoye, valeurs: v }) => `
+  'liste-souvenirs': (b) => {
+    const publies = b.souvenirs.filter((s) => s.statut === 'publie').length;
+    return `<section class="expo-mur" aria-labelledby="mur-titre"><h2 id="mur-titre">Le mur des souvenirs <small>${publies} exposé${publies > 1 ? 's' : ''}${b.souvenirs.length > publies ? ` · ${b.souvenirs.length - publies} en relecture` : ''}</small></h2>
+    ${b.souvenirs.length ? `<ul class="souvenirs">${b.souvenirs.map((s, i) => `
+    <li class="${s.statut === 'publie' ? '' : 'relecture'}" data-n="${i % 4}"><span class="tampon">${s.annee}</span><strong>${esc(s.titre)}</strong>${s.statut === 'publie' ? '' : ' <em class="etiquette">en relecture</em>'}<p>${esc(s.texte)}</p><small>${s.pseudo ? `Vu par ${esc(s.pseudo)}` : 'Anonyme'}</small></li>`).join('')}</ul>` : '<p class="vide">Le mur est encore vide : soyez la première ou le premier.</p>'}</section>`;
+  },
+  'formulaire-souvenir': ({ erreurs, envoye, valeurs: v }) => `<div class="expo-carnet">
     ${envoye ? `<p class="ok" role="status">Merci ! Votre souvenir « ${esc(envoye.titre)} » sera exposé après relecture.</p>` : ''}
     ${erreurs ? `<div class="erreurs" role="alert"><p>Le souvenir n'a pas pu être enregistré :</p><ul>${erreurs.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
     <form method="post" action="/expo" class="souvenir">
@@ -92,7 +119,7 @@ const blocs = {
       <label>Ce que vous avez vu (500 caractères max.) <textarea name="texte" required maxlength="500" rows="4">${esc(v.texte)}</textarea></label>
       <label>Pseudo (facultatif) <input name="pseudo" maxlength="40" value="${esc(v.pseudo)}"></label>
       <button>Confier ce souvenir au musée</button>
-    </form>`,
+    </form></div>`,
   lumiere: ({ id, titre, lumieres, allumee, erreur }) => `
     <section class="lumiere" aria-labelledby="lumiere-titre">
       <h2 id="lumiere-titre">✦ ${lumieres} lumière${lumieres > 1 ? 's' : ''}</h2>
@@ -132,24 +159,32 @@ export function renderHtml(page) {
 <meta name="description" content="${esc(page.intro)}">
 <link rel="stylesheet" href="/style.css?v=hall6">
 <link rel="stylesheet" href="/pixel.css?v=salle3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>
-<body class="pixel${page.blocs.some((b) => b.type === 'plan') ? ' accueil' : ''}">
+<body class="pixel${page.blocs.some((b) => b.type === 'plan') ? ' accueil' : ''}${actuel ? ` page-${esc(actuel.split('/')[1])}` : ''}">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
+  <div class="entete-haut">
   <a class="logo" href="/"><span class="logo-lampe" aria-hidden="true"></span><span class="logo-texte">${NOM_MUSEE}<small>2006 → 2046 · les réussites de l’Humanité</small></span></a>
-  <nav class="menu" aria-label="Navigation principale"><ul>
-    ${[['/visite', 'Visite en liste'], ['/frise', 'Frise'], ['/parcours', 'Visites guidées'], ['/expo', 'Expo éphémère'], ['/lumieres', 'Lumières']]
-      .map(([h, t]) => `<li><a href="${h}"${actuel === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}
-    <li><a class="menu-gardien" href="/gardien"${actuel === '/gardien' ? ' aria-current="page"' : ''}>Le Gardien</a></li>
-  </ul></nav>
+  <p class="entete-curl" aria-hidden="true"><code>$ curl -sL ${esc(actuel || '/')}</code></p>
   <details class="affichage"><summary><span aria-hidden="true">◐</span> Affichage</summary><div class="reglages" aria-label="Réglages d'accessibilité">
     <button type="button" data-a11y="texte">A+ Texte</button>
     <button type="button" data-a11y="contraste">Contraste</button>
     <button type="button" data-a11y="mouvement">Sans flou</button>
     <button type="button" data-a11y="sobre">Style sobre</button>
   </div></details>
+  </div>
+  <nav class="menu" aria-label="Navigation principale">
+    ${[['Explorer', [['/', '⌂', 'Le hall'], ['/frise', '⟿', 'Frise'], ['/visite', '☰', 'Visite en liste']]],
+       ['Visiter', [['/parcours', '⚑', 'Visites guidées'], ['/lumieres', '✦', 'Lumières']]],
+       ['Participer', [['/expo', '✎', 'Expo éphémère'], ['/gardien', '◉', 'Le Gardien']]]]
+      .map(([section, items]) => `<div class="menu-section"><span class="menu-titre" aria-hidden="true">${section}</span><ul>${items.map(([h, ic, t]) => {
+        const ici = (actuel || '/') === h || (h === '/parcours' && actuel.startsWith('/parcours'));
+        return `<li><a href="${h}"${h === '/gardien' ? ' class="menu-gardien"' : ''}${ici ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">${ic}</span>${t}</a></li>`;
+      }).join('')}</ul></div>`).join('')}
+  </nav>
 </header>
 ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.fil.map((l, i) => `<li>${i === page.fil.length - 1 ? `<span aria-current="page">${esc(l.label)}</span>` : lien(l)}</li>`).join('')}</ol></nav>` : ''}
 <main id="contenu" tabindex="-1">
@@ -159,7 +194,7 @@ ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.f
   ${corps}
   ${liens.length ? `<nav class="suite" aria-label="Pour continuer"><ul>${liens.map((l) => `<li>${lien(l)}</li>`).join('')}</ul></nav>` : ''}
 </main>
-<footer><p>${NOM_MUSEE} · Nuit de l'Info 2026 · équipe WAKANDA ONE NIGHT · <a href="/coulisses">Coulisses</a> · Aussi en texte : <code>curl -sL cette-adresse</code></p></footer>
+<footer><p><span class="pied-lampe" aria-hidden="true"></span>${NOM_MUSEE} · Nuit de l'Info 2026 · équipe WAKANDA ONE NIGHT</p><p><a href="/coulisses">Coulisses</a> · <a href="/aide">Aide</a> · Aussi en texte : <code>curl -sL cette-adresse</code></p></footer>
 </body>
 </html>`;
 }

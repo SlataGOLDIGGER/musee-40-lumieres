@@ -1,3 +1,7 @@
 [
-  { "id": "exemple-1", "titre": "Le train de nuit Paris-Dakar", "annee": 2039, "texte": "Exemple de souvenir publié : je l'ai pris en 2046, il roulait au solaire.", "pseudo": "Wakanda", "statut": "publie", "cree_le": "2026-12-03T21:00:00.000Z" }
+  { "id": "exemple-1", "titre": "Le train de nuit Paris-Dakar", "annee": 2039, "texte": "Exemple de souvenir publié : je l'ai pris en 2046, il roulait au solaire.", "pseudo": "Wakanda", "statut": "publie", "cree_le": "2026-12-03T21:00:00.000Z" },
+  { "id": "exemple-2", "titre": "La dernière centrale à charbon d'Europe", "annee": 2034, "texte": "Exemple : ils l'ont transformée en musée. On y faisait des soirées électro, alimentées par le toit en panneaux.", "pseudo": "Nour", "statut": "publie", "cree_le": "2026-12-03T21:05:00.000Z" },
+  { "id": "exemple-3", "titre": "Mamie a revu les couleurs", "annee": 2031, "texte": "Exemple : une thérapie génique pour sa rétine. Elle a pleuré devant un coucher de soleil, puis devant le papier peint.", "pseudo": "Léo", "statut": "publie", "cree_le": "2026-12-03T21:10:00.000Z" },
+  { "id": "exemple-4", "titre": "Le récif qui repoussait", "annee": 2042, "texte": "Exemple : des coraux résistants à la chaleur replantés par des collégiens. En plongée, c'était plein de poissons.", "pseudo": "Inès", "statut": "publie", "cree_le": "2026-12-03T21:15:00.000Z" },
+  { "id": "exemple-5", "titre": "Une IA qui avouait ne pas savoir", "annee": 2037, "texte": "Exemple : elle répondait « je ne sais pas, voici qui le sait ». On a enfin arrêté de se disputer avec elle.", "pseudo": "Sam", "statut": "publie", "cree_le": "2026-12-03T21:20:00.000Z" }
 ]

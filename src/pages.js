@@ -144,7 +144,7 @@ export function pageFrise() {
     titre: 'La frise 2006 → 2046',
     fil: [accueil, { label: 'Frise', href: '/frise' }],
     intro: 'Le passé est net et sourcé. Le futur se brouille au fil de la nuit.',
-    blocs: [{ type: 'frise', de: 2006, a: 2046, annees: data.getFrise().map((g) => ({ ...g, oeuvres: avecLumieres(g.oeuvres), flou: flou(g.annee) })) }],
+    blocs: [{ type: 'frise', de: 2006, a: 2046, salles: data.listSalles().map((s) => ({ id: s.id, nom: s.nom })), annees: data.getFrise().map((g) => ({ ...g, oeuvres: avecLumieres(g.oeuvres), flou: flou(g.annee) })) }],
     liens: [{ label: 'Le musée s’allume', href: '/live' }, accueil]
   };
 }
@@ -154,7 +154,10 @@ export function pageListeParcours() {
     titre: 'Visites guidées',
     fil: [accueil, { label: 'Visites guidées', href: '/parcours' }],
     intro: 'Choisissez un parcours, la mascotte vous guide.',
-    blocs: data.listParcours().map((p) => ({ type: 'texte', titre: `${p.nom} (${p.duree} min)`, contenu: p.description, href: `/parcours/${p.id}` })),
+    blocs: [
+      ...data.listParcours().map((p) => ({ type: 'texte', vue: 'texte', titre: `${p.nom} (${p.duree} min)`, contenu: p.description, href: `/parcours/${p.id}` })),
+      { type: 'parcours-cartes', vue: 'web', parcours: data.listParcours() }
+    ],
     liens: [accueil]
   };
 }

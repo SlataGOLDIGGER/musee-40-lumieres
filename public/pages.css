@@ -1,0 +1,129 @@
+/* En-tête à deux étages, pied de page centré, et les pages Frise, Visites guidées et Expo éphémère. */
+
+/* ---------- En-tête : logo + terminal + affichage, puis le menu rangé par sections ---------- */
+.entete{display:block;padding:1rem clamp(1rem,3vw,2.5rem) 0}
+@media (min-width:64rem){.entete{position:relative}}
+.entete-haut{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap}
+.entete .logo{font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.entete .logo-lampe{width:2.8rem;height:2.8rem}
+.entete-curl{margin:0 0 0 auto;font:600 .82rem/1 var(--mono,ui-monospace,monospace);color:#7ee2a8;background:#050815;border:1px solid var(--ligne);padding:.5rem .8rem;white-space:nowrap}
+.entete-curl code{font:inherit;color:inherit}
+.entete-curl code::after{content:"▌";margin-left:.2rem;animation:clignote 1s steps(1) infinite}
+@keyframes clignote{50%{opacity:0}}
+.entete .menu{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:thin;gap:0 clamp(1rem,3vw,2.5rem);margin-top:.9rem;padding:.55rem 0 .7rem;border-top:1px solid var(--ligne)}
+.menu-section{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.menu-titre{font:700 .68rem/1 var(--mono,ui-monospace,monospace);letter-spacing:.22em;text-transform:uppercase;color:var(--doux);opacity:.8}
+.menu-section+.menu-section{position:relative}
+.menu-section+.menu-section::before{content:"";position:absolute;left:calc(-1*clamp(.5rem,1.5vw,1.25rem));top:.2rem;bottom:.2rem;border-left:2px dotted var(--ligne)}
+.entete .menu ul{display:flex;gap:.3rem;flex-wrap:nowrap}
+.entete .menu a{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;padding:.5rem .8rem;min-height:44px;font-weight:600}
+.menu .ic{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;font-size:.95rem;color:var(--or);background:#ffd45e14;border:1px solid #ffd45e44}
+.menu .menu-gardien .ic{color:var(--nuit);background:#0002;border-color:#0004}
+@media (max-width:72rem){.menu .ic{display:none}}
+@media (max-width:60rem){.entete-curl{display:none}.affichage{margin-left:auto}.entete .menu{gap:0 1.1rem}.entete .menu ul{gap:.1rem}.entete .menu a{padding:.45rem .5rem}.menu-section+.menu-section::before{left:-.6rem}}
+@media (max-width:48rem){
+  .entete .menu{gap:0 1.4rem}
+  .menu-section{align-items:flex-start}.menu-section+.menu-section::before{left:-.7rem}
+  .entete .menu a{white-space:nowrap;padding:.45rem .6rem}}
+
+/* ---------- Pied de page ---------- */
+.suite{text-align:center}
+.suite ul{justify-content:center;gap:.6rem}
+.suite a{display:inline-block;padding:.45rem .9rem;border:2px solid var(--ligne);background:#ffffff08;text-decoration:none;min-height:44px;line-height:1.6}
+.suite a:hover{border-color:var(--or);color:var(--or-doux);background:#ffd45e14}
+footer{display:grid;justify-items:center;gap:.3rem;border-top:1px solid var(--ligne);margin-top:1rem;padding:1.8rem 1rem 2.4rem}
+footer p{margin:0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.pied-lampe{width:.9rem;height:.9rem;background:var(--or);box-shadow:0 0 10px var(--or),3px 3px 0 #000}
+
+/* ---------- Frise ---------- */
+.frise-reperes{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;padding:.6rem;margin:1rem 0 .4rem;background:#0a1030ee;border:1px solid var(--ligne)}
+.frise-reperes a{font:700 .95rem var(--mono,ui-monospace,monospace);text-decoration:none;padding:.35rem .8rem;border:2px solid var(--ligne);color:var(--texte);min-height:44px;display:inline-flex;align-items:center}
+.frise-reperes a:hover{border-color:var(--or);color:var(--or-doux)}
+.frise-legende{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;padding:0;margin:.4rem 0 1.4rem;font-size:.85rem;color:var(--doux)}
+.frise-legende li{display:flex;align-items:center;gap:.4rem}
+.frise-legende li::before{content:"";width:.8rem;height:.8rem;background:var(--c,var(--or));box-shadow:2px 2px 0 #000}
+.leg-futur::before{background:transparent!important;border:2px dashed var(--futur)}
+[data-salle]{--c:var(--or)}
+[data-salle="sante"]{--c:var(--c-sante)}[data-salle="climat-energie"]{--c:var(--c-climat-energie)}[data-salle="espace"]{--c:var(--c-espace)}
+[data-salle="numerique"]{--c:var(--c-numerique)}[data-salle="societe"]{--c:var(--c-societe)}[data-salle="hasards"]{--c:var(--c-hasards)}
+.frise{margin:0 auto;max-width:64rem;border:0;position:relative;padding:0}
+.frise::before{content:"";position:absolute;top:0;bottom:0;left:3.4rem;width:4px;background:linear-gradient(180deg,var(--or),var(--or) 50%,var(--futur));box-shadow:0 0 12px #ffd45e55}
+.frise>li{display:grid;grid-template-columns:7rem 1fr;gap:.8rem;padding:0 0 1rem;scroll-margin-top:5rem}
+.frise>li::before{left:3rem;top:.75rem;width:1rem;height:1rem;border-radius:0;background:var(--nuit);border:3px solid var(--or)}
+.frise>li.an-futur::before{border-color:var(--futur);border-style:dashed}
+.frise .annee{font:800 1.2rem var(--mono,ui-monospace,monospace);text-align:left;padding-top:.3rem;color:var(--or-doux)}
+.frise>li.an-futur .annee{color:var(--futur)}
+.frise>li>ul{list-style:none;padding:0;margin:0 0 0 .4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:.6rem}
+.frise-oeuvre a{display:flex;align-items:center;gap:.8rem;height:100%;padding:.5rem .7rem .5rem .5rem;text-decoration:none;color:var(--texte);background:linear-gradient(160deg,var(--nuit3),var(--nuit2));border:1px solid var(--ligne);border-left:4px solid var(--c);transition:transform .2s,border-color .2s}
+.frise-oeuvre a:hover,.frise-oeuvre a:focus-visible{transform:translateX(4px);border-color:var(--c)}
+.frise-oeuvre img{flex:none;width:5.5rem;height:auto;aspect-ratio:8/5;object-fit:cover;border:2px solid var(--c);image-rendering:auto}
+.frise-oeuvre span{display:flex;flex-direction:column;min-width:0}
+.frise-oeuvre strong{font-size:.95rem;line-height:1.3}
+.frise-oeuvre small{color:var(--doux);font-size:.8rem;margin-top:.15rem}
+.an-futur .frise-oeuvre a{border-style:dashed;border-left-style:solid}
+.frise>li.aujourdhui{display:block;padding:.4rem 0 1.4rem}
+.frise>li.aujourdhui::before{display:none}
+.aujourdhui span{display:block;margin-left:2rem;padding:.6rem 1rem;font:700 .9rem var(--mono,ui-monospace,monospace);letter-spacing:.06em;color:var(--futur);background:#9fd3ff12;border:2px dashed var(--futur);text-align:center}
+@media (max-width:40rem){.frise::before{left:.4rem}.frise>li{grid-template-columns:1fr;padding-left:1.6rem}.frise>li::before{left:0}.aujourdhui span{margin-left:1.2rem}}
+
+/* ---------- Visites guidées : liste ---------- */
+.parcours-cartes{list-style:none;padding:0;margin:1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1.4rem}
+.parcours-carte{--c:var(--or);position:relative;display:flex;flex-direction:column;padding:1.2rem 1.3rem 1rem;background:linear-gradient(160deg,var(--nuit3),var(--nuit2));border:2px solid var(--ligne);border-top:6px solid var(--c);transition:transform .25s,border-color .25s}
+.parcours-carte[data-n="1"]{--c:var(--futur)}.parcours-carte[data-n="2"]{--c:var(--c-hasards)}
+.parcours-carte:hover,.parcours-carte:focus-within{transform:translateY(-4px);border-color:var(--c)}
+.parcours-carte h2{margin:.5rem 0 .2rem;font-size:1.4rem}
+.parcours-carte h2 a{color:var(--texte);text-decoration:none}
+.parcours-carte h2 a::after{content:"";position:absolute;inset:0}
+.parcours-carte>p{margin:.2rem 0;color:var(--doux)}
+.parcours-badges{display:flex;gap:.4rem;margin:0!important}
+.parcours-badges span,.parcours-resume span{font:700 .8rem var(--mono,ui-monospace,monospace);padding:.2rem .55rem;background:#0006;border:1px solid var(--c,var(--or));color:var(--c,var(--or-doux))}
+.parcours-chemin{list-style:none;display:flex;align-items:center;gap:0;padding:0;margin:1rem 0 .6rem}
+.parcours-chemin li{position:relative;flex:1;display:flex;justify-content:center}
+.parcours-chemin li+li::before{content:"";position:absolute;right:calc(50% + 1.8rem);left:calc(-50% + 1.8rem);top:50%;border-top:3px dotted var(--c)}
+.parcours-chemin img{width:3.6rem;height:auto;aspect-ratio:8/5;object-fit:cover;border:2px solid var(--c);box-shadow:3px 3px 0 #000}
+.parcours-chemin span:not(.visuellement-cache){position:absolute;top:-.6rem;right:calc(50% - 2.2rem);width:1.3rem;height:1.3rem;display:grid;place-items:center;font:800 .75rem/1 var(--mono,ui-monospace,monospace);background:var(--c);color:var(--nuit)}
+.parcours-go{margin-top:auto!important;padding-top:.4rem;font-weight:700;color:var(--c)!important}
+
+/* ---------- Visites guidées : une visite ---------- */
+.parcours-resume{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.6rem}
+.parcours{list-style:none;padding:0;margin:0 auto;max-width:56rem;position:relative}
+.parcours::before{content:"";position:absolute;left:1.4rem;top:1rem;bottom:2rem;border-left:4px dotted var(--or)}
+.parcours .etape-carte{position:relative;display:grid;grid-template-columns:minmax(0,16rem) 1fr;gap:1.2rem;align-items:start;margin:0 0 1.6rem 3.6rem;padding:1rem;background:linear-gradient(160deg,var(--nuit3),var(--nuit2));border:1px solid var(--ligne);border-left:4px solid var(--c);max-width:none}
+.etape-num{position:absolute;left:-3.6rem;top:.6rem;width:2.8rem;height:2.8rem;display:grid;place-items:center;font:800 1.3rem/1 var(--mono,ui-monospace,monospace);background:var(--or);color:var(--nuit);box-shadow:3px 3px 0 #000}
+.etape-carte img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:2px solid var(--c)}
+.etape-carte h2{margin:.2rem 0 .4rem;font-size:1.3rem}
+.etape-carte h2 a{color:var(--texte)}
+.etape-carte p{margin:.3rem 0;color:var(--doux)}
+.etape-fin{position:relative;margin-left:3.6rem;font:700 .95rem var(--mono,ui-monospace,monospace);color:var(--or-doux)}
+.etape-fin::before{content:"★";position:absolute;left:-3.25rem;top:-.2rem;width:2.1rem;height:2.1rem;display:grid;place-items:center;background:var(--nuit);border:3px solid var(--or);color:var(--or)}
+@media (max-width:40rem){.parcours .etape-carte{grid-template-columns:1fr}}
+
+/* ---------- Expo éphémère : le mur et le carnet ---------- */
+@media (min-width:60rem){
+  .page-expo main{display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,24rem);gap:0 2rem;align-items:start}
+  .page-expo main>:not(.expo-mur,.expo-carnet){grid-column:1/-1}
+  .page-expo .expo-carnet{position:sticky;top:1rem}}
+.expo-mur h2 small{font:600 .85rem var(--mono,ui-monospace,monospace);color:var(--doux);margin-left:.6rem;text-shadow:none}
+.expo-mur .souvenirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:1.4rem;padding:.6rem 0}
+.expo-mur .souvenirs li{position:relative;max-width:none;margin:0;padding:1.6rem 1rem .9rem;background:#f5ecd2;color:#2a2140;border:0;box-shadow:4px 4px 0 #000;transform:rotate(-1.2deg);transition:transform .25s}
+.expo-mur .souvenirs li[data-n="1"]{transform:rotate(1deg);background:#e4ecff}
+.expo-mur .souvenirs li[data-n="2"]{transform:rotate(-.4deg);background:#ffe3e8}
+.expo-mur .souvenirs li[data-n="3"]{transform:rotate(1.5deg);background:#e2f7e9}
+.expo-mur .souvenirs li:hover,.expo-mur .souvenirs li:focus-within{transform:rotate(0) scale(1.03)}
+.expo-mur .souvenirs li::before{content:"";position:absolute;top:-.5rem;left:50%;width:3.5rem;height:1rem;transform:translateX(-50%) rotate(-2deg);background:#ffd45ecc}
+.expo-mur .souvenirs strong{display:block;font-size:1.05rem;line-height:1.3}
+.expo-mur .souvenirs p{color:#3c3358;margin:.4rem 0}
+.expo-mur .souvenirs small{display:block;text-align:right;font-style:italic;color:#5a4f78}
+.tampon{position:absolute;top:.4rem;right:.5rem;font:800 .8rem var(--mono,ui-monospace,monospace);color:#b0306a;border:2px solid #b0306a;padding:0 .3rem;transform:rotate(6deg)}
+.expo-mur .souvenirs .relecture{opacity:.85;outline:2px dashed #5a4f78;outline-offset:-6px}
+.expo-mur .etiquette{color:#b0306a}
+.expo-carnet form.souvenir{max-width:none;padding:1.2rem;background:#050815;border:2px solid var(--or);box-shadow:5px 5px 0 #000}
+.expo-carnet form.souvenir h2{margin-top:0;font-size:1.2rem}
+.expo-carnet input,.expo-carnet textarea{width:100%}
+
+/* ---------- Contraste et mouvement ---------- */
+body.contraste :is(.frise-oeuvre a,.parcours-carte,.etape-carte,.expo-carnet form.souvenir){background:#000;border-color:#fff}
+body.contraste .expo-mur .souvenirs li{background:#000!important;color:#fff;outline:2px solid #fff;transform:none!important}
+body.contraste .expo-mur .souvenirs :is(p,small){color:#fff}
+@media (prefers-reduced-motion:reduce){.entete-curl code::after{animation:none}.expo-mur .souvenirs li,.parcours-carte,.frise-oeuvre a{transition:none}}
+body.sans-flou .entete-curl code::after{animation:none}
