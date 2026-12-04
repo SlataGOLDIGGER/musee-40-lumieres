@@ -15,3 +15,12 @@
 .ouverture-texte {padding:1.15rem 0;min-height:5rem}
 .ouverture-texte small {font-size:.75rem;color:#c2cbe0;letter-spacing:.1em}
 .ouverture-texte p {margin:.55rem 0;color:#a6f1c9;font:600 clamp(1.1rem,3vw,1.8rem)/1.35 ui-monospace,Consolas,monospace}
+.ouverture[open]{background:radial-gradient(ellipse at center,#101d1c,#050809 70%);color:#afcabf}
+.ouverture-film{background:#070e0c;border:1px solid #37564b;box-shadow:0 0 4rem #203b302e}
+.ouverture canvas{border-color:#37564b}
+.ouverture-texte{padding:1rem 1.3rem;min-height:8.5rem}
+.ouverture-texte small{color:#93b4a3}.ouverture-texte samp{color:#d1beb4}
+.ouverture button{color:#c6ddd0;background:#101917;border:1px solid #718a7e}
+.ouverture[open]{background:radial-gradient(ellipse at center,#252031,#090810 72%);color:#c8bfd1}
+.ouverture-film{background:#121019;border-color:#51485b;box-shadow:0 0 4rem #362b492b}
+.ouverture canvas{border-color:#51485b}.ouverture-texte small{color:#aea3bd}.ouverture-texte p{color:#e1dae9}.ouverture-texte samp{color:#dcc49f}
