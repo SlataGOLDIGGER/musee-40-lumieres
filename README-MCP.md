@@ -2,7 +2,7 @@
 
 > Une IA peut visiter le musée comme un vrai visiteur : chercher une réussite de l'Humanité, suivre un parcours, lire l'expo éphémère, allumer une lumière, déposer un souvenir de 2046… et proposer une modération que seul un humain peut valider.
 
-Défi « IA qu'à demander » de la Nuit de l'Info 2026, équipe WAKANDA ONE NIGHT.
+Défi « IA qu'à demander » de la Nuit de l'Info 2026, équipe WAKANDA BY NIGHT.
 
 Le serveur MCP n'est pas une démo à part : il vit dans le backend du site, sur la route `/mcp`, et lit et écrit les mêmes données que les pages. Ce que fait l'IA se voit aussitôt sur le site, dans le navigateur comme au terminal.
 
