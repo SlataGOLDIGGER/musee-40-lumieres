@@ -121,11 +121,10 @@ function mesures() {
   return { rssMo: mo(m.rss), heapUtiliseMo: mo(m.heapUsed), heapTotalMo: mo(m.heapTotal), externeMo: mo(m.external), uptimeS: Math.round(process.uptime()) };
 }
 app.get('/coulisses.json', (c) => c.json(mesures()));
-const coulissesStatique = serveStatic({ path: './public/coulisses.html' });
+app.get('/coulisses.html', (c) => c.redirect('/coulisses', 301));
 // Ce que le navigateur charge en plus de l'accueil HTML (lu une fois au démarrage).
 const POIDS_STATIQUES = ['style.css', 'a11y.js', 'plan.js'].reduce((n, f) => n + statSync(new URL(`../public/${f}`, import.meta.url)).size, 0);
-app.get('/coulisses', (c, next) => {
-  if (!isTerminal(c)) return coulissesStatique(c, next);
+app.get('/coulisses', (c) => {
   const accueil = pages.pageAccueil();
   const poids = { texte: Buffer.byteLength(renderText(accueil, { base: base(c) })), html: Buffer.byteLength(renderHtml(accueil)) + POIDS_STATIQUES };
   return rendre(c, pages.pageCoulisses(mesures(), poids));

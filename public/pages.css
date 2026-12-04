@@ -127,3 +127,14 @@ body.contraste .expo-mur .souvenirs li{background:#000!important;color:#fff;outl
 body.contraste .expo-mur .souvenirs :is(p,small){color:#fff}
 @media (prefers-reduced-motion:reduce){.entete-curl code::after{animation:none}.expo-mur .souvenirs li,.parcours-carte,.frise-oeuvre a{transition:none}}
 body.sans-flou .entete-curl code::after{animation:none}
+
+/* Les coulisses réutilisent les vitrines et les couleurs du musée. */
+.vitrines-memoire{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1.5rem;margin-block:1.6rem}
+.vitrines-memoire .carte{padding:clamp(1.2rem,3vw,2rem)}
+.vitrines-memoire h2{margin:0}
+.vitrines-memoire .mesure-rss{font:700 clamp(2.5rem,5vw,4.5rem)/1.2 var(--mono,monospace);color:var(--or-doux);margin:.55rem 0}
+.mesure-rss small{font-size:.38em}
+.vitrines-memoire progress{width:100%;height:.9rem;accent-color:var(--or)}
+.vitrines-memoire dl{margin:.75rem 0 0}
+.vitrines-memoire dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;border-top:1px solid var(--ligne);padding:.45rem 0}
+.vitrines-memoire dd{margin:0;color:var(--or-doux);font-variant-numeric:tabular-nums}

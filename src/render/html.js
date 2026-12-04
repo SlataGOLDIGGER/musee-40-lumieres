@@ -12,6 +12,25 @@ const carteOeuvre = (o) => `
   </li>`;
 
 const blocs = {
+  memoire: ({ mesures: m, plafondMo }) => `
+    <div class="vitrines-memoire">
+      <section class="carte"><h2>Mémoire du serveur</h2>
+        <p class="mesure-rss"><span id="rss">${m.rssMo.toLocaleString('fr-FR')}</span> <small>Mio</small></p>
+        <progress id="jauge" value="${m.rssMo}" max="${plafondMo}" aria-label="Mémoire résidente du serveur"></progress>
+        <p>Budget du service · ${plafondMo} Mio</p>
+      </section>
+      <section class="carte"><h2>Dans le processus Node.js</h2><dl>
+        <div><dt>Tas JavaScript utilisé</dt><dd id="utilise">${m.heapUtiliseMo.toLocaleString('fr-FR')} Mio</dd></div>
+        <div><dt>Tas JavaScript alloué</dt><dd id="alloue">${m.heapTotalMo.toLocaleString('fr-FR')} Mio</dd></div>
+        <div><dt>Mémoire externe</dt><dd id="externe">${m.externeMo.toLocaleString('fr-FR')} Mio</dd></div>
+        <div><dt>Depuis le démarrage</dt><dd id="duree">${Math.floor(m.uptimeS / 60)} min</dd></div>
+      </dl></section>
+    </div>
+    <p id="etat" role="status">Mesures au chargement de la page.</p>
+    <section class="guide"><h2>Le défi « Prends tes ailes ! »</h2>
+      <p>Le serveur prépare les pages. Votre navigateur dessine les décors en pixel art. La jauge indique la mémoire résidente du processus qui fait tourner le musée.</p>
+      <a href="/coulisses.json">Consulter les mesures en JSON</a></section>
+    <script defer src="/coulisses.js"></script>`,
   'scene-salle': ({salle:s}) => s.oeuvres.length ? `<section class="galerie" data-id="${esc(s.id)}" hidden aria-labelledby="galerie-titre">
     <h2 id="galerie-titre" class="visuellement-cache">Dans la galerie</h2>
     <p class="galerie-aide" id="galerie-guide"><span><kbd>←</kbd> <kbd>→</kbd> changer d’œuvre</span><span><kbd>Entrée</kbd> lire la fiche</span><span><kbd>Échap</kbd> retour au hall</span><span>Au toucher : balayez ou touchez un tableau</span></p>
@@ -159,7 +178,7 @@ export function renderHtml(page) {
 <meta name="description" content="${esc(page.intro)}">
 <link rel="stylesheet" href="/style.css?v=hall6">
 <link rel="stylesheet" href="/pixel.css?v=salle3">
-<link rel="stylesheet" href="/pages.css?v=4">
+<link rel="stylesheet" href="/pages.css?v=5">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>
