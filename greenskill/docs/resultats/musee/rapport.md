@@ -1,0 +1,45 @@
+# Rapport GreenSkill : musee-40-lumieres/src/ (commit `d3ee0eb`)
+Périmètre : 20 fichiers ouverts sur 20 fichiers de code, JavaScript (Node 18+, modules ES, Hono) ; non ouverts : aucun. Hors cible : `public/` (pages statiques, scripts du navigateur, images) et `data/` (lu seulement pour connaître la taille des données : 46 œuvres dont 20 du futur, 6 salles, 3 parcours, souvenirs plafonnés à 500). Patterns vérifiés : G1 à G12, W1 à W7.
+
+| # | Pattern | Fichier:ligne | Gravité | Problème | Correction proposée | Gain attendu |
+|---|---|---|---|---|---|---|
+| 1 | G9 | `src/data.js:128` | Élevée | `classementLumieres()` calcule le rang de chaque œuvre par un `findIndex` sur tout le classement : O(n²). Appelée à chaque accueil (web et terminal), à chaque `/lumieres`, 3 fois par lumière allumée (`data.js:135` deux fois, `pages.js:117`) et par le tool MCP `consulter_oeuvre` | Rang en une passe sur le tableau trié (le rang change quand le nombre de lumières change) ; dans `allumerLumiere`, rang = 1 + nombre d'œuvres qui ont strictement plus de lumières, sans tri | O(n²) → O(n log n) par classement ; O(n) au lieu de 2 classements complets par lumière |
+| 2 | G11 | `src/pages.js:60` | Élevée | L'accueil construit toujours le bloc « En ce moment » (`vue: 'texte'`) : classement complet, total des lumières, copie de tous les souvenirs pour lire leur nombre. La version web le jette sans l'afficher | Ne calculer ce bloc que pour le terminal (par exemple en passant le mode de rendu à `pageAccueil`, ou un bloc calculé à la demande) ; `top` = maximum en une passe ; nombre de souvenirs sans copie | Pour l'accueil web : un classement, un total et une copie en moins à chaque requête |
+| 3 | G8 | `src/pages.js:20` | Moyenne | `flou()` crée un `Intl.DateTimeFormat` à chaque appel pour une année du futur : jusqu'à 20 créations par rendu de `/frise`, et une par œuvre du futur dans les listes du terminal (`render/text.js:70`, `:251`) | Un seul formateur au niveau du module : locale et fuseau sont fixes (`fr-FR`, `Europe/Paris`), la sortie est donc identique | n créations → 1 par processus |
+| 4 | G4 | `src/render/text.js:432` | Moyenne | `imageLive()` reconstruit `parAnnee` (`Map` de toute la frise) et `toutes` (ligne 433) à chaque image de l'animation `/live`, 93 fois par requête, alors que `d` ne change pas | Les calculer une fois dans `animationLive` (qui construit déjà `parAnnee`, ligne 505) et les passer à `imageLive` | 93 → 1 construction par requête `/live` |
+
+## Détail
+1. **Classement en O(n²).** Le tableau est trié par lumières décroissantes, donc le rang d'une œuvre est 1 + l'index de la première œuvre qui a le même nombre de lumières. Une seule passe donne le même rang aux ex æquo, exactement comme `findIndex`. Avec 46 œuvres, le coût actuel va jusqu'à ~2 000 comparaisons par appel : faible en absolu, mais payé sur la page la plus visitée, et il croît au carré si la collection grandit. À vérifier : même ordre et mêmes rangs pour les ex æquo.
+2. **Bloc calculé pour rien.** `renderHtml` écarte les blocs `vue: 'texte'`, mais `pageAccueil` les a déjà calculés : `classementLumieres()` (problème 1), `totalLumieres()`, `listSouvenirs()` (une copie de tous les souvenirs, jusqu'à 500, pour lire `.length`) et `commandesTerminal()`. À vérifier : `/coulisses` mesure aussi le poids de l'accueil (`server.js:130`) et doit garder le même contenu.
+3. **Formateur recréé.** C'est le défaut corrigé dans http-server (`date-formateur`, ×5,9 sur une page de 5 000 lignes). Ici, il ne concerne que les œuvres du futur (le passé sort tout de suite). Contrairement à http-server, la locale et le fuseau sont explicites : un formateur partagé ne change pas la sortie, même si le fuseau du serveur change. En plus, l'heure (`h`, `m`) est la même pour toutes les années d'une requête : elle peut être lue une fois.
+4. **Animation `/live`.** `animationLive` produit 93 images : 2 par année, car les 41 années ont chacune au moins une œuvre, plus 4 images de passage de 2026 et 7 images finales. Chacune refait les mêmes `Map`, `flatMap` et `filter` sur les 46 œuvres. Correction locale au module, même sortie.
+
+## Autres problèmes (hors catalogue)
+| # | Pattern | Fichier:ligne | Gravité | Problème | Correction proposée | Gain attendu |
+|---|---|---|---|---|---|---|
+| 5 | Autre | `src/server.js:130` | Faible | `/coulisses` (terminal) rend l'accueil complet deux fois, en texte et en HTML, à chaque requête, seulement pour mesurer son poids | Garder le poids calculé et ne le recalculer que si l'état change (lumières, souvenirs) ou après un délai court | 2 rendus d'accueil → 0 pour la plupart des requêtes `/coulisses` |
+| 6 | G4 | `src/mcp/securite/auth.js:17` | Faible | À chaque requête `/mcp` avec un jeton, l'empreinte SHA-256 de chaque jeton configuré est recalculée, alors que la liste ne change pas | Empreintes des jetons connus calculées une fois au démarrage (`config.js`) ; garder la boucle complète avec `timingSafeEqual` (temps constant conservé) | k hachages → 1 par requête (k = nombre de jetons) |
+| 7 | G8 | `src/render/html.js:4` | Faible | `esc()` recrée l'objet de correspondance des 5 caractères à chaque caractère échappé. Elle est appelée sur tous les textes de chaque page HTML, et l'apostrophe est fréquente en français | Objet de correspondance en constante du module | Une allocation en moins par caractère échappé |
+
+Le problème 6 relève de G4 (calcul invariant refait à chaque appel) ; il est rangé ici parce qu'il n'est pas dans une boucle sur les données.
+
+## Candidats non confirmés (hors décompte)
+- **`src/server.js:91`, Gardien au terminal** : quand `delai(ms)` gagne la course, la requête vers l'IA (Groq ou Claude) continue jusqu'à 20 s alors que sa réponse sera jetée, et le minuteur n'est jamais annulé quand l'IA répond la première (G12). À vérifier : la fréquence des réponses de plus de 5 à 7 s (journal), et si le fournisseur arrête la génération quand la connexion est coupée. Correction possible : un `AbortController` transmis jusqu'au `fetch`, `clearTimeout` du délai.
+- **`src/server.js:139`, animation `/live` refaite à chaque requête** : les 93 images ne dépendent que de la frise, du total des lumières, du nombre de souvenirs et de l'adresse de base. À vérifier : la fréquence de `/live` (page de démonstration). Correction possible : un cache indexé sur cet état.
+- **`src/pages.js:163` et `src/mcp/tools.js:130`, tri des souvenirs à chaque lecture** : copie et tri par `localeCompare` de tous les souvenirs (500 au plus) à chaque `/expo`, alors qu'ils sont ajoutés dans l'ordre chronologique. La table est petite et bornée (G11 ne s'applique pas). À vérifier : l'ordre du fichier `souvenirs.json` est-il garanti (édition à la main possible) ?
+- **`src/gardien/index.js:66` et `:46`, consignes renvoyées à chaque tour** : les consignes du Gardien (~3,5 Ko) et tout l'historique partent à chaque réponse. À vérifier : si leur taille dépasse le minimum de mise en cache des prompts du fournisseur, la mise en cache réduirait le calcul et le coût.
+
+## Résumé
+- **Décompte** : 7 problèmes confirmés, 0 critique, 2 élevés, 2 moyens, 3 faibles (dont 1 hors catalogue au sens strict, le n° 5) ; 4 candidats non confirmés.
+- **Lecture** : le code est déjà sobre sur l'essentiel. Les données sont lues et validées une fois au démarrage, puis indexées (`data.js`). Les écritures sont asynchrones et groupées toutes les 5 s. Les statiques ont un cache HTTP, les images une taille et un chargement différé. Le flux `/live` s'arrête si le client coupe. Avec 46 œuvres, les gains absolus des corrections sont de l'ordre de la micro- à la milliseconde par requête. Les gravités suivent l'échelle du skill (chemin fréquent, un cran de moins pour des données petites et bornées) ; seule une mesure dirait si chaque correction vaut son coût.
+- **Faux positifs écartés** :
+  - `mcp/index.js:49`, un `McpServer` par requête : c'est le mode sans état recommandé par le SDK, et la liste des tools dépend des droits du client ;
+  - `data.js:10` et `server.js:126`, `readFileSync` et `statSync` : au démarrage seulement (exception de G10) ;
+  - `data.js:86`, réécriture complète de `souvenirs.json` : asynchrone, au plus une fois toutes les 5 s, 500 souvenirs au plus ;
+  - `data.js:100-117`, recherche linéaire dans les souvenirs : modération seulement (chemin rare), 500 au plus ;
+  - `server.js:54`, `limites.js:18`, `confirmation.js:133`, `setInterval` : nettoyage toutes les 60 s, `unref()`, ce n'est pas du polling ;
+  - `limites.js:7`, filtrage des horodatages : borné par la limite (300 au plus) et par client ;
+  - `pages.js:241` (`listSouvenirs().length` copié pour `/live`) et `html.js:38` (`replace` par étape d'un parcours) : petites tables bornées, coût négligeable ;
+  - `render/term.js:357`, boucle de rétrécissement de `table()` : fonction non utilisée par le musée ;
+  - `server.js:155`, statiques : `Cache-Control: public, max-age=600` (W5 ne s'applique pas) ;
+  - `html.js:19` et `:28`, images : `loading="lazy"` et dimensions présentes ; le poids réel des images de `public/` est hors cible.
