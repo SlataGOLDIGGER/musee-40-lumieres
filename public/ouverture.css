@@ -1,0 +1,17 @@
+.ouverture[open] {
+  position:fixed; inset:0; margin:0; width:100%; max-width:none;
+  height:100%; height:100dvh; max-height:none; box-sizing:border-box;
+  padding:clamp(1rem,4vw,3rem); border:0; overflow:auto;
+  display:grid; grid-template-rows:auto 1fr; color:#ffe9b0;
+  background:#080e20; font-family:ui-monospace,Consolas,monospace;
+}
+.ouverture::backdrop {background:#080e20}
+.ouverture header {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ouverture header span {font-size:.8rem;letter-spacing:.13em}
+.ouverture button {background:#152238;color:#fff4d2;border:2px solid #d5b571;padding:.65rem 1rem;cursor:pointer;font:inherit}
+.ouverture button:focus-visible {outline:3px solid white;outline-offset:3px}
+.ouverture-film {align-self:center;justify-self:center;width:min(100%,54rem);margin-block:1.5rem}
+.ouverture canvas {display:block;width:100%;height:auto;image-rendering:pixelated;border-bottom:2px solid #826e50}
+.ouverture-texte {padding:1.15rem 0;min-height:5rem}
+.ouverture-texte small {font-size:.75rem;color:#c2cbe0;letter-spacing:.1em}
+.ouverture-texte p {margin:.55rem 0;color:#a6f1c9;font:600 clamp(1.1rem,3vw,1.8rem)/1.35 ui-monospace,Consolas,monospace}

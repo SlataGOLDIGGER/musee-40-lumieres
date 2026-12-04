@@ -26,11 +26,20 @@ function placer() {
 }
 
 const DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], z: [0, -1], s: [0, 1], q: [-1, 0], d: [1, 0] };
-plan.addEventListener('keydown', (e) => {
-  if (e.target !== plan) return; // sur un lien de salle, le clavier garde son comportement normal
+document.addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
   const d = DIRS[e.key];
-  if (d) { e.preventDefault(); pos.x += d[0] * PAS; pos.y += d[1] * PAS; placer(); }
-  else if (e.key === 'Enter' && ici) location.href = ici.a.href;
+  if (d && document.getElementById('plan')) {
+    cancelAnimationFrame(anim);
+    e.preventDefault();
+    pos.x += d[0] * PAS;
+    pos.y += d[1] * PAS;
+    placer();
+    plan.focus({ preventScroll: true });
+  } else if (e.key === 'Enter' && ici && plan.contains(document.activeElement)) {
+    location.href = ici.a.href;
+  }
 });
 
 // Clic sur le couloir : l'avatar y marche. Clic sur une salle : le lien l'ouvre directement.
@@ -51,3 +60,6 @@ plan.addEventListener('click', (e) => {
   plan.focus(); pas();
 });
 placer();
+
+// L’ouverture appartient uniquement au plan du musée.
+import('./ouverture.js').catch(() => {});
