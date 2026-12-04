@@ -1,21 +1,79 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coulisses · Le Musée des 40 Lumières</title><link rel="stylesheet" href="/style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coulisses · Le Musée des 40 Lumières</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:#0b1021;color:#f1eee5}
+.barre{border-bottom:1px solid #34394a;padding:.9rem max(5vw,1rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.barre a{font-size:.95rem}.barre .logo{color:#ffe5a7}
+main{width:min(100%,76rem);padding:clamp(2rem,5vw,4rem) max(3vw,1rem);animation:none}
+h1{font:600 clamp(2.6rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.04em;margin:0;color:#fff4d8;text-shadow:none}
+.intro{margin:.75rem 0 2rem;font-size:1.05rem}
+.panneaux{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid #454659;background:#131a2d}
+.mesure,.details{padding:clamp(1.25rem,3vw,2.4rem);min-width:0}
+.details{border-left:1px solid #454659;background:#101627}
+h2{font:600 1.15rem/1.35 system-ui;color:#eee9dc;margin:0}
+.valeur{margin:1rem 0 .4rem;color:#ffe1a0;font:500 clamp(3rem,7vw,5.25rem)/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.valeur small{font-size:.3em}
+progress{display:block;width:100%;height:.65rem;appearance:none;border:0;background:#30374a;color:#eac67e;margin-top:1.3rem}
+progress::-webkit-progress-bar{background:#30374a}progress::-webkit-progress-value{background:#eac67e}progress::-moz-progress-bar{background:#eac67e}
+.echelle,.actions,dl div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.echelle{margin-top:.45rem;color:#c1c6d6;font-size:.85rem}
+dl{margin:.8rem 0 0}dl div{border-top:1px solid #333a4e;padding:.65rem 0}dd{margin:0;text-align:right;font:600 1rem ui-monospace,monospace;white-space:nowrap}dt{color:#cbd0dc}
+.actions{align-items:center;flex-wrap:wrap;margin-top:1rem}.actions p{margin:0;color:#bcc5d4;font-size:.9rem}
+.note{margin-top:2rem;max-width:70ch}.note p{margin:.5rem 0 1rem}
+@media(max-width:45rem){.panneaux{grid-template-columns:1fr}.details{border-left:0;border-top:1px solid #454659}.barre .logo{max-width:62%}}
+</style></head>
 <body>
-<header class="entete"><a class="logo" href="/">Le Musée des 40 Lumières</a></header>
-<main id="contenu">
-  <h1>Coulisses : la mémoire du musée en direct</h1>
-  <p class="intro">Défi « Prends tes ailes ! » : tout le musée tient sous 300 Mo. Mesure rafraîchie toutes les 2 secondes.</p>
-  <!-- Membre 4 : ajouter le graphique, la liste des optimisations et le résultat du test de charge. -->
-  <dl id="mem"></dl>
-</main>
-<script>
-const dl = document.getElementById('mem');
-async function maj() {
-  const j = await (await fetch('/coulisses.json')).json();
-  dl.innerHTML = Object.entries(j).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre"><a class="logo" href="/">Le Musée des 40 Lumières</a><a href="/">Retour au hall</a></header>
+<main id="contenu"><h1>Les coulisses</h1>
+<p class="intro">Combien de mémoire faut-il pour faire tourner le musée&nbsp;?</p>
+<div class="panneaux">
+<section class="mesure"><h2>Mémoire du serveur</h2>
+<p class="valeur"><span id="rss">—</span> <small>Mio</small></p>
+<progress id="jauge" value="0" max="300" aria-label="Mémoire résidente sur le budget du service"></progress>
+<div class="echelle"><span>0</span><span>Budget du service · 300 Mio</span></div></section>
+<section class="details"><h2>Dans le processus Node.js</h2>
+<dl><div><dt>Tas JavaScript utilisé</dt><dd id="utilise">—</dd></div>
+<div><dt>Tas JavaScript alloué</dt><dd id="alloue">—</dd></div>
+<div><dt>Mémoire externe</dt><dd id="externe">—</dd></div>
+<div><dt>Depuis le démarrage</dt><dd id="duree">—</dd></div></dl></section></div>
+<div class="actions"><p id="etat" role="status">Lecture des mesures…</p><a href="/coulisses.json">Voir les mesures JSON</a></div>
+<section class="note"><h2>Le défi « Prends tes ailes ! »</h2><p>Le musée sert ses pages depuis un seul processus. Le navigateur dessine les décors en pixel art. La jauge suit la mémoire résidente du processus à chaque relevé. Le plafond configuré sur le VPS s’applique à l’ensemble du service.</p></section>
+<noscript>Les chiffres en direct sont disponibles via le lien vers les mesures JSON.</noscript>
+</main><script>
+const nombre = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 1});
+const champ = id => document.getElementById(id);
+let minuterie, enCours = false;
+function annoncer(message) {
+  if (champ('etat').textContent !== message) champ('etat').textContent = message;
 }
-maj(); setInterval(maj, 2000);
-</script>
-</body></html>
+async function relever() {
+  clearTimeout(minuterie);
+  if (document.hidden || enCours) return;
+  enCours = true;
+  try {
+    const reponse = await fetch('/coulisses.json', {cache:'no-store'});
+    if (!reponse.ok) throw new Error();
+    const m = await reponse.json();
+    champ('rss').textContent = nombre.format(m.rssMo);
+    champ('jauge').value = m.rssMo;
+    for (const [id, valeur] of Object.entries({utilise:m.heapUtiliseMo, alloue:m.heapTotalMo, externe:m.externeMo})) {
+      champ(id).textContent = nombre.format(valeur) + ' Mio';
+    }
+    const minutes = Math.floor(m.uptimeS / 60);
+    champ('duree').textContent = minutes ? Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min' : m.uptimeS + ' s';
+    annoncer('En direct · relevé toutes les 2 secondes');
+  } catch {
+    annoncer('Relevé indisponible · nouvelle tentative dans 2 secondes');
+  } finally {
+    enCours = false;
+    if (!document.hidden) minuterie = setTimeout(relever, 2000);
+  }
+}
+document.addEventListener('visibilitychange', relever);
+relever();
+</script></body></html>
