@@ -73,3 +73,4 @@ body.pixel:not(.contraste) .guide{--bord:var(--or);border-color:transparent;box-
 body.pixel:not(.contraste) :is(.chiffres strong,.salle-carte a,.vedette .annee){font-family:var(--mono);text-shadow:2px 2px 0 #000}
 body.pixel:not(.contraste) :is(.vitrines img,.frise-mini img){image-rendering:pixelated;box-shadow:3px 3px 0 #000}
 body.pixel:not(.contraste) .salle-carte{box-shadow:4px 6px 0 #000a}
+body.pixel:not(.contraste) .accroche .surtitre{font-family:var(--mono);text-shadow:2px 2px 0 #000}

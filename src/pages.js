@@ -64,6 +64,8 @@ const chiffresDuMusee = () => ({
 export function pageAccueil() {
   return {
     titre: NOM_MUSEE,
+    // Sur le web, le logo porte déjà le nom : l'accueil affiche un mot de bienvenue à la place.
+    accroche: { surtitre: 'Bonsoir, visiteur', titre: 'Bienvenue au musée' },
     fil: [],
     intro: "Les réussites de l'Humanité entre 2006 et 2046. Vos souvenirs du futur commencent déjà à s'effacer : le temps presse.",
     // Le propos en trois lignes (accueil du terminal).

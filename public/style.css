@@ -183,3 +183,9 @@ kbd{font:600 .9em ui-monospace,monospace;border:1px solid var(--doux);border-bot
 body.contraste .guide,body.contraste .salle-carte,body.contraste .chiffres li,body.contraste .vedette{background:#000;border-color:#fff;box-shadow:none}
 body.contraste .vitrines,body.contraste .frise-mini{display:none}
 @media (min-width:62rem){.salles-cartes ul{grid-template-columns:repeat(3,1fr)}}
+/* Accueil : un grand mot de bienvenue centré à la place du nom (déjà dans le logo). */
+.accroche{text-align:center;margin:.5rem auto 1.25rem;max-width:60rem}
+.accroche h1{font-size:clamp(2.4rem,6.5vw,4.6rem);margin:.1rem 0 .5rem}
+.accroche .surtitre{margin:0;color:var(--or);letter-spacing:.3em;text-transform:uppercase;font-size:.95rem;font-weight:700}
+.accroche .intro{margin:0 auto;max-width:44rem}
+.accueil .hall{margin-top:.5rem}

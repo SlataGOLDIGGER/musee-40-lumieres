@@ -120,8 +120,8 @@ export function renderHtml(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
-<link rel="stylesheet" href="/style.css?v=hall2">
-<link rel="stylesheet" href="/pixel.css?v=hall2">
+<link rel="stylesheet" href="/style.css?v=hall3">
+<link rel="stylesheet" href="/pixel.css?v=hall3">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>
@@ -142,8 +142,9 @@ export function renderHtml(page) {
 </header>
 ${page.fil.length > 1 ? `<nav class="fil" aria-label="Fil d'Ariane"><ol>${page.fil.map((l, i) => `<li>${i === page.fil.length - 1 ? `<span aria-current="page">${esc(l.label)}</span>` : lien(l)}</li>`).join('')}</ol></nav>` : ''}
 <main id="contenu" tabindex="-1">
-  <h1>${esc(page.titre)}</h1>
-  ${page.intro ? `<p class="intro">${esc(page.intro)}</p>` : ''}
+  ${page.accroche ? `<header class="accroche"><p class="surtitre">${esc(page.accroche.surtitre)}</p><h1>${esc(page.accroche.titre)}</h1>
+  ${page.intro ? `<p class="intro">${esc(page.intro)}</p>` : ''}</header>` : `<h1>${esc(page.titre)}</h1>
+  ${page.intro ? `<p class="intro">${esc(page.intro)}</p>` : ''}`}
   ${corps}
   ${liens.length ? `<nav class="suite" aria-label="Pour continuer"><ul>${liens.map((l) => `<li>${lien(l)}</li>`).join('')}</ul></nav>` : ''}
 </main>
