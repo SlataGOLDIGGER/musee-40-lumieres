@@ -46,8 +46,8 @@
 /* ---------- le cadre ---------- */
 .cc-panneau {
   display: flex; flex-direction: column;
-  width: 100%; max-width: 46rem;
-  height: min(46rem, 80vh); min-height: 30rem;
+  width: 100%;
+  height: auto;
   background: var(--cc-fond);
   border: 1px solid var(--cc-ligne); border-top: 3px solid var(--cc-accent); border-radius: 1rem;
   box-shadow: 0 12px 40px #0008, 0 0 30px #ffd45e1f;
@@ -92,7 +92,7 @@
 
 /* ---------- conversation ---------- */
 .cc-fil {
-  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  max-height: min(52vh, 30rem); overflow-y: auto; overscroll-behavior: contain;
   display: flex; flex-direction: column; gap: .65rem; padding: 1rem;
   background: radial-gradient(90% 60% at 50% 0%, #ffd45e0d, transparent 70%), var(--cc-fond);
 }
@@ -129,7 +129,7 @@
   text-align: center; font-weight: 700; letter-spacing: .2em;
   padding-bottom: .5rem; margin-bottom: .75rem; border-bottom: 2px dashed #2a241859;
 }
-.cc-rapport-verdict { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.cc-rapport-verdict { display: flex; align-items: center; justify-content: flex-start; gap: .75rem; }
 .cc-rapport-verdict > span { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; }
 .cc-tampon {
   display: inline-block; padding: .25rem .75rem; border: 3px solid currentColor; border-radius: .4rem;
@@ -205,6 +205,14 @@ body.sans-flou .cc-racine *::after { animation: none !important; transition: non
   .cc-racine *, .cc-racine *::before, .cc-racine *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 520px) {
-  .cc-panneau { height: 82vh; min-height: 26rem; border-radius: .8rem; }
+  .cc-panneau { height: auto; border-radius: .8rem; }
   .cc-bulle { max-width: 92%; }
+}
+
+.cc-bilan { padding: .8rem 1rem; }
+.cc-bilan .cc-rapport { margin: 0; }
+@media (min-width: 44rem) {
+  .cc-rapport { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .cc-rapport-titre, .cc-chute { grid-column: 1 / -1; }
+  .cc-confiance { align-self: center; margin: 0; }
 }

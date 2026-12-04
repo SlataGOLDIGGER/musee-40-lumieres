@@ -3,7 +3,7 @@
 import { CONSIGNES } from './personnage.js';
 
 export const MIN_REPONSES = 5; // le Gardien ne conclut pas avant…
-export const MAX_REPONSES = 8; // … et conclut au plus tard ici (règle du défi : 5 à 8)
+export const MAX_REPONSES = 5; // … et conclut au plus tard ici (règle du défi : 5 à 8)
 
 export const texte = (v, max) =>
   (typeof v === 'string' ? v : '').replace(/\u0000/g, '').trim().slice(0, max);

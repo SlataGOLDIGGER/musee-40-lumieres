@@ -13,7 +13,7 @@
     sousTitre: 'Salle du futur',
     avatar: '🔦',
     minReponses: 5, // le Gardien ne conclut pas avant…
-    maxReponses: 8, // … et conclut au plus tard ici (règle du défi : 5 à 8)
+    maxReponses: 5, // … et conclut au plus tard ici (règle du défi : 5 à 8)
 
     // Premier message, tiré au hasard. {nom} et {salut} sont remplacés automatiquement.
     ouvertures: [
@@ -437,7 +437,7 @@
       return;
     }
     const q = Math.min(etat.tour + 1, CONFIG.maxReponses);
-    progression.textContent = `Question ${q} · verdict entre la ${CONFIG.minReponses}e et la ${CONFIG.maxReponses}e réponse`;
+    progression.textContent = `Question ${q} sur ${CONFIG.maxReponses}`;
   }
 
   function activerSaisie(actif) {
@@ -468,11 +468,10 @@
       liste('Ce qui me fait douter', v.doutes),
       v.chute ? el('p', { class: 'cc-chute' }, v.chute) : null,
     );
-    fil.append(carte);
-    // On fait défiler jusqu'au haut du rapport, pour voir le tampon du verdict.
-    requestAnimationFrame(() => {
-      fil.scrollTop = Math.max(0, carte.offsetTop - fil.offsetTop - 12);
-    });
+    const bilan = el('div', { class: 'cc-bilan' }, carte);
+    fil.hidden = true;
+    panneau.insertBefore(bilan, pied);
+
   }
 
   /* ------------------------------ le déroulé ------------------------------ */
@@ -483,6 +482,10 @@
       historique: [], reponses: [], soupcon: 50, questionSecours: 0, controleur: null,
     });
     badge.hidden = true;
+    panneau.querySelector('.cc-bilan')?.remove();
+    fil.hidden = false;
+    formulaire.hidden = false;
+    progression.hidden = false;
     fil.textContent = '';
     majJauge(50);
     majProgression();
@@ -501,6 +504,8 @@
     activerSaisie(false);
     majProgression();
     boutonQuitter.hidden = true;
+    formulaire.hidden = true;
+    progression.hidden = true;
     boutonRejouer.hidden = false;
     boutonRejouer.focus({ preventScroll: true });
   }
