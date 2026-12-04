@@ -74,3 +74,9 @@ body.pixel:not(.contraste) :is(.chiffres strong,.salle-carte a,.vedette .annee){
 body.pixel:not(.contraste) :is(.vitrines img,.frise-mini img){image-rendering:pixelated;box-shadow:3px 3px 0 #000}
 body.pixel:not(.contraste) .salle-carte{box-shadow:4px 6px 0 #000a}
 body.pixel:not(.contraste) .accroche .surtitre{font-family:var(--mono);text-shadow:2px 2px 0 #000}
+body.pixel:not(.contraste) .logo-lampe{border-radius:0;image-rendering:pixelated;background:
+  linear-gradient(var(--or),var(--or)) 50% 35%/40% 40% no-repeat,linear-gradient(#fff,#fff) 45% 30%/12% 12% no-repeat,
+  linear-gradient(#7a5a10,#7a5a10) 50% 72%/24% 18% no-repeat,#0a1030;box-shadow:3px 3px 0 #000,0 0 14px #ffd45e66}
+body.pixel:not(.contraste) .menu a{border-radius:0}
+body.pixel:not(.contraste) .menu a[aria-current="page"],body.pixel:not(.contraste) .menu .menu-gardien{box-shadow:3px 3px 0 #000}
+body.pixel:not(.contraste) .logo small{font-family:var(--mono)}

@@ -189,3 +189,22 @@ body.contraste .vitrines,body.contraste .frise-mini{display:none}
 .accroche .surtitre{margin:0;color:var(--or);letter-spacing:.3em;text-transform:uppercase;font-size:.95rem;font-weight:700}
 .accroche .intro{margin:0 auto;max-width:44rem}
 .accueil .hall{margin-top:.5rem}
+/* En-tête : lampe et sous-titre dans le logo, menu en onglets avec la page courante, Gardien en accent, collant sur grand écran. */
+.entete{padding:.9rem clamp(1rem,3vw,2.5rem) .8rem;gap:.75rem 1.5rem;background:linear-gradient(180deg,#0e1640f2,#0a1030f2);box-shadow:0 6px 24px #0007;z-index:20}
+@media (min-width:64rem){.entete{position:sticky;top:0;backdrop-filter:blur(6px)}}
+.logo{display:flex;align-items:center;gap:.7rem;font-size:1.3rem}
+.logo-texte{display:flex;flex-direction:column;line-height:1.15}
+.logo small{font:600 .72rem/1.3 var(--corps);color:var(--doux);letter-spacing:.08em;text-shadow:none;margin-top:.2rem}
+.logo-lampe{flex:none;width:2.2rem;height:2.2rem;border:2px solid var(--or);background:radial-gradient(circle at 50% 42%,#fff 0 12%,var(--or) 13% 34%,#7a5a10 35% 48%,transparent 49%),#0a1030;box-shadow:0 0 16px #ffd45e88;animation:veille 3.5s ease-in-out infinite}
+@keyframes veille{50%{box-shadow:0 0 28px #ffd45ecc}}
+.menu ul{gap:.35rem}
+.entete .menu a{display:inline-block;padding:.45rem .75rem;color:var(--texte);border:2px solid transparent;border-bottom-width:2px}
+.entete .menu a:hover{border-color:var(--ligne);background:#ffffff0a;color:var(--or-doux)}
+.entete .menu a[aria-current="page"]{border-color:var(--or);color:var(--or-doux);background:#ffd45e14}
+.entete .menu .menu-gardien{color:var(--nuit);background:var(--or);font-weight:700}
+.entete .menu .menu-gardien:hover,.entete .menu .menu-gardien[aria-current="page"]{color:var(--nuit);background:var(--or-doux);border-color:var(--or-doux)}
+.affichage summary{gap:.4rem;background:#ffffff0a}
+.affichage summary:hover{border-color:var(--or)}
+@media (max-width:48rem){.logo small{display:none}.menu{order:3;width:100%}.menu ul{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem}.menu a{white-space:nowrap}}
+body.contraste .menu .menu-gardien{background:#ff0;color:#000}
+@media (max-width:48rem){.entete{flex-wrap:wrap}.logo{flex:1;font-size:1.02rem;min-width:0}.logo-lampe{width:1.8rem;height:1.8rem}.affichage summary{padding:.4rem .6rem}}

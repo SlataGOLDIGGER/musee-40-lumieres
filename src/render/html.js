@@ -64,7 +64,7 @@ const blocs = {
       <p class="gardien-appel">Un souvenir s’efface déjà. <a href="/gardien">Parler au Gardien</a></p>
     </aside>
     </div>
-    <script src="/plan.js?v=hall3" defer></script>`,
+    <script src="/plan.js?v=hall4" defer></script>`,
   'salles-cartes': (b) => `<section class="salles-cartes" aria-labelledby="salles-titre"><h2 id="salles-titre">Les six salles</h2>
     <ul>${b.salles.map((s) => `<li class="salle-carte" data-id="${esc(s.id)}">
       ${s.vitrines?.length ? `<span class="frise-mini" aria-hidden="true">${s.vitrines.slice(0, 3).map((v) => `<img src="${esc(v.image)}" alt="" loading="lazy" width="96" height="60">`).join('')}</span>` : ''}
@@ -112,7 +112,8 @@ const blocs = {
 
 export function renderHtml(page) {
   const corps = page.blocs.filter((b) => b.vue !== 'texte').map((b) => (blocs[b.type] ?? (() => `<!-- bloc ${esc(b.type)} non rendu -->`))(b)).join('\n');
-  const liens = page.liens.filter((l) => !l.post); // les actions sont des formulaires dans les blocs
+  const liens = page.liens.filter((l) => !l.post);
+  const actuel = page.fil[1]?.href ?? ''; // les actions sont des formulaires dans les blocs
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -120,20 +121,21 @@ export function renderHtml(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
-<link rel="stylesheet" href="/style.css?v=hall3">
-<link rel="stylesheet" href="/pixel.css?v=hall3">
+<link rel="stylesheet" href="/style.css?v=hall4">
+<link rel="stylesheet" href="/pixel.css?v=hall4">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>
 <body class="pixel${page.blocs.some((b) => b.type === 'plan') ? ' accueil' : ''}">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
-  <a class="logo" href="/">${NOM_MUSEE}</a>
-  <nav aria-label="Navigation principale"><ul>
-    <li><a href="/visite">Visite en liste</a></li><li><a href="/frise">Frise</a></li>
-    <li><a href="/parcours">Visites guidées</a></li><li><a href="/expo">Expo éphémère</a></li><li><a href="/lumieres">Lumières</a></li><li><a href="/gardien">Le Gardien</a></li>
+  <a class="logo" href="/"><span class="logo-lampe" aria-hidden="true"></span><span class="logo-texte">${NOM_MUSEE}<small>2006 → 2046 · les réussites de l’Humanité</small></span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul>
+    ${[['/visite', 'Visite en liste'], ['/frise', 'Frise'], ['/parcours', 'Visites guidées'], ['/expo', 'Expo éphémère'], ['/lumieres', 'Lumières']]
+      .map(([h, t]) => `<li><a href="${h}"${actuel === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}
+    <li><a class="menu-gardien" href="/gardien"${actuel === '/gardien' ? ' aria-current="page"' : ''}>Le Gardien</a></li>
   </ul></nav>
-  <details class="affichage"><summary>Affichage</summary><div class="reglages" aria-label="Réglages d'accessibilité">
+  <details class="affichage"><summary><span aria-hidden="true">◐</span> Affichage</summary><div class="reglages" aria-label="Réglages d'accessibilité">
     <button type="button" data-a11y="texte">A+ Texte</button>
     <button type="button" data-a11y="contraste">Contraste</button>
     <button type="button" data-a11y="mouvement">Sans flou</button>
