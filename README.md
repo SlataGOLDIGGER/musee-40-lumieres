@@ -53,7 +53,7 @@ L'objet page renvoyé par `src/pages.js` : `{ titre, fil, intro, blocs, liens, s
 | --------- | --------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | SLATA     | Musée                | `data/*.json`, `src/pages.js`, `src/render/html.js`, `public/style.css`, `public/plan.js` | Tout tourne déjà avec 8 œuvres factices.                                                                                                                                                                                                            |
 | J-Daniel  | curl-moi ça          | `src/render/text.js`, `src/negociation.js`                                                      | Le rendu texte de base marche (`curl -sL localhost:3000/frise`). À faire : frise ASCII, mise en page, version texte de `/gardien` et `/coulisses`, test `curl -sL --max-time 10` sur l'URL en ligne.                                          |
-| J-Daniel  | IA qu'à demander     | `src/mcp/`                                                                                        | Les 4 tools sont écrits dans `src/mcp/tools.js`. À faire : les brancher sur un `McpServer` avec le transport Streamable HTTP à la place du stub `/mcp` de `src/server.js`, sécurité (limite de requêtes, validation), `README-MCP.md`. |
+| J-Daniel  | IA qu'à demander     | `src/mcp/`                                                                                        | Fait : 9 tools sur `/mcp` en Streamable HTTP, sécurité, validation humaine sur `/confirmer`. Voir [README-MCP.md](README-MCP.md). |
 | Maïmouna | To IA or not to BE    | `src/gardien/`, `public/gardien.html`, `public/gardien.js`, `public/gardien.css`             | Le Gardien de la salle du futur : 5 à 8 réponses puis rapport (verdict, confiance, preuves, doutes), jauge de soupçon, carnet d'indices mesurés dans le navigateur (copier-coller, sortie d'onglet, vitesse de frappe, formules d'IA), bouton Quitter. IA : Groq (`GROQ_API_KEY`, gratuit) ou Claude (`ANTHROPIC_API_KEY`). Sans clé : mode secours dans le navigateur. Le serveur reste **sans état**. |
 | Vaneck    | GreenSkill + Red Bull | `.claude/skills/`, `public/coulisses.html`                                                      | `/coulisses.json` donne la mémoire en direct. À faire : skill `/greenskill-analyser`, test de charge, page Coulisses.                                                                                                                            |
 
@@ -75,24 +75,13 @@ Si tu as besoin d'une nouvelle fonction de données, ajoute-la dans `data.js` et
 | `/frise`, `/salles/:id`, `/oeuvres/:id`, `/parcours`, `/parcours/:id` | Pages du musée                                                                     |
 | `/expo` (GET, POST)                                                           | Expo éphémère : souvenirs de 2046                                                |
 | `/gardien`, `/api/gardien`                                                  | Le Gardien (chatbot)                                                                |
-| `/mcp`                                                                        | Serveur MCP (stub en 501 pour l'instant)                                            |
+| `/mcp`                                                                        | Serveur MCP (Streamable HTTP), voir [README-MCP.md](README-MCP.md)                  |
+| `/confirmer/:id`                                                              | Validation humaine d'une modération demandée par une IA                             |
 | `/coulisses`, `/coulisses.json`                                             | Mémoire en direct                                                                  |
 | `/sante`                                                                      | Contrôle de vie pour l'hébergeur                                                  |
 
 Chaque page du musée répond en HTML au navigateur et en texte à `curl`, `wget`, `httpie`… Forcer : `?format=texte` ou `?format=html`.
 
-## Déploiement
+## Mise en ligne
 
-VPS de 1 Go (Debian ou Ubuntu), Node derrière Caddy avec HTTPS automatique, service systemd plafonné à 300 Mo :
-
-```bash
-# sur le VPS, en root, une seule fois
-git clone https://github.com/SlataGOLDIGGER/musee-40-lumieres.git /opt/musee
-DOMAINE=203-0-113-7.sslip.io bash /opt/musee/deploy/installer.sh   # IP du VPS avec des tirets, ou un vrai domaine
-nano /etc/musee.env && systemctl restart musee                     # clés du Gardien : GROQ_API_KEY (ou ANTHROPIC_API_KEY)
-
-# à chaque mise à jour de main
-bash /opt/musee/deploy/mettre-a-jour.sh
-```
-
-Secours : Render, *New > Blueprint* avec `render.yaml` (offre gratuite = mise en veille, à éviter pour curl).
+Les scripts de mise à jour sont dans le dossier deploy/.

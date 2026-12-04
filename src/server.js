@@ -13,7 +13,7 @@ import { renderHtml } from './render/html.js';
 import { renderText, animationLive, imageFinaleLive } from './render/text.js';
 import { strip, RESET } from './render/term.js';
 import { repondre, Requete } from './gardien/index.js';
-import { tools } from './mcp/tools.js';
+import { monterMcp } from './mcp/index.js';
 
 const app = new Hono();
 app.use(trimTrailingSlash()); // /frise/ → /frise (GET seulement, après un 404)
@@ -111,8 +111,8 @@ app.post('/api/gardien', limite(30), async (c) => {
   catch (e) { return c.json({ erreur: 'Le Gardien s’est assoupi, réessayez.', detail: e.message }, 503); }
 });
 
-// MCP (membre 2) : en attendant le transport Streamable HTTP, on expose la liste des tools.
-app.all('/mcp', (c) => c.json({ etat: 'à brancher (membre 2)', tools: tools.map((t) => ({ name: t.name, description: t.description })) }, 501));
+// IA qu'à demander : /mcp (Streamable HTTP, sans état) et /confirmer/:id (validation humaine), voir src/mcp/.
+monterMcp(app, { base });
 
 // Coulisses (membre 4) : mémoire en direct pour Prends tes ailes !
 function mesures() {
