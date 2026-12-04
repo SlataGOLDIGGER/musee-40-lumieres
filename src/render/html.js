@@ -30,7 +30,7 @@ const blocs = {
         <div class="cartel-actions"><a class="bouton-lire">Lire la fiche</a>
           <form method="post"><input type="hidden" name="lumiere" value="oui"><button>✦ Allumer une lumière</button></form></div></div>
     </article>
-    </section><script src="/salle.js?v=salle2" defer></script>` : '',
+    </section><script src="/salle.js?v=salle3" defer></script>` : '',
   texte: (b) => `<section class="texte">${b.titre ? `<h2>${b.href ? lien({ href: b.href, label: b.titre }) : esc(b.titre)}</h2>` : ''}<p>${esc(b.contenu)}</p></section>`,
   'liste-oeuvres': (b) => !b.oeuvres.length ? '<p class="vide">Cette salle attend encore ses œuvres.</p>'
     : b.repliee ? `<details class="toutes-oeuvres" open><summary>Toutes les œuvres de la salle (${b.oeuvres.length})</summary><ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul></details>`
@@ -131,7 +131,7 @@ export function renderHtml(page) {
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
 <link rel="stylesheet" href="/style.css?v=hall6">
-<link rel="stylesheet" href="/pixel.css?v=salle2">
+<link rel="stylesheet" href="/pixel.css?v=salle3">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>

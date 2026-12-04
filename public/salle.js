@@ -111,6 +111,6 @@
   // Entrée dans la salle : les portes s'ouvrent (sauf en mouvement réduit), puis on les retire.
   const portes = scene.querySelector('.portes');
   if (calme()) portes?.remove();
-  else { scene.classList.add('entree'); setTimeout(() => portes?.remove(), 2200); }
+  else { scene.classList.add('entree'); setTimeout(() => { portes?.remove(); scene.classList.remove('entree'); }, 2300); }
   new ResizeObserver(dessiner).observe(scene); dessiner();
 })();
