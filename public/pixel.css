@@ -80,3 +80,62 @@ body.pixel:not(.contraste) .logo-lampe{border-radius:0;image-rendering:pixelated
 body.pixel:not(.contraste) .menu a{border-radius:0}
 body.pixel:not(.contraste) .menu a[aria-current="page"],body.pixel:not(.contraste) .menu .menu-gardien{box-shadow:3px 3px 0 #000}
 body.pixel:not(.contraste) .logo small{font-family:var(--mono)}
+
+/* Salle : couleur de la salle, aide compacte, portes d'entrée, tableau devant le gardien, vignettes, cartel riche. */
+.galerie{--c:var(--or)}
+.galerie[data-id="sante"]{--c:var(--c-sante)}.galerie[data-id="climat-energie"]{--c:var(--c-climat-energie)}.galerie[data-id="espace"]{--c:var(--c-espace)}
+.galerie[data-id="numerique"]{--c:var(--c-numerique)}.galerie[data-id="societe"]{--c:var(--c-societe)}.galerie[data-id="hasards"]{--c:var(--c-hasards)}
+.visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.galerie-aide{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem;margin:.25rem auto 1rem;padding:.55rem 1rem;max-width:max-content;
+  background:#070b1fcc;border:1px solid var(--ligne);color:var(--doux);font-size:.92rem;text-align:center}
+.galerie-aide span{white-space:nowrap}
+.fenetre{border-color:var(--c)}
+.rail figure{cursor:pointer;transition:transform .3s}
+.rail figure.devant{transform:translateY(-6px)}
+.rail figure.devant img{box-shadow:0 0 0 3px var(--c),0 0 30px color-mix(in srgb,var(--c) 70%,transparent)}
+.rail figure.devant figcaption{background:var(--c);color:#070b1f;font-weight:700}
+.rail img{aspect-ratio:8/5;object-fit:cover;background:#070b1f}
+/* Spot de lumière au-dessus du tableau devant le gardien. */
+.rail figure.devant::before{content:"";position:absolute;left:10%;right:10%;top:-30%;height:140%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 60% at 50% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.fenetre.marche .marcheur{animation:pas .3s steps(2) infinite}
+@keyframes pas{50%{transform:translateX(-50%) translateY(-3px)}}
+/* Portes d'entrée : deux battants à la couleur de la salle qui s'ouvrent, le nom au milieu. */
+.portes{position:absolute;inset:0;z-index:4;pointer-events:none;display:grid;place-items:center}
+.porte{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#0000 0 22px,#0004 22px 24px),linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,#070b1f),#070b1f);
+  border:4px solid #d2a457;transform:translateX(var(--sortie))}
+.porte.g{left:0;--sortie:-102%}.porte.d{right:0;--sortie:102%}
+.portes strong{position:relative;font:800 clamp(1.4rem,4vw,2.4rem)/1 var(--mono,monospace);color:#fff;text-shadow:3px 3px 0 #000;background:#070b1fd9;padding:.4rem 1rem;opacity:0}
+.entree .porte{animation:ouvrir 1s cubic-bezier(.7,0,.3,1) .55s both}
+.entree .portes strong{animation:nom-salle 1.5s ease both}
+@keyframes ouvrir{from{transform:none}to{transform:translateX(var(--sortie))}}
+@keyframes nom-salle{0%{opacity:0;transform:scale(1.3)}20%,55%{opacity:1;transform:none}100%{opacity:0}}
+.entree .marcheur{animation:arrivee 1.1s steps(6) 1.1s both}
+@keyframes arrivee{from{left:-5%}to{left:50%}}
+/* Navigation : précédente, vignettes de toutes les œuvres, suivante. */
+.galerie .commandes{align-items:center;gap:.75rem}
+.vignettes{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin:0;padding:0;flex:1}
+.vignettes button{padding:0;min-height:0;width:3.4rem;height:2.4rem;border:2px solid var(--ligne);background:#070b1f;overflow:hidden;margin:0}
+.vignettes img{width:100%;height:100%;object-fit:cover;display:block;opacity:.6}
+.vignettes button:hover img,.vignettes button[aria-current="true"] img{opacity:1}
+body.pixel:not(.contraste) .vignettes button{margin:0;box-shadow:none;--bord:var(--ligne)}
+.vignettes button[aria-current="true"]{border-color:var(--c)!important;box-shadow:0 0 12px var(--c)!important}
+/* Cartel : l'œuvre devant laquelle on se trouve, et elle seule. */
+.galerie .cartel{display:grid;gap:1.25rem;align-items:start;border-left:4px solid var(--c);padding:1rem 1.25rem;background:#111a40}
+@media(min-width:48rem){.galerie .cartel{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}}
+.cartel-image{margin:0}.cartel-image img{width:100%;height:auto;display:block;border:3px solid var(--c);background:#070b1f}
+.cartel-image .credit{font-size:.78rem;margin-top:.3rem;overflow-wrap:anywhere}
+.cartel-meta{margin:0;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.cartel h3{margin:.3rem 0 .5rem;font:700 clamp(1.3rem,2.4vw,1.75rem)/1.25 var(--mono,var(--titre));color:var(--or-doux);text-shadow:2px 2px 0 #000}
+.cartel-resume{font-size:1.1rem;margin:0 0 .5rem}
+.cartel-lumieres{color:var(--or);font-weight:700;margin:0 0 .75rem}
+.cartel-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.cartel-actions form{margin:0}
+.bouton-lire{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 1rem;background:var(--or);color:#070b1f;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #000}
+.bouton-lire:hover{background:var(--or-doux);color:#070b1f}
+.cartel.apparait{animation:cartel-in .35s ease both}
+@keyframes cartel-in{from{opacity:0;transform:translateY(8px)}}
+/* La liste complète, repliée sous la galerie. */
+.toutes-oeuvres{margin-top:1.5rem}
+.toutes-oeuvres summary{cursor:pointer;font:700 1.1rem var(--mono,var(--titre));color:var(--or-doux);padding:.5rem 0}
+.toutes-oeuvres[open] summary{margin-bottom:.75rem}

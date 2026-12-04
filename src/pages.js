@@ -115,7 +115,7 @@ export function pageSalle(id) {
     titre: `Salle ${s.nom}`,
     fil: [accueil, { label: s.nom, href: `/salles/${s.id}` }],
     intro: s.description,
-    blocs: [{ type: 'scene-salle', salle: s }, { type: 'liste-oeuvres', oeuvres: avecLumieres(s.oeuvres) }],
+    blocs: [{ type: 'scene-salle', salle: { ...s, oeuvres: avecLumieres(s.oeuvres) } }, { type: 'liste-oeuvres', repliee: true, oeuvres: avecLumieres(s.oeuvres) }],
     liens: [{ label: `Salle suivante : ${suivante.nom}`, href: `/salles/${suivante.id}` }, { label: 'Retour au plan', href: '/' }]
   };
 }

@@ -28,9 +28,9 @@
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
       "https://www.ucsf.edu/news/2012/10/104393/archive-shinya-yamanaka-wins-2012-nobel-prize-medicine"
     ],
-    "image": "/img/cellules-ips-2006.webp",
-    "alt": "Affiche illustrée : Remonter le temps des cellules : les cellules iPS (2006).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/cellules-ips-2006.webp",
+    "alt": "Colonie de cellules souches pluripotentes induites humaines vue au microscope.",
+    "credit": "Image : NIH Image Gallery from Bethesda, Maryland, USA, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg)"
   },
   {
     "id": "les-genes-a-la-loupe-2007",
@@ -57,9 +57,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2018/06/press.pdf"
     ],
-    "image": "/img/les-genes-a-la-loupe-2007.webp",
-    "alt": "Affiche illustrée : Les gènes à la loupe (2007).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/les-genes-a-la-loupe-2007.webp",
+    "alt": "Schéma illustrant l'inactivation ciblée d'un gène chez la souris.",
+    "credit": "Image : explorebiology, CC BY 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Knockout.png)"
   },
   {
     "id": "la-lumiere-dune-meduse-2008",
@@ -85,9 +85,9 @@
     "sources": [
       "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/"
     ],
-    "image": "/img/la-lumiere-dune-meduse-2008.webp",
-    "alt": "Affiche illustrée : La lumière d’une méduse (2008).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/la-lumiere-dune-meduse-2008.webp",
+    "alt": "Modèle 3D de la protéine fluorescente verte, en forme de tonneau.",
+    "credit": "Image : Jawahar Swaminathan and MSD staff at the European Bioinformatics Institute, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:PDB_1ema_EBI.jpg)"
   },
   {
     "id": "un-fil-pour-la-lumiere-2009",
@@ -112,9 +112,9 @@
     "sources": [
       "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-physics/all/"
     ],
-    "image": "/img/un-fil-pour-la-lumiere-2009.webp",
-    "alt": "Affiche illustrée : Un fil pour la lumière (2009).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/un-fil-pour-la-lumiere-2009.webp",
+    "alt": "Faisceau de fibres optiques dont les extrémités brillent.",
+    "credit": "Image : BigRiz, CC BY-SA 3.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Fibreoptic.jpg)"
   },
   {
     "id": "une-feuille-dun-atome-2010",
@@ -139,9 +139,9 @@
     "sources": [
       "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-physics/all/"
     ],
-    "image": "/img/une-feuille-dun-atome-2010.webp",
-    "alt": "Affiche illustrée : Une feuille d’un atome (2010).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/une-feuille-dun-atome-2010.webp",
+    "alt": "Vue d'artiste du réseau d'atomes de carbone en nid d'abeille du graphène.",
+    "credit": "Image : AlexanderAlUS, CC BY-SA 3.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Graphen.jpg)"
   },
   {
     "id": "trois-voix-a-la-table-de-la-paix-2011",
@@ -171,9 +171,9 @@
     "sources": [
       "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/"
     ],
-    "image": "/img/trois-voix-a-la-table-de-la-paix-2011.webp",
-    "alt": "Affiche illustrée : Trois voix à la table de la paix (2011).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/trois-voix-a-la-table-de-la-paix-2011.webp",
+    "alt": "Portrait d'Ellen Johnson Sirleaf, l'une des trois lauréates.",
+    "credit": "Image : PMO Barbados, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Ellen_Johnson-Sirleaf_(2022)_(cropped).jpg)"
   },
   {
     "id": "crispr-2012",
@@ -208,9 +208,9 @@
       "https://www.science.org/doi/10.1126/science.1225829",
       "https://www.embo.org/people/fascinated-by-crispr-for-three-decades/"
     ],
-    "image": "/img/crispr-2012.webp",
-    "alt": "Affiche illustrée : CRISPR-Cas9, les ciseaux génétiques (2012).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/crispr-2012.webp",
+    "alt": "Structure 3D de la protéine Cas9 accrochée à l'ADN et à son ARN guide.",
+    "credit": "Image : Deposition authors: Nishimasu, H., Ishitani, R., Nureki, O.; Visualization autho, CC0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png)"
   },
   {
     "id": "boson-higgs-2012",
@@ -244,9 +244,9 @@
       "https://home.cern/science/physics/higgs-boson",
       "https://www.nobelprize.org/prizes/physics/2013/summary/"
     ],
-    "image": "/img/boson-higgs-2012.webp",
-    "alt": "Affiche illustrée : Le boson de Higgs (2012).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/boson-higgs-2012.webp",
+    "alt": "Traces de collisions candidates au boson de Higgs dans les détecteurs ATLAS et CMS.",
+    "credit": "Image : CERN for the ATLAS and CMS Collaborations, CC BY-SA 3.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Candidate_Higgs_Events_in_ATLAS_and_CMS.png)"
   },
   {
     "id": "une-reaction-sur-ecran-2013",
@@ -272,9 +272,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2018/07/annual_report_13.pdf"
     ],
-    "image": "/img/une-reaction-sur-ecran-2013.webp",
-    "alt": "Affiche illustrée : Une réaction sur écran (2013).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/une-reaction-sur-ecran-2013.webp",
+    "alt": "Simulation d'atomes de cuivre se déposant sur une surface.",
+    "credit": "Image : Knordlun, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Cudeposition.gif)"
   },
   {
     "id": "ice-bucket-challenge-2014",
@@ -309,9 +309,9 @@
       "https://time.com/4426072/ice-bucket-challenge-als-discovery/",
       "https://www.npr.org/2020/11/23/937859693/ice-bucket-challenge-co-creator-dies-at-37"
     ],
-    "image": "/img/ice-bucket-challenge-2014.webp",
-    "alt": "Affiche illustrée : L'Ice Bucket Challenge : un seau d'eau glacée contre la maladie de Charcot (2014).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/ice-bucket-challenge-2014.webp",
+    "alt": "Une personne reçoit un seau d'eau glacée sur la tête.",
+    "credit": "Image : slgckgc, CC BY 2.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Doing_the_ALS_Ice_Bucket_Challenge_(14927191426).jpg)"
   },
   {
     "id": "philae-comete-2014",
@@ -345,9 +345,9 @@
       "https://www.jpl.nasa.gov/news/rosettas-philae-makes-historic-first-landing-on-a-comet/",
       "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Philae_s_extraordinary_comet_landing_relived"
     ],
-    "image": "/img/philae-comete-2014.webp",
-    "alt": "Affiche illustrée : Philae se pose sur une comète (2014).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/philae-comete-2014.webp",
+    "alt": "Vue d'artiste de l'atterrisseur Philae.",
+    "credit": "Image : ESA/ATG medialab, CC BY-SA 2.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Philae_lander_(transparent_bg).png)"
   },
   {
     "id": "malala-nobel-2014",
@@ -381,9 +381,9 @@
       "https://www.guinnessworldrecords.com/world-records/youngest-nobel-peace-prize-winner",
       "https://www.pbs.org/newshour/world/malala-yousafzai-and-kailash-satyarthi-honor-forgotten-children"
     ],
-    "image": "/img/malala-nobel-2014.webp",
-    "alt": "Affiche illustrée : Malala, 17 ans, prix Nobel de la paix (2014).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/malala-nobel-2014.webp",
+    "alt": "Portrait de Malala Yousafzai.",
+    "credit": "Image : flowcomm, CC BY 2.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Malala_Yousafzai_2023_portrait_2x3.jpg)"
   },
   {
     "id": "ondes-gravitationnelles-2015",
@@ -417,9 +417,9 @@
       "https://www.ligo.caltech.edu/page/press-release-gw150914",
       "https://www.nobelprize.org/prizes/physics/2017/summary/"
     ],
-    "image": "/img/ondes-gravitationnelles-2015.webp",
-    "alt": "Affiche illustrée : On entend l'Univers : les ondes gravitationnelles (2015).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/ondes-gravitationnelles-2015.webp",
+    "alt": "Salle de contrôle de l'observatoire LIGO de Livingston.",
+    "credit": "Image : Amber Stuver, CC BY-SA 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:LLO_Control_Room.jpg)"
   },
   {
     "id": "accord-paris-2015",
@@ -452,9 +452,9 @@
       "https://unfccc.int/fr/node/13935",
       "https://digitallibrary.un.org/record/831040"
     ],
-    "image": "/img/accord-paris-2015.webp",
-    "alt": "Affiche illustrée : L'Accord de Paris : tous les pays face au climat (2015).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/accord-paris-2015.webp",
+    "alt": "Carte du monde des pays signataires et parties de l'Accord de Paris.",
+    "credit": "Image : L.tak, CC BY-SA 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:ParisAgreement.svg)"
   },
   {
     "id": "une-paix-a-construire-2016",
@@ -478,9 +478,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2018/07/annual_report_16-2.pdf"
     ],
-    "image": "/img/une-paix-a-construire-2016.webp",
-    "alt": "Affiche illustrée : Une paix à construire (2016).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/une-paix-a-construire-2016.webp",
+    "alt": "Portrait de Juan Manuel Santos.",
+    "credit": "Image : Cancillería de Perú on Flickr., CC BY-SA 2.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Juan_Manuel_Santos_in_2018.jpg)"
   },
   {
     "id": "un-portrait-dans-la-glace-2017",
@@ -507,9 +507,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2018/06/press-41.pdf"
     ],
-    "image": "/img/un-portrait-dans-la-glace-2017.webp",
-    "alt": "Affiche illustrée : Un portrait dans la glace (2017).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/un-portrait-dans-la-glace-2017.webp",
+    "alt": "Un cryomicroscope électronique Titan Krios dans un laboratoire.",
+    "credit": "Image : Hiramano92, CC BY-SA 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Titan_Krios_University_of_Leeds.jpg)"
   },
   {
     "id": "enzyme-plastique-2018",
@@ -543,9 +543,9 @@
       "https://www.science.org/doi/10.1126/science.aad6359",
       "https://www.sciencedaily.com/releases/2018/04/180416155619.htm"
     ],
-    "image": "/img/enzyme-plastique-2018.webp",
-    "alt": "Affiche illustrée : L'enzyme qui mange le plastique, améliorée par erreur (2018).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/enzyme-plastique-2018.webp",
+    "alt": "Structure 3D de l'enzyme PETase en rubans colorés.",
+    "credit": "Image : Keministi, CC0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:PETase_5XH3_with_HEMT-cartoon.png)"
   },
   {
     "id": "trou-noir-image-2019",
@@ -576,9 +576,9 @@
       "https://ui.adsabs.harvard.edu/abs/2019ApJ...875L...4E/abstract",
       "https://www.pbs.org/wgbh/nova/article/first-black-hole-image/"
     ],
-    "image": "/img/trou-noir-image-2019.webp",
-    "alt": "Affiche illustrée : La première photo d'un trou noir (2019).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/trou-noir-image-2019.webp",
+    "alt": "Anneau lumineux orange autour de l'ombre du trou noir de la galaxie M87.",
+    "credit": "Image : Event Horizon Telescope, uploader cropped and converted TIF to JPG, CC BY 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg)"
   },
   {
     "id": "vaccins-arnm-2020",
@@ -612,9 +612,9 @@
       "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
       "https://penntoday.upenn.edu/news/wrong-number-cryptic-message-and-big-win-nobel-weissman-kariko"
     ],
-    "image": "/img/vaccins-arnm-2020.webp",
-    "alt": "Affiche illustrée : Les vaccins à ARN messager (2020).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/vaccins-arnm-2020.webp",
+    "alt": "Schéma du fonctionnement d'un vaccin à ARN messager.",
+    "credit": "Image : Shuqin Xu, Kunpeng Yang, Rose Li, and Lu Zhang, CC BY 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Ijms-21-06582-g002.webp)"
   },
   {
     "id": "alphafold-2020",
@@ -648,9 +648,9 @@
       "https://www.nature.com/articles/s41586-021-03819-2",
       "https://alphafold.ebi.ac.uk/"
     ],
-    "image": "/img/alphafold-2020.webp",
-    "alt": "Affiche illustrée : AlphaFold : le casse-tête des protéines résolu (2020).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/alphafold-2020.webp",
+    "alt": "Structure de protéine prédite par AlphaFold, couche par couche.",
+    "credit": "Image : Kathryn Tunyasuvunakool, Jonas Adler, Zachary Wu, Tim Green, Michal Zielinski, A, CC BY 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:T1044-alphafold3-layey-by-layer.gif)"
   },
   {
     "id": "webb-lancement-2021",
@@ -684,9 +684,9 @@
       "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe",
       "https://www.esa.int/Science_Exploration/Space_Science/Webb/One_year_ago_a_perfect_launch_for_the_James_Webb_Space_Telescope"
     ],
-    "image": "/img/webb-lancement-2021.webp",
-    "alt": "Affiche illustrée : Le télescope Webb s'envole le jour de Noël (2021).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/webb-lancement-2021.webp",
+    "alt": "Modèle du télescope spatial James Webb avec son miroir doré et son pare-soleil.",
+    "credit": "Image : NASA, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_3.png)"
   },
   {
     "id": "fusion-ignition-2022",
@@ -719,9 +719,9 @@
       "https://www.llnl.gov/article/49306/lawrence-livermore-national-laboratory-achieves-fusion-ignition",
       "https://www.aip.org/fyi/2022/national-ignition-facility-achieves-long-sought-fusion-goal"
     ],
-    "image": "/img/fusion-ignition-2022.webp",
-    "alt": "Affiche illustrée : Plus d'énergie que d'énergie apportée (2022).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/fusion-ignition-2022.webp",
+    "alt": "Bâtiment du National Ignition Facility en Californie.",
+    "credit": "Image : Lawrence Livermore National Security, CC BY-SA 3.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Exterior_patio_of_the_National_Ignition_Facility.jpg)"
   },
   {
     "id": "un-eclair-pour-voir-les-electrons-2023",
@@ -749,9 +749,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf"
     ],
-    "image": "/img/un-eclair-pour-voir-les-electrons-2023.webp",
-    "alt": "Affiche illustrée : Un éclair pour voir les électrons (2023).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/un-eclair-pour-voir-les-electrons-2023.webp",
+    "alt": "Faisceau laser produisant des impulsions lumineuses d'attosecondes.",
+    "credit": "Image : FedericoVis, CC BY-SA 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:HighharmonicGeneration.jpg)"
   },
   {
     "id": "la-memoire-des-hibakusha-2024",
@@ -775,9 +775,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2024/11/press-peaceprize2024-2.pdf"
     ],
-    "image": "/img/la-memoire-des-hibakusha-2024.webp",
-    "alt": "Affiche illustrée : La mémoire des hibakusha (2024).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/la-memoire-des-hibakusha-2024.webp",
+    "alt": "Grue en origami, symbole de paix et de mémoire d'Hiroshima.",
+    "credit": "Image : Binnette, CC BY-SA 3.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Origami_-_Crane.svg)"
   },
   {
     "id": "le-circuit-quantique-2025",
@@ -802,9 +802,9 @@
     "sources": [
       "https://www.nobelprize.org/uploads/2026/04/annual-report-2025.pdf"
     ],
-    "image": "/img/le-circuit-quantique-2025.webp",
-    "alt": "Affiche illustrée : Le circuit quantique (2025).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/le-circuit-quantique-2025.webp",
+    "alt": "Puce supraconductrice d'un circuit quantique.",
+    "credit": "Image : FMNLab, CC BY 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Measuring_a_qubit_leaves_no_room_for_error.jpg)"
   },
   {
     "id": "orion-revient-de-la-lune-2026",
@@ -830,9 +830,9 @@
     "sources": [
       "https://www.nasa.gov/mission/artemis-ii/"
     ],
-    "image": "/img/orion-revient-de-la-lune-2026.webp",
-    "alt": "Affiche illustrée : Orion revient de la Lune (2026).",
-    "credit": "Affiche pixel originale du Musée des 40 Lumières."
+    "image": "/img/photos/orion-revient-de-la-lune-2026.webp",
+    "alt": "La Terre se couche derrière l'horizon lunaire, photographiée par l'équipage d'Artemis II.",
+    "credit": "Image : NASA, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Earthset_(art002e009288).jpg)"
   },
   {
     "id": "les-bancs-de-pluie-2027",

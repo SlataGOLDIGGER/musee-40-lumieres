@@ -12,20 +12,29 @@ const carteOeuvre = (o) => `
   </li>`;
 
 const blocs = {
-  'scene-salle': ({salle:s}) => s.oeuvres.length ? `<section class="galerie" hidden aria-label="Galerie interactive">
-    <h2>Dans la galerie</h2>
-    <aside class="guide" aria-label="Commandes de la galerie">
-      <p id="galerie-guide">Placez-vous sur la galerie avec <kbd>Tab</kbd>. <kbd>←</kbd> et <kbd>→</kbd> pour changer d’œuvre, <kbd>Entrée</kbd> pour lire sa fiche, <kbd>Échap</kbd> pour revenir au hall.</p>
-      <p>Sur écran tactile, balayez la galerie ou utilisez les boutons Précédente et Suivante.</p></aside>
-    <div class="fenetre" tabindex="0" role="group" aria-label="Marcher dans la salle" aria-describedby="galerie-guide">
-      <div class="rail" aria-hidden="true">${s.oeuvres.map(o=>`<figure data-url="/oeuvres/${esc(o.id)}" data-nom="${esc(o.titre)}" data-note="${esc(o.resume)}" data-date="${o.annee}${o.epoque==='futur'?' · Fiction':''}">
+  'scene-salle': ({salle:s}) => s.oeuvres.length ? `<section class="galerie" data-id="${esc(s.id)}" hidden aria-labelledby="galerie-titre">
+    <h2 id="galerie-titre" class="visuellement-cache">Dans la galerie</h2>
+    <p class="galerie-aide" id="galerie-guide"><span><kbd>←</kbd> <kbd>→</kbd> changer d’œuvre</span><span><kbd>Entrée</kbd> lire la fiche</span><span><kbd>Échap</kbd> retour au hall</span><span>Au toucher : balayez ou touchez un tableau</span></p>
+    <div class="fenetre" tabindex="0" role="group" aria-label="Marcher dans la salle ${esc(s.nom)}" aria-describedby="galerie-guide">
+      <div class="rail" aria-hidden="true">${s.oeuvres.map(o=>`<figure data-url="/oeuvres/${esc(o.id)}" data-id="${esc(o.id)}" data-nom="${esc(o.titre)}" data-note="${esc(o.resume)}" data-annee="${o.annee}" data-type="${o.epoque==='futur'?'Fiction · souvenir du futur':esc(o.type)}" data-image="${esc(o.image)}" data-alt="${esc(o.alt)}" data-credit="${esc(o.credit)}" data-lumieres="${o.lumieres ?? 0}">
       <img loading="lazy" src="${esc(o.image)}" alt=""><figcaption>${o.annee}</figcaption></figure>`).join('')}</div>
-      <span class="marcheur" aria-hidden="true"></span></div>
-    <div class="commandes"><button type="button" data-pas="-1">Précédente</button><button type="button" data-pas="1">Suivante</button></div>
-    <div class="cartel" aria-live="polite" aria-atomic="true"><strong></strong><p></p><a>Lire la fiche</a></div>
-    </section><script src="/salle.js" defer></script>` : '',
+      <span class="marcheur" aria-hidden="true"></span>
+      <div class="portes" aria-hidden="true"><span class="porte g"></span><span class="porte d"></span><strong>${esc(s.nom)}</strong></div></div>
+    <div class="commandes"><button type="button" data-pas="-1">← Précédente</button>
+      <ol class="vignettes">${s.oeuvres.map((o, i) => `<li><button type="button" data-aller="${i}" aria-label="Œuvre ${i + 1} : ${o.annee}, ${esc(o.titre)}"><img src="${esc(o.image)}" alt="" loading="lazy" width="48" height="30"></button></li>`).join('')}</ol>
+      <button type="button" data-pas="1">Suivante →</button></div>
+    <article class="cartel" aria-live="polite" aria-atomic="true">
+      <figure class="cartel-image"><img alt="" width="640" height="400"><figcaption class="credit"></figcaption></figure>
+      <div class="cartel-texte"><p class="cartel-meta"></p><h3></h3><p class="cartel-resume"></p>
+        <p class="cartel-lumieres"></p>
+        <div class="cartel-actions"><a class="bouton-lire">Lire la fiche</a>
+          <form method="post"><input type="hidden" name="lumiere" value="oui"><button>✦ Allumer une lumière</button></form></div></div>
+    </article>
+    </section><script src="/salle.js?v=salle2" defer></script>` : '',
   texte: (b) => `<section class="texte">${b.titre ? `<h2>${b.href ? lien({ href: b.href, label: b.titre }) : esc(b.titre)}</h2>` : ''}<p>${esc(b.contenu)}</p></section>`,
-  'liste-oeuvres': (b) => b.oeuvres.length ? `<ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul>` : '<p class="vide">Cette salle attend encore ses œuvres.</p>',
+  'liste-oeuvres': (b) => !b.oeuvres.length ? '<p class="vide">Cette salle attend encore ses œuvres.</p>'
+    : b.repliee ? `<details class="toutes-oeuvres" open><summary>Toutes les œuvres de la salle (${b.oeuvres.length})</summary><ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul></details>`
+    : `<ul class="oeuvres">${b.oeuvres.map(carteOeuvre).join('')}</ul>`,
   oeuvre: ({ oeuvre: o, flou }) => `
     <article class="oeuvre ${o.epoque}"${flou ? ` style="--flou:${flou}px" data-souvenir` : ''}>
       ${o.image ? `<figure class="illustration"><img src="${esc(o.image)}" alt="${esc(o.alt)}" loading="lazy" width="640" height="400"><figcaption class="credit">${esc(o.credit)}</figcaption></figure>` : ''}
@@ -64,7 +73,7 @@ const blocs = {
       <p class="gardien-appel">Un souvenir s’efface déjà. <a href="/gardien">Parler au Gardien</a></p>
     </aside>
     </div>
-    <script src="/plan.js?v=hall4" defer></script>`,
+    <script src="/plan.js?v=salle2" defer></script>`,
   'salles-cartes': (b) => `<section class="salles-cartes" aria-labelledby="salles-titre"><h2 id="salles-titre">Les six salles</h2>
     <ul>${b.salles.map((s) => `<li class="salle-carte" data-id="${esc(s.id)}">
       ${s.vitrines?.length ? `<span class="frise-mini" aria-hidden="true">${s.vitrines.slice(0, 3).map((v) => `<img src="${esc(v.image)}" alt="" loading="lazy" width="96" height="60">`).join('')}</span>` : ''}
@@ -121,8 +130,8 @@ export function renderHtml(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.titre === NOM_MUSEE ? NOM_MUSEE : `${page.titre} · ${NOM_MUSEE}`)}</title>
 <meta name="description" content="${esc(page.intro)}">
-<link rel="stylesheet" href="/style.css?v=hall4">
-<link rel="stylesheet" href="/pixel.css?v=hall4">
+<link rel="stylesheet" href="/style.css?v=salle2">
+<link rel="stylesheet" href="/pixel.css?v=salle2">
 <script src="/a11y.js" defer></script>
 <script src="/pixel.js" defer></script>
 </head>
