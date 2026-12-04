@@ -62,4 +62,4 @@ plan.addEventListener('click', (e) => {
 placer();
 
 // L’ouverture appartient uniquement au plan du musée.
-import('./ouverture.js?v=reflet').catch(() => {});
+import('./ouverture.js?v=frise').catch(() => {});

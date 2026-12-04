@@ -73,7 +73,7 @@ const blocs = {
       <p class="gardien-appel">Un souvenir s’efface déjà. <a href="/gardien">Parler au Gardien</a></p>
     </aside>
     </div>
-    <script src="/plan.js?v=salle2" defer></script>`,
+    <script src="/plan.js?v=frise" defer></script>`,
   'salles-cartes': (b) => `<section class="salles-cartes" aria-labelledby="salles-titre"><h2 id="salles-titre">Les six salles</h2>
     <ul>${b.salles.map((s) => `<li class="salle-carte" data-id="${esc(s.id)}">
       ${s.vitrines?.length ? `<span class="frise-mini" aria-hidden="true">${s.vitrines.slice(0, 3).map((v) => `<img src="${esc(v.image)}" alt="" loading="lazy" width="96" height="60">`).join('')}</span>` : ''}
