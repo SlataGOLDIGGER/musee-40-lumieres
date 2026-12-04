@@ -28,7 +28,10 @@ export function creerAction({ demandeur, souvenir_id, decision, raison }) {
 export const lienDeConfirmation = (a, base) => `${base}/confirmer/${a.id}?jeton=${a.jeton}`;
 
 function rafraichir(a) {
-  if (a.statut === 'en_attente' && Date.now() > a.expireLe) a.statut = 'expiree';
+  if (a.statut === 'en_attente' && Date.now() > a.expireLe) {
+    a.statut = 'expiree';
+    a.resultat = 'Le lien a expiré sans validation : rien n’a changé dans l’expo.';
+  }
   return a;
 }
 
@@ -76,7 +79,7 @@ input{font-size:16px;padding:8px;border-radius:6px;border:1px solid #888}.discre
 }
 
 const INVALIDE = '<p>Ce lien de confirmation est inconnu ou incorrect.</p>';
-const dejaTraitee = (c, a) => page(c, 410, 'Action déjà traitée', `<p>Statut : <strong>${esc(a.statut)}</strong>. ${esc(a.resultat)}</p>`);
+const dejaTraitee = (c, a) => page(c, 410, 'Action déjà traitée', `<p>${esc(a.resultat)}</p>`);
 
 export function monterConfirmation(app) {
   app.get('/confirmer/:id', (c) => {
@@ -109,13 +112,13 @@ ${esc(s.texte)}</div>
 
     if (corps.decision !== 'confirmer') {
       a.statut = 'refusee';
-      a.resultat = 'Refusée par un humain. Rien n’a changé dans l’expo.';
+      a.resultat = 'Un humain a dit non : rien n’a changé dans l’expo.';
       journal(a, 'refusé par un humain', 'refuse');
       return page(c, 200, 'Action refusée', '<p>Rien n’a été modifié. Vous pouvez fermer cette page.</p>');
     }
     if (!config.CODE_ADMIN || !egal(String(corps.code ?? ''), config.CODE_ADMIN)) {
       a.essaisCode += 1;
-      if (a.essaisCode >= 5) { a.statut = 'refusee'; a.resultat = 'Bloquée après 5 codes erronés.'; }
+      if (a.essaisCode >= 5) { a.statut = 'refusee'; a.resultat = 'Bloquée après 5 codes administrateur erronés : rien n’a changé dans l’expo.'; }
       journal(a, 'code administrateur erroné', 'refuse');
       return page(c, 403, 'Code incorrect', `<p>Le code administrateur est incorrect.${a.statut === 'refusee' ? ' Action bloquée.' : ' Revenez en arrière pour réessayer.'}</p>`);
     }

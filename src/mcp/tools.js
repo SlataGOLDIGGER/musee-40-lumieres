@@ -20,7 +20,8 @@ const annee = (description) => z.number().int().min(2006).max(2046).optional().d
 const LECTURE = { readOnlyHint: true, openWorldHint: false };
 const rangTexte = (n) => (n === 1 ? '1re' : `${n}e`);
 const epoqueTexte = (o) => (o.epoque === 'futur' ? 'imaginée (2027-2046)' : 'réelle et sourcée');
-const ligneOeuvre = (o, base) => `- [${o.id}] ${o.annee} · ${o.titre} (${epoqueTexte(o)}, salle ${o.salle}, ${o.type}) : ${o.resume}\n  ${base}/oeuvres/${o.id}`;
+const ligneOeuvre = (o, base) =>
+  `- [${o.id}] ${o.annee} · ${o.titre} (${o.epoque === 'futur' ? 'imaginée' : 'réelle'}, salle ${o.salle}, ${o.type}) : ${o.resume}\n  ${base}/oeuvres/${o.id}`;
 
 export const tools = [
   // ---------- Lecture (ouvert à tous) ----------
@@ -229,8 +230,8 @@ export const tools = [
       const a = trouverAction(action_id, appelant);
       if (!a) return erreur(`Aucune action « ${action_id} » demandée par vous. Vérifiez l’id renvoyé par moderer_souvenir.`);
       const libelles = {
-        en_attente: 'en attente de validation humaine', confirmee: 'confirmée et exécutée', refusee: 'refusée par un humain',
-        expiree: 'expirée sans validation, rien n’a changé', echec: 'échec de l’exécution'
+        en_attente: 'en attente de validation humaine', confirmee: 'confirmée par un humain et exécutée',
+        refusee: 'refusée', expiree: 'expirée', echec: 'échec'
       };
       return texte(`Action ${a.id} (${a.decision} le souvenir ${a.souvenir_id}) : ${libelles[a.statut]}.${a.resultat ? ` ${a.resultat}` : ''}`);
     }
