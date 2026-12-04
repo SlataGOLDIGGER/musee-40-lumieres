@@ -3,7 +3,7 @@
 Ce dossier accompagne le skill Claude `greenskill-analyser` du défi GreenSkill (Nuit de l'Info 2026). Il n'est ni importé ni exécuté par le serveur du musée.
 
 - **Le skill** est dans [`../.claude/skills/greenskill-analyser/`](../.claude/skills/greenskill-analyser/SKILL.md). Dans Claude Code, à la racine du dépôt : `/greenskill-analyser <dossier ou fichier>`, ou « réduis la consommation de <code> ».
-- **La restitution** est dans [`docs/restitution.md`](docs/restitution.md) : détection sur json-server et http-server, gains mesurés, coût en tokens contre gain.
+- **La restitution** est dans [`docs/restitution.md`](docs/restitution.md) : détection sur json-server et http-server, gains mesurés, coût en tokens contre gain, et application au code du musée ([rapport](docs/resultats/musee/rapport.md)).
 
 | Chemin | Contenu |
 |---|---|

@@ -35,6 +35,24 @@ jamais lu pendant une analyse : on y ajoute à la fin, après le rapport.
   `getRemovable`), hors liste de la revue à l'aveugle de Codex, 2026-12-04. Raté par les deux analyses.
 - **Statut** : accepté par Codex (2026-12-04) ; en attente de l'accord humain.
 
+### C2. Rendu complet seulement pour en mesurer la taille
+- **Détection** : dans un gestionnaire de requête, une page, un document ou une réponse est rendu en
+  entier (`render…`, `JSON.stringify`, gabarit) puis seulement mesuré (`Buffer.byteLength`,
+  `.length`) ou comparé, sans être envoyé ; le résultat ne change que lorsque l'état change.
+- **Correction** : garder la mesure et ne la recalculer que lorsque l'état dont elle dépend change
+  (compteur de version, invalidation à l'écriture) ou après un court délai ; si la valeur doit être
+  exacte à chaque requête, dire ce qui reste à vérifier.
+- **Exemple** :
+  ```js
+  // Avant : deux rendus complets à chaque requête, pour deux nombres
+  const poids = { texte: Buffer.byteLength(renderText(page)), html: Buffer.byteLength(renderHtml(page)) }
+  // Après : recalculé seulement si l'état a changé depuis la dernière mesure
+  if (cache.version !== data.version()) cache = { version: data.version(), poids: mesurer(page) }
+  ```
+- **Vu** : musee-40-lumieres, `src/server.js:130` (`/coulisses`, accueil rendu en texte et en HTML),
+  2026-12-04.
+- **Statut** : en attente.
+
 ## Ajouts de la v2 entrés au catalogue avant cette règle
 
 Faits en v2 (commit c08bea3) à partir des ratés de la campagne, sans revue adverse ni accord humain.

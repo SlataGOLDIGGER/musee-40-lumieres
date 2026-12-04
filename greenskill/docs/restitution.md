@@ -6,6 +6,7 @@ Défi GreenSkill (Salvia Développement), Nuit de l'Info 2026. Équipe du Musée
 - **Le livrable** est le skill Claude `greenskill-analyser`, rangé dans [`.claude/skills/greenskill-analyser/`](../../.claude/skills/greenskill-analyser/SKILL.md) à la racine de ce dépôt. On l'appelle par `/greenskill-analyser <cible>` ou par « réduis la consommation de <code> ».
 - **Il a été appliqué à deux projets open source** : json-server v0.17.4 et http-server v14.1.1. Chaque projet a été analysé une fois avec le skill et une fois sans, et Codex a jugé les résultats à l'aveugle. Avec le skill : 8 vrais problèmes, aucune fausse alerte.
 - **Cinq corrections ont été vérifiées et mesurées** (réponses identiques avant et après). Gains : jusqu'à ×38 sur une suppression json-server, ×20 sur un `HEAD` http-server, et plus aucun fichier laissé ouvert après un téléchargement interrompu.
+- **Appliqué au code du musée** (`src/`, 20 fichiers) : 7 problèmes confirmés, dont 2 élevés sur l'accueil, et 4 candidats. Le code est déjà sobre sur l'essentiel ; rapport seulement, aucun fichier du musée n'est modifié (§ 7).
 - **Coût en tokens contre gain** : une analyse coûte environ 58 500 tokens (0,14 à 0,15 $ en équivalent API, 27 à 40 s). La correction se rembourse en durée dès 2 requêtes sur une grande base json-server, et en 14 pages de dossier http-server.
 
 Tous les chiffres viennent de mesures versionnées dans [`resultats/`](resultats/). Aucun gain n'est annoncé sans mesure.
@@ -58,7 +59,7 @@ Problèmes détectés qui ont mené à une correction :
 | http-server | H5 (`lib/core/index.js`) | Le flux de lecture n'est pas détruit quand le client coupe : le fichier reste ouvert | G12 |
 | http-server | `lib/core/show-dir/last-modified-to-string.js:6` | Un `Intl.DateTimeFormat` est créé pour chaque ligne d'une page de dossier. Trouvé en mesurant, raté par les deux analyses | G8 |
 
-**Lecture.** Le skill v1 ne donne aucune fausse alerte et cite mieux les lignes, mais il rate beaucoup de problèmes. Il n'ouvre pas tous les fichiers, il est trop prudent (des vrais problèmes restent en « candidats »), et certains problèmes sont hors catalogue. Il coûte donc 2,3 à 3,4 fois plus de tokens par vrai problème trouvé. Ces causes ont donné les versions v2 et v3 du skill, livrées ici mais pas encore évaluées (voir § 7).
+**Lecture.** Le skill v1 ne donne aucune fausse alerte et cite mieux les lignes, mais il rate beaucoup de problèmes. Il n'ouvre pas tous les fichiers, il est trop prudent (des vrais problèmes restent en « candidats »), et certains problèmes sont hors catalogue. Il coûte donc 2,3 à 3,4 fois plus de tokens par vrai problème trouvé. Ces causes ont donné les versions v2 et v3 du skill, livrées ici mais pas encore évaluées (voir § 8).
 
 ## 5. Gains mesurés
 Chaque correction est un patch sur le commit épinglé du projet. Tests et caractérisation sont identiques avant et après, et les octets des réponses aussi. Patchs et fiches : [json-server](resultats/json-server/patches/README.md), [http-server](resultats/http-server/patches/README.md).
@@ -100,14 +101,32 @@ Le coût d'une analyse avec skill est partagé à parts égales entre les correc
 - Comparé à une analyse sans skill, le surcoût en tokens est nul sur ces deux projets (58 546 contre 59 451, 58 575 contre 59 625). Le skill est aussi moins cher en équivalent API (0,149 $ contre 0,161 $, 0,138 $ contre 0,157 $) et plus rapide (40 s contre 65 s, 27 s contre 63 s). Mais il trouve moins de problèmes : le coût par vrai problème est plus élevé (§ 4).
 - Le seuil compare des millisecondes d'analyse à des millisecondes de serveur. C'est un ordre de grandeur, pas un bilan énergétique : l'énergie d'un appel au modèle n'est pas mesurée ici.
 
-## 7. Limites et suite
+## 7. Application au code du musée
+Le skill v3, la version livrée dans ce dépôt, a été appliqué le 4 décembre 2026 à `src/` (commit `d3ee0eb` : 20 fichiers, 2 785 lignes de JavaScript). L'analyse a été faite dans une session Claude Code interactive. C'est un rapport seulement : aucun fichier du musée n'a été modifié. Rapport complet : [resultats/musee/rapport.md](resultats/musee/rapport.md).
+
+| # | Pattern | Fichier:ligne | Gravité | Problème | Gain attendu |
+|---|---|---|---|---|---|
+| 1 | G9 | `src/data.js:128` | Élevée | Rang de chaque œuvre calculé par `findIndex` sur tout le classement, à chaque accueil, à chaque `/lumieres` et 3 fois par lumière allumée | O(n²) → O(n log n) |
+| 2 | G11 | `src/pages.js:60` | Élevée | L'accueil web calcule le bloc « En ce moment » du terminal (classement, total, copie des souvenirs) puis le jette | Ce calcul en moins à chaque accueil web |
+| 3 | G8 | `src/pages.js:20` | Moyenne | Un `Intl.DateTimeFormat` créé à chaque appel de `flou()`, jusqu'à 20 fois par rendu de `/frise` (même défaut que `date-formateur` dans http-server) | n créations → 1 par processus |
+| 4 | G4 | `src/render/text.js:432` | Moyenne | La `Map` de la frise est reconstruite pour chacune des 93 images de l'animation `/live` | 93 → 1 par requête |
+| 5-7 | Autre, G4, G8 | `server.js:130`, `auth.js:17`, `html.js:4` | Faible | `/coulisses` rend l'accueil deux fois pour en mesurer le poids ; empreintes des jetons MCP recalculées à chaque requête ; objet d'échappement HTML recréé à chaque caractère | Marginal |
+
+**Lecture.**
+- **Le code du musée est déjà sobre sur l'essentiel.** Les données sont lues une fois au démarrage et indexées, les écritures sont asynchrones et groupées, les statiques ont un cache HTTP, les images une taille et un chargement différé, et le flux `/live` s'arrête si le client coupe. Le rapport écarte aussi 10 faux positifs, chacun avec sa raison.
+- **Les gains absolus sont petits.** Avec 46 œuvres et 500 souvenirs au plus, les corrections font gagner de la micro- à la milliseconde par requête. Les gravités suivent l'échelle du skill, qui monte d'un cran sur un chemin fréquent et baisse d'un cran sur des données petites et bornées. Les deux problèmes élevés touchent la page la plus visitée, l'accueil.
+- **Le comportement de la v3 change par rapport à la v1.** Elle a ouvert les 20 fichiers de la cible, là où la v1 en ouvrait 12 sur 23 et 7 sur 15 (§ 4). Elle a rangé le seul problème hors catalogue dans sa rubrique et l'a noté comme candidat C2 dans [patterns-candidats.md](../../.claude/skills/greenskill-analyser/references/patterns-candidats.md). Cette analyse n'a pas été jugée à l'aveugle.
+- **Coût en tokens : non mesuré.** L'analyse n'est pas passée par `tools/mesure-tokens.mjs`. Pour comparaison, une analyse avec skill d'une cible de taille voisine (json-server, 23 fichiers de code) coûte 58 546 tokens (§ 4).
+- **Gains : non mesurés.** Aucune correction n'a été appliquée.
+
+## 8. Limites et suite
 - **Gains des premières versions** : les patchs ont été corrigés après la revue adverse de Codex (accesseurs, `Proxy`, seuil du 4ᵉ élément, lot encodage et flux). Les nouvelles versions sont vérifiées (129 et 395 tests, caractérisation identique), mais **pas encore remesurées**. Les chiffres du § 5 sont ceux des premières versions, d'où les libellés « (v1) » et « (avant le lot) » de `gains.csv`.
 - **Skill v2 et v3 non évalués** : ils corrigent les causes de ratés du § 4 (lecture de tous les fichiers, gravité des traitements par requête, rubrique « hors catalogue », apprentissage). La décision est de les évaluer seulement sur des données neuves.
-- **Code du musée** : l'énoncé demande d'appliquer le skill au code du sujet national. Ce n'est pas encore fait. Le skill est installé dans ce dépôt pour cela (`/greenskill-analyser src/`).
+- **Code du musée** : analysé (§ 7), mais en rapport seulement. Restent à faire : les corrections, la mesure de leur gain, la mesure des tokens avec `mesure-tokens.mjs` et un jugement à l'aveugle.
 - **Une seule analyse par mode** sur les projets open source (quotas). Les écarts de rappel sont nets, mais restent à confirmer sur plus d'analyses.
 - **Pattern candidat C1** (retraits un par un dans un tableau) : accepté par Codex sous conditions, il attend l'accord humain.
 
-## 8. Reproduire
+## 9. Reproduire
 Les outils se lancent depuis le dossier `greenskill/`. Les projets analysés sont copiés dans `greenskill/cibles/`, qui n'est pas versionné.
 
 ```bash
