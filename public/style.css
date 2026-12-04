@@ -173,7 +173,7 @@ kbd{font:600 .9em ui-monospace,monospace;border:1px solid var(--doux);border-bot
 .affichage summary::after{content:" ▾";margin-left:.3rem}
 .affichage .reglages{position:absolute;right:0;top:calc(100% + .4rem);z-index:5;flex-direction:column;background:var(--nuit2);padding:.65rem;border:1px solid var(--doux);width:12rem}
 /* Fiche : illustration à gauche, notice à droite sur grand écran. */
-.illustration{margin:0}.credit{font-size:.85rem;color:var(--doux)}.notice{min-width:0}
+.illustration{margin:0}.credit{font-size:.85rem;color:var(--doux);overflow-wrap:anywhere}.notice{min-width:0}
 @media (min-width:60rem){
   .oeuvre:has(.illustration){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,66ch);align-items:start;gap:clamp(2rem,4vw,4rem)}
   .illustration{position:sticky;top:1rem}.illustration img{width:100%}.notice .meta{margin-top:0}
